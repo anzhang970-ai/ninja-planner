@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>忍者攒金规划器</title>
+<meta name="claude:search" content="火影忍者手游的高招与忍法帖计算器。用一格一格的碎片图显示整卡怎么凑齐，比较充值方案，算忍法帖进度和往期忍者兑换。游戏菜单风格。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/index.css">
+<style>
+:root{--sky:#2456c7;--ink:#152248;--paper:#fff;--soft:#eef3ff;--mute:#5b668a;--orange:#ff8a14;--gold:#ffcb2e;--leaf:#22b573;--fun:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--sky) radial-gradient(rgba(255,255,255,.13) 2px,transparent 2.5px) 0 0/22px 22px}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:16px}
+header svg{width:46px;height:46px;flex:none}
+h1{margin:0;font:400 36px/1.15 var(--fun);text-shadow:0 3px 0 var(--ink)}
+header p{margin:0;font-size:13px}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:0 7px 0 var(--ink);min-width:0}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;padding:26px}
+.hero>div{min-width:0}
+.switch{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+button{font:inherit;cursor:pointer;color:var(--ink);border:0;background:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.switch button{flex:1;padding:8px;border-radius:11px;font:400 18px var(--fun)}
+.switch button[aria-pressed=true]{background:var(--gold);box-shadow:0 3px 0 var(--ink)}
+.price{margin-top:14px;font:400 24px var(--fun)}
+.price b{font:400 92px/1.1 var(--fun);color:var(--orange);-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink);margin:0 8px;font-variant-numeric:tabular-nums}
+#why{margin:10px 0 16px;min-height:3.2em}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#stats div{background:var(--soft);border-radius:14px;padding:8px 10px;font-size:12px;color:var(--mute)}
+#stats b{display:block;font:400 25px var(--fun);color:var(--ink)}
+h2{margin:0 0 10px;font:400 22px var(--fun)}
+#grid{display:flex;height:30px;border:3px solid var(--ink);border-radius:30px;overflow:hidden;background:#c3d0f2}
+#grid i{display:grid;place-items:center;min-width:0;font:400 17px/1 var(--fun);font-style:normal;color:var(--ink);transition:flex-grow .25s}
+.own{background:var(--leaf)}.reb{background:var(--gold)}.wk{background:var(--orange)}.later{background:#c3d0f2}.miss{background:#fff;box-shadow:inset 0 0 0 1px #c3d0f2}
+#legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13px}
+#legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}
+.me{margin-top:20px;padding:18px 22px}
+#yfields[hidden]{display:none}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--mute);min-width:0}
+input,select{display:block;width:100%;margin-top:3px;background:var(--soft);color:var(--ink);border:2px solid transparent;border-radius:11px;padding:8px 10px;font:600 15px inherit;font-family:inherit}
+input:focus,select:focus{border-color:var(--orange);background:#fff}
+.toggles{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chk{display:flex;align-items:center;gap:7px;background:var(--soft);border-radius:30px;padding:6px 14px;color:var(--ink)}
+.chk input{display:inline;width:17px;height:17px;margin:0;accent-color:var(--orange)}
+nav{display:flex;gap:6px;margin:30px 14px 0;overflow-x:auto}
+[role=tab]{font:400 19px var(--fun);white-space:nowrap;padding:8px 18px 10px;background:#b9cbf5;border:3px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0}
+[role=tab][aria-selected=true]{background:var(--gold)}
+[role=tabpanel]{padding:22px}
+.box+.box{margin-top:26px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0 5px;font-variant-numeric:tabular-nums}
+th{white-space:nowrap;font-weight:400;font-size:13px;color:var(--mute);text-align:right;padding:0 10px}
+td{background:var(--soft);padding:8px 10px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;border-radius:10px 0 0 10px}td:last-child{border-radius:0 10px 10px 0}
+tr.best td{background:#ffe38a;font-weight:700}
+td input{width:90px;margin:0 0 0 auto;background:#fff;text-align:right}
+.note,small{font-size:13px;color:var(--mute)}
+.out{margin-top:14px;padding:14px 16px;border-radius:14px;background:#fff4cc}
+.ok{color:#0c7a49;font-weight:700}.bad{color:#c22b2b;font-weight:700}
+footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
+#summary{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:18px}.price b{font-size:72px}h1{font-size:29px}nav{margin:26px 6px 0;gap:4px}[role=tab]{font-size:16px;padding:7px 10px}[role=tabpanel]{padding:14px}td,th{padding-left:7px;padding-right:7px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.finder{margin-bottom:20px;padding:18px 22px}
+#q{font-size:18px;border-color:var(--ink);background:#fff;padding:12px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{background:var(--soft);border-radius:30px;padding:4px 13px;font-size:13px}
+.hit{margin-top:14px;border:2px solid var(--ink);border-radius:16px;padding:14px 16px}
+.hit h3{margin:0;font:400 21px var(--fun)}
+.tag{display:inline-block;background:var(--gold);border-radius:20px;padding:0 10px;font-size:12px;margin-left:8px;font-family:"PingFang SC",sans-serif;vertical-align:3px}
+.hit dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;margin:10px 0 0}
+.hit dt{color:var(--mute)}.hit dd{margin:0}
+.own2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.own2 button{border:2px solid var(--ink);border-radius:30px;padding:4px 16px}
+.own2 button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.own2 input{width:90px;margin:0;display:inline-block;padding:5px 9px}
+#count{margin:0 0 12px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff}#count strong{font-size:1.6em}#count span{display:inline-block;margin-right:14px;white-space:nowrap}#sbox{margin-top:10px}#sbox summary{cursor:pointer;font-weight:700;padding:6px 0}#ways,#series{margin-top:8px}#ways button,#series button{background:#fff;border:2px solid var(--ink)}
+.roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;max-height:260px;overflow:auto}
+.roll button{background:var(--soft);border-radius:10px;padding:6px 10px;text-align:left}
+.roll b{display:block;font-weight:600}.roll span{font-size:12px;color:var(--mute)}
+.bulk{display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:13px}.bulk input{width:18px;height:18px;margin:0;flex:none}
+.roll button[aria-pressed=true]{background:var(--leaf);color:#fff}.roll button[aria-pressed=true] span{color:#fff}
+.roll{max-height:360px}
+.roll button{border:1.5px solid #c9d3f0;background:linear-gradient(90deg,#9fe3bd var(--p,0%),var(--soft) var(--p,0%))}
+.roll button[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.roll i{font-style:normal;font-weight:600;color:var(--ink);float:right}
+.roll button[aria-pressed=true] i,.roll button[aria-pressed=true] span{color:#fff}
+.roll button:not([aria-pressed=true]) span{color:#3d4668}
+#ways button.on,#series button.on{background:var(--gold)}
+.own2 input[type=range]{width:160px;padding:0;border:0;background:none;accent-color:var(--leaf)}
+.own2 .of{font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body><div class="wrap">
+<header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#ffcb2e" stroke="#152248" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" fill="#152248"/></svg>
+<div><h1>忍者攒金规划器</h1><p>火影忍者手游，资料整理于 2026-12-12，花钱前请进游戏核对</p></div></header>
+<main>
+<section class="panel finder"><h2>忍者搜索</h2>
+<div id="count" aria-live="polite"></div>
+<input id="q" type="search" placeholder="输入名字或外号，比如：白面具" aria-label="搜索忍者" autocomplete="off">
+<div class="chips"><button data-q="虎皮">虎皮</button><button data-q="死二">死二</button><button data-q="阳之力">阳之力</button><button data-q="秽土鼬">秽土鼬</button><button data-q="大蛇丸">大蛇丸</button><button data-q="迪达拉">迪达拉</button><button data-f="yes">我的忍者</button></div>
+<div class="chips" id="ways" aria-label="按获得方式浏览"><button data-t="all">全部</button><button data-t="g">高招</button><button data-t="r">忍法帖</button><button data-t="d">决斗场</button><button data-t="s">生存挑战</button><button data-t="j">积分赛</button><button data-t="v">V等级</button><button data-t="q">签到</button><button data-t="x">限定招募</button><button data-t="f">活动免费</button><button data-t="n">普通招募</button><button data-t="p">点券</button><button data-t="z">直购</button><button data-t="k">时装形态</button><button data-t="u">途径待查</button></div>
+<details id="sbox"><summary>按系列看：双人、新春、夏日、冬日、永夜逐光、298…（点这里展开全部系列）</summary><div class="chips" id="series" aria-label="按系列浏览"></div></details>
+<label class="bulk"><input type="checkbox" id="bulk"> 批量标记：打开后，点名字就记为“已拥有”，再点取消</label>
+<div id="list"></div>
+<div id="hits" aria-live="polite"></div>
+<p class="note">忍者名单来自<a href="https://narutomobilehub.com/zh/ninja/">火影手游玩家资料站</a>，日期和途径来自官方公告与玩家整理。带“约”“推算”的下架时间不是官方日期。花钱花金币前请以游戏内为准。</p></section>
+<section class="panel hero">
+<div><div class="price"><span id="plab">首周能拿</span><b id="money"></b><span id="ptail">/ <span id="full"></span> 片</span></div><p id="why"></p><div id="stats"></div></div>
+<div><h2 id="gridtitle"></h2><div id="grid" role="img" aria-label="整卡碎片来源"></div><div id="legend"></div></div>
+</section>
+<section class="panel me"><h2>我的账号</h2><div class="fields">
+<label>想抽谁<select id="type"><optgroup label="即将上架"><option value="S|漩涡鸣人「阳之力」">S忍 漩涡鸣人「阳之力」</option></optgroup><optgroup label="当前招募（高招 / 限定）"><option value="S|宇智波鼬「晓·朱」">S忍 宇智波鼬「晓·朱」</option><option value="A|川木「楔二」">A忍 川木「楔二」</option><option value="S|旗木卡卡西·宇智波带土「神威连结」">S忍 旗木卡卡西·宇智波带土「神威连结」</option></optgroup><optgroup label="未公布的（按规则算）"><option value="S|下一个高招S忍">S忍 下一个高招S忍</option><option value="A|下一个高招A忍">A忍 下一个高招A忍</option></optgroup></select></label>
+<label>累计充值（元）<input id="paid" type="number" inputmode="numeric" value="0" min="0"></label><label>现有金币<input id="gold" type="number" inputmode="numeric" value="3000" min="0"></label><label>现有点券<input id="coupon" type="number" inputmode="numeric" value="0" min="0"></label><label>高招招募券<input id="tickets" type="number" inputmode="numeric" value="0" min="0"></label><label>已有碎片<input id="owned" type="number" inputmode="numeric" value="0" min="0" max="100"></label><label>几周后上架<input id="weeks" type="number" inputmode="numeric" value="5" min="0" max="52"></label>
+<label>抽卡运气<select id="luck"><option value="avg">平均</option><option value="pity">黑脸，只吃保底</option><option value="low">最坏，隐藏保底失效</option></select></label>
+</div>
+<div class="fields" id="yfields" hidden>
+<label>永夜逐光需要碎片<input id="yneed" type="number" inputmode="numeric" value="40" min="0" max="100"></label>
+<label>每抽花费点券<input id="yprice" type="number" inputmode="numeric" value="" placeholder="待填" min="0"></label>
+<label>每抽拿到碎片的概率（%）<input id="yrate" type="number" inputmode="decimal" value="" placeholder="待填" min="0" max="100" step="0.01"></label>
+<label>保底（每几抽必得1片，0=没有）<input id="ypity" type="number" inputmode="numeric" value="0" min="0"></label>
+<div class="note" style="grid-column:1/-1">永夜逐光用点券抽刀的道具，每抽价格和碎片概率还没查到官方数字，请按游戏内填写。</div>
+</div><div class="toggles">
+<label class="chk"><input id="rebate" type="checkbox" checked>拿首周返利</label>
+<label class="chk"><input id="card" type="checkbox" checked>开月卡（50元/30天）</label>
+
+</div></section>
+<div id="summary"></div>
+<nav role="tablist"><button role="tab" data-t="p1" aria-selected="true">高招</button><button role="tab" data-t="p2" aria-selected="false">忍法帖</button><button role="tab" data-t="p3" aria-selected="false">每周金币</button><button role="tab" data-t="p4" aria-selected="false">钱花哪里</button></nav>
+<section class="panel" id="p1" role="tabpanel"><div class="box"><h2>高招：各V等级要抽多少</h2>
+<div class="scroll"><table id="vt"></table></div>
+<div class="note">高招默认只用攒的金币和招募券，不充金币。V等级按你的累计充值（含月卡）算，黄色行是你现在的档。</div></div></section>
+<section class="panel" id="p2" role="tabpanel" hidden><div class="box"><h2>本季忍法帖：大蛇丸「传说中的三忍」</h2>
+<div class="grid">
+<label>我现在的等级<input id="lv" type="number" value="112" min="1" max="220"></label>
+<label>已买档位<select id="tier"><option value="0">没买</option><option value="25">25元豪华版</option><option value="198">198元传说版</option></select></label>
+<label>本季剩余周数<input id="left" type="number" value="5" min="0" max="16"></label>
+</div><div class="out" id="bp"></div></div><div class="box"><h2>下一季忍法帖（忍者未公布）</h2>
+<div class="scroll"><table>
+<tr><th>买法</th><th>花费</th><th>S忍100片</th></tr>
+<tr><td>游戏内 198元</td><td>198元</td><td>约第10周</td></tr>
+<tr><td>用续杯券</td><td>173元</td><td>约第10周</td></tr>
+<tr><td>预售 + 续杯券</td><td>146元</td><td>约第10周</td></tr>
+<tr><td>预售点券 + 续杯券</td><td>1730点券</td><td>约第10周</td></tr>
+<tr><td>25元豪华版</td><td>25元</td><td>没有（A忍40片）</td></tr></table></div>
+<div class="note">传说版开通直接+60级，160级拿齐S忍；160→220级共得600传说币。续杯券在本季豪华版10级领取。预售价以本季规则为例，下季可能调整。</div></div><div class="box"><h2>每周忍法帖经验</h2>
+<table><tr><th>来源</th><th>经验</th><th>等级</th></tr>
+<tr><td>周任务（上限）</td><td>3500</td><td>3.5</td></tr><tr><td>周活跃</td><td>6300</td><td>6.3</td></tr><tr><td>排行榜点赞</td><td>300</td><td>0.3</td></tr>
+<tr><td><b>合计</b></td><td><b>10100</b></td><td><b>10.1</b></td></tr></table>
+<div class="note">1000经验=1级，一季16周，每周一5:00重置。点赞的300经验来自较早的攻略，请在游戏里确认。</div></div><div class="box"><h2>往期高招忍者补碎片（特权商店）</h2>
+<div class="grid">
+<label>想补谁<select id="old"><option>鬼灯幻月</option><option>金角银角</option><option>二代目土影·无</option><option>半藏「秽土转生」</option><option>艾「三代目雷影」</option><option>超·天道佩恩</option><option>暴怒六尾鸣人</option><option>大蛇丸「传说中的三忍」</option><option>其他往期S忍</option></select></label>
+<label>已有碎片<input id="have" type="number" value="0" min="0" max="100"></label>
+<label>已有传说币<input id="coin" type="number" value="0" min="0"></label>
+<label>每季花费<select id="price"><option value="198">198元</option><option value="173" selected>173元（续杯券）</option><option value="146">146元（预售+续杯券）</option></select></label>
+</div><div class="out" id="oldout"></div>
+<div class="note">特权商店：特权等级V1（充值6元）开启，可以买往期高招忍者的碎片。价格跟当月购买次数、个人VIP等级、是否开通超影有关，以游戏内为准。</div><div class="note">传说币只有传说版160级后能拿，每季最多600，赛季结束清零；前100片每片15币。忍法帖里的忍者（如大蛇丸）走这条线；某个忍者是否在当季商店里，以游戏内为准。</div></div></section>
+<section class="panel" id="p3" role="tabpanel" hidden><div class="box"><h2>每周能拿多少金币</h2><div class="scroll"><table id="inc"></table></div>
+<div class="note">固定数额的项目直接显示数字；有输入框的三项会变，照你实际拿到的改。数字来自玩家攻略。忍法帖金币和兑换码没有可靠数字，默认填0。</div></div></section>
+<section class="panel" id="p4" role="tabpanel" hidden><div class="box"><h2>钱只花在这三样</h2>
+<div class="scroll"><table>
+<tr><th>花钱方式</th><th>得到</th></tr>
+<tr><td>月卡 50元/30天</td><td>500点券 + 4800金币</td></tr>
+<tr><td>忍法帖传说版 198元（续杯券173元）</td><td>当期S忍100片</td></tr>
+<tr><td>点券忍者</td><td>整只购买：980 / 1980 / 2980点券</td></tr></table></div>
+<ol><li>长期玩就续月卡，天天登录领金币。</li><li>月卡给的点券攒着，买忍法帖或点券忍者。</li><li>高招不充钱，只用攒的金币和招募券。</li></ol></div></section>
+</main>
+<footer><p style="background:rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;margin-bottom:10px">⚠️ 本工具为玩家自制，非官方内容，与腾讯公司无关。数据仅供参考，花金币或充值前请以游戏内实际显示为准。</p><p>返利碎片（S忍 V0/V5/V10/V15 = 25/28/33/38）和保底来自玩家攻略。「平均」按每100抽出24片(S)/20片(A)估算，是假设值。V档门槛按 V5=100元、V10=1000元、V15=20000元。1月高招具体日期未公布。</p>
+<p>来源：
+<a style="color:var(--gold)" href="https://narutomobilehub.com/zh/guides/beginners/season-pass/">忍法帖档位</a> ·
+<a style="color:var(--gold)" href="https://www.taptap.cn/moment/213058767527346370">高招与保底</a> ·
+<a style="color:var(--gold)" href="https://www.9game.cn/news/10742704.html">返利碎片</a> ·
+<a style="color:var(--gold)" href="https://m.ytjiage.com/gamejxgl/187151.html">月卡</a> ·
+<a style="color:var(--gold)" href="https://news.qq.com/rain/a/20261127A075IK00">周年特惠</a> ·
+<a style="color:var(--gold)" href="https://cj.sina.com.cn/articles/view/7879923021/1d5ae154d06801qph4">1月高招S</a></p> 图鉴来源：<a href="https://hyrz.qq.com/web202003/newsDetails.html?aid=18671200&pageType=0">官方威临五影公告</a>、<a href="https://hyrz.qq.com/m/m202003/test/newsDetails.html?type=News&Id=18616965">官方赤红之怒公告</a>、<a href="https://www.bilibili.com/opus/329097655696890179">玩家整理高招时间</a>、<a href="https://www.bilibili.com/read/cv12967183/">早期忍法帖时间</a>。</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), num=id=>Math.max(0,+$(id).value||0);
+const TIERS=[["V0–V4",0],["V5–V9",100],["V10–V14",1000],["V15",20000]];
+const REB={S:[25,28,33,38],A:[10,11,13,15]};
+const INCOME=[["每日活跃宝箱",420,"60×7",true],["决斗场每日首胜",210,"30×7",true],["每日分享",70,"10×7",true],["决斗场周胜20场",600,"",true],["每周签到",180,"",true],["组织：天地+要塞",400,""],["忍法帖里的金币",0,"自己填"],["活动/兑换码",0,"自己填"]];
+$("inc").innerHTML="<tr><th>来源</th><th>每周金币</th></tr>"+INCOME.map((r,i)=>`<tr><td>${r[0]} <small>${r[2]}</small></td><td>${r[3]?`<input class="in" type="hidden" value="${r[1]}">${r[1]}`:`<input class="in" type="number" min="0" value="${r[1]}" aria-label="${r[0]}">`}</td></tr>`).join("")+`<tr><td>月卡每日160 <small>勾选后计入</small></td><td id="cardw"></td></tr><tr><td><b>合计</b></td><td><b id="incsum"></b></td></tr>`;
+
+function pulls(type,need,reb,luck){
+  if(need<=0)return 0;
+  const th=type==="S"?100:50;
+  for(let n=1;n<=3000;n++){
+    let s = luck==="avg" ? Math.floor(n*(type==="S"?24:20)/100)
+      : Math.floor(n/10) + (luck==="pity" ? (type==="S"?5*Math.floor(n/50):4*Math.floor(n/40)) : 0);
+    if(n>=th) s+=reb;
+    if(s>=need)return n;
+  }
+  return 3000;
+}
+const f=n=>Math.round(n).toLocaleString("en-US");
+
+let plan="slow";
+function calc(){
+  const raw=$("type").value, isY=raw.startsWith("Y|"), type=raw.split("|")[0]==="Y"?"A":raw.split("|")[0], paid=num("paid"), weeks=num("weeks"), card=$("card").checked;
+  const base=[...document.querySelectorAll(".in")].reduce((a,e)=>a+Math.max(0,+e.value||0),0);
+  const weekly=base+(card?1120:0);
+  $("cardw").textContent=card?"1,120":"0";
+  $("incsum").textContent=f(weekly);
+  // 高招不充金币：只算攒的金币和招募券
+  $("yfields").hidden=!isY;
+  if(isY){
+    const need=Math.max(0,num("yneed")-num("owned")), price=num("yprice"), rate=num("yrate")/100, pity=num("ypity");
+    $("vt").innerHTML="<tr><td>永夜逐光不分V档，按点券抽，下面的数字可以直接改。</td></tr>";
+    $("plab").textContent="还要花"; $("ptail").textContent="元";
+    const ok=price>0&&rate>0;
+    let draws=need===0?0:(ok?Math.ceil(need/rate):0);
+    if(ok&&pity>0&&need>0) draws=Math.min(draws,pity*need);
+    const pts=ok?Math.max(0,draws*price-num("coupon")):0, rmb=pts/10;
+    $("money").textContent=ok||need===0?f(rmb):"?";
+    $("why").textContent=need===0?"已经拿齐。":ok
+      ?`还差${need}片，按概率约抽${f(draws)}次${pity>0?`（保底每${pity}次必得1片，取较少的）`:""}。现有点券不够的部分约${f(pts)}点券（按10点券=1元，约${f(rmb)}元）。`
+      :"先在下面填每抽点券和碎片概率，才能算出花费。";
+    $("stats").innerHTML=[[f(num("coupon")),"现有点券"],[ok?f(draws):"?","预计抽数"],[f(need),"还差碎片"]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("");
+    const own=Math.min(num("owned"),num("yneed"));
+    const parts=[["own",own,"已经有的"],["later",need,"还要抽"]];
+    $("grid").innerHTML=parts.filter(p=>p[1]>0).map(p=>`<i class="${p[0]}" style="flex:${p[1]} 0 0">${p[1]}</i>`).join("");
+    $("legend").innerHTML=parts.filter(p=>p[1]>0).map(p=>`<span><i class="${p[0]}"></i>${p[2]} ${p[1]}片</span>`).join("");
+    $("gridtitle").textContent=`永夜逐光需要${num("yneed")}片碎片`;
+    return;
+  }
+  $("plab").textContent="首周能拿"; $("ptail").innerHTML='/ <span id="full"></span> 片';
+  const months=card&&weeks>0?Math.ceil(weeks*7/30):0, fee=months*50;
+  const have=num("gold")+weekly*weeks;
+  const th=type==="S"?100:50, full=type==="S"?100:40, owned=Math.min(num("owned"),full);
+  const luck=$("luck").value, rebOn=$("rebate").checked;
+  const drop=n=>luck==="avg"?Math.floor(n*(type==="S"?24:20)/100):Math.floor(n/10)+(luck==="pity"?(type==="S"?5*Math.floor(n/50):4*Math.floor(n/40)):0);
+  const n0=num("tickets")+Math.floor(have/168), n16=num("tickets")+Math.floor((have+16*weekly)/168);
+  let cur=0; TIERS.forEach((t,i)=>{if(paid+fee>=t[1])cur=i});
+  const rows=TIERS.map((t,i)=>{
+    const reb=rebOn&&n0>=th?REB[type][i]:0, need=pulls(type,full-owned,reb,luck);
+    const short=Math.max(0,(need-num("tickets"))*168-have);
+    const wk=short===0?0:weekly>0?Math.ceil(short/weekly):Infinity;
+    return {i,name:t[0],reb,need,short,wk};
+  });
+  const R=rows[cur];
+  $("vt").innerHTML="<tr><th>V档</th><th>返利片数</th><th>拿齐总抽数</th><th>还缺金币</th><th>上架后几周拿齐</th></tr>"+rows.map(r=>`<tr class="${r.i===cur?'best':''}"><td>${r.name}${r.i===cur?'（你）':''}</td><td>${r.reb}</td><td>${f(r.need)}</td><td>${f(r.short)}</td><td>${r.wk===0?'当周':r.wk>16?'卡池内拿不齐':'约'+r.wk+'周'}</td></tr>`).join("");
+  const use=Math.min(n0,R.need);
+  let rem=full-owned;
+  const take=x=>{const v=Math.max(0,Math.min(x,rem));rem-=v;return v};
+  const gReb=take(n0>=th?R.reb:0), gNow=take(drop(use)), gLater=take(drop(Math.min(n16,R.need))-drop(use)), gMiss=rem;
+  const first=owned+gReb+gNow;
+  const parts=[["own",owned,"已经有的"],["reb",gReb,"首周返利"],["wk",gNow,"首周抽到"],["later",gLater,"之后攒金币抽"],["miss",gMiss,"这期拿不到"]];
+  $("grid").innerHTML=parts.filter(p=>p[1]>0).map(p=>`<i class="${p[0]}" style="flex:${p[1]} 0 0">${p[1]/full>.07?p[1]:""}</i>`).join("");
+  $("legend").innerHTML=parts.filter(p=>p[1]>0).map(p=>`<span><i class="${p[0]}"></i>${p[2]} ${p[1]}片</span>`).join("");
+  $("gridtitle").textContent=`${full}片碎片从哪来`;
+  $("money").textContent=f(first);
+  $("full").textContent=full;
+  const missReb=rebOn&&n0<th?`首周不够${th}抽，拿不到返利（还差${f((th-n0)*168)}金币）。`:"";
+  const when=first>=full?"上架当周就能拿齐。":R.wk<=16?`接着攒金币，上架后约${R.wk}周拿齐。`:`这期卡池（约4个月）内拿不齐，预计拿到 ${full-gMiss} 片。`;
+  const allFee=card?Math.ceil((weeks+(R.wk<=16?R.wk:16))*7/30)*50:0;
+  $("why").textContent=`高招不充金币。${missReb}${when}${allFee?`这段时间月卡共${allFee}元。`:"不花钱。"}`;
+  $("stats").innerHTML=[[f(have),"上架时的金币"],[f(weekly),"每周进账"],[f(use),"首周抽数"]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("");
+  // 本季忍法帖
+  const lv=num("lv"), tier=$("tier").value, left=num("left");
+  const boost=tier==="198"?0:60, end=Math.floor(lv+left*10.1+boost), gap=Math.max(0,160-end);
+  let lvCost=Infinity,k0=0; for(let k=0;k<=3;k++){const c=1980*k+100*Math.max(0,gap-50*k); if(c<lvCost){lvCost=c;k0=k}}
+  const open=tier==="198"?"":tier==="25"?"先花1980点券升级传说版（+60级）。":"先买传说版198元（有续杯券173元，+60级）。";
+  const tc=Math.min(220,end), coins=Math.max(0,tc-160)*10;
+  $("bp").innerHTML=`${open}做满任务，赛季末约 <b>${Math.min(end,220)}级</b>。<br>`+(gap?`<span class="bad">离160级还差${gap}级</span>，补级约需 ${f(lvCost)} 点券${k0?`（含${k0}个1980点券的50级包）`:''}，你现有 ${f(num("coupon"))}。`:`<span class="ok">能拿齐大蛇丸100片</span>，另得约 ${coins} 传说币。`);
+
+  const lack=Math.max(0,100-num("have")), cost=lack*15, rest=Math.max(0,cost-num("coin")), seasons=Math.ceil(rest/600);
+  $("oldout").innerHTML=lack===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack}片</b> = ${f(cost)}传说币。`+(seasons?`还要打满 <b>${seasons}季</b>传说版（约${seasons*4}个月），花费约 <b>${f(seasons*num("price"))}元</b>（同时拿到这${seasons}季的当期S忍）。`:`<span class="ok">现有传说币够了，直接换。</span>`);
+}
+const SAVE_IDS=["type","paid","gold","coupon","tickets","owned","weeks","luck","lv","tier","left","have","coin","price","old","yneed","yprice","yrate","ypity"];
+const SAVE_CHK=["rebate","card"];
+function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>d.ids[i]=$(i).value);SAVE_CHK.forEach(i=>d.chk[i]=$(i).checked);localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
+function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined)$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
+restoreAll();
+document.addEventListener("input",()=>{saveAll();calc()});
+document.addEventListener("change",()=>{saveAll();calc()});
+calc();
+
+
+document.querySelectorAll("[role=tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[role=tab]").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("[role=tabpanel]").forEach(p=>p.hidden=p.id!==b.dataset.t)});
+
+// 名称|形态|别名|上架日期|类型|品级|官方结束日期|备注
+const DB=`自来也||初代自来也|2016-01-08|g|S||
+大蛇丸||初代大蛇丸|2016-05-01|g|S||
+波风水门||四代火影|2016-09-15|g|S||
+佩恩|天道|天道佩恩|2017-01-08|g|S||
+宇智波鼬|须佐能乎|须佐鼬|2017-05-19|g|S||2025年5月底开过“百战”免费送活动。
+神秘面具男||面具男 带土|2017-09-15|g|S||
+千手扉间||二代火影|2018-01-15|g|S||
+艾|四代目雷影|四代雷影|2018-05-19|g|S||
+千手柱间||初代火影|2018-09-14|g|S||
+宇智波斑||斑爷|2019-01-11|g|S||
+长门|秽土转生|秽土长门|2019-05-17|g|S||
+猿飞日斩|秽土转生|秽土三代 秽土日斩|2019-09-06|g|S||
+波风水门|秽土转生|秽土水门|2020-01-10|g|S||
+纲手|百豪|百豪纲手|2020-05-15|g|S||
+千手扉间|秽土转生|秽土扉间 秽土二代|2020-09-04|g|S||
+宇智波斑|白面具|白面具斑 白斑|2021-01-08|g|S||
+宇智波斑|秽土转生|秽土斑|2021-05-14|g|S||
+药师兜|仙人模式|仙兜|2021-09|g|S||
+宇智波鼬|秽土转生|秽土鼬|2022-01|g|S||
+千手柱间|秽土转生|秽土柱间|2022-05-13|g|S||
+宇智波带土|忍界大战|忍战带土|2022-09-09|g|S||
+迈特凯|死门|八门凯 死门凯|2023-01|g|S||
+漩涡鸣人|九喇嘛连结|金鸣|2023-05-19|g|S||
+春野樱|忍界大战|忍战樱|2023-09|g|S||
+宇智波佐助|永恒万花筒|永万佐助|2024-01-05|g|S||
+宇智波斑|秽土转生·解|解斑|2024-05-17|g|S||
+艾|忍界大战|忍战雷影|2024-09|g|S||
+旗木卡卡西|须佐能乎|须佐卡|2025-01|g|S||
+自来也|传说中的三忍|三忍自来也|2025-05-16|g|S||
+波风水门|九喇嘛连结|金水门|2025-09-05|g|S||
+宇智波带土|十尾人柱力|十尾带土|2026-01|g|S||
+纲手|传说中的三忍|三忍纲手|2026-05|g|S||
+宇智波鼬|晓·朱|晓朱鼬|2026-09|g|S||
+漩涡鸣人|阳之力|阳鸣|2027-01|g|S||
+宇智波鼬|晓|高招鼬|2016-03-25|g|A||
+迪达拉|||2016-07-15|g|A||
+小南|||2016-11-11|g|A||
+宇智波止水||止水|2017-03-24|g|A||
+旗木卡卡西|万花筒写轮眼|神威卡卡西 万花筒卡卡西|2017-07-21|g|A||
+漩涡鸣人|仙人模式|仙鸣|2017-11-10|g|A||
+奇拉比||比大叔|2018-03-16|g|A||
+宇智波佐助|万花筒写轮眼|万花筒佐助|2018-07-20|g|A||
+照美冥|五代目水影|水影|2018-11-18|g|A||
+春野樱|百豪|百豪樱|2019-03-16|g|A||
+大蛇丸|晓|晓蛇|2019-07-11|g|A||
+我爱罗|忍界大战|忍战我爱罗|2019-11-15|g|A||
+药师兜|半蛇斗篷|半蛇兜|2020-03|g|A||
+漩涡鸣人|九尾查克拉|九尾鸣人|2020-07|g|A||
+猿飞木叶丸|博人传|木叶丸|2020-11|g|A||
+迪达拉|秽土转生|秽土迪达拉|2021-03|g|A||
+宇智波佐助|须佐能乎|须佐佐助|2021-07|g|A||
+黑土|||2021-11|g|A||
+奇拉比|忍界大战|忍战奇拉比|2022-03|g|A||
+波风水门|青年|青年水门 青水|2022-07-15|g|A||
+达鲁伊|博人传||2022-11-04|g|A||
+艾|青年|青年艾|2023-03-03|g|A||
+长门|青年|青年长门|2023-07-14|g|A||
+长十郎|六代目水影||2023-11-10|g|A||
+日向宁次|忍界大战|忍战宁次|2024-03|g|A||
+漩涡博人|桃式显现|桃式博人|2024-07-05|g|A||
+李洛克|忍界大战|忍战李|2024-11-08|g|A||
+蝎|绯流琥|绯流琥蝎|2025-03-21|g|A||
+桃地再不斩|秽土转生|秽土再不斩|2025-07|g|A||
+迪达拉|晓创生|晓创生迪达拉 晓迪|2026-03|g|A||
+宇智波佐助|兄弟之战|兄弟佐助|2026-07|g|A||
+楔二川木||川木|2026-11|g|A||11月公告说延迟上线，具体日期看游戏内。
+鬼灯幻月|二代目水影|二水|2019-04|r|S||上线月份两个来源不一致（4月或8月）。
+金角·银角|秽土转生|金银角|2019-10|r|S||
+无|二代目土影|二代土影|2020-04-10|r|S||
+半藏|秽土转生|山椒鱼|2020-10-16|r|S||
+艾|三代目雷影|三代雷影 三雷|2021-04-16|r|S|2021-08-09|
+佩恩|超·天道|超天道 天道超|2021-10|r|S||
+罗砂|四代目风影|四代风影|2022-04-01|r|S||
+宇智波斑|木叶创立|创立斑|2022-10|r|S|2023-01-23|
+大野木|忍界大战|三代土影 小土豆|2023-02|r|S||
+大筒木金式|博人传|金式|2023-06|r|S||
+宇智波带土|红夜之刃|红月带土 红夜带土|2023-10|r|S|2024-01-31|
+千手柱间|木叶创立|创立柱间|2024-02-01|r|S|2024-05-31|
+大筒木桃式||桃式|2024-06-01|r|S||
+宇智波止水|须佐能乎|须佐止水|2024-09-30|r|S||
+大筒木舍人|最终章|舍人|2025-02-01|r|S|2025-05-31|
+漩涡鸣人|暴怒·第六尾|六尾鸣人|2025-06-01|r|S||
+神农|羁绊||2025-06-01|r|A||
+宇智波斑|五影会谈|会谈斑 五影斑 会谈带土|2025-09-29|r|S|2026-01-25|官方名是宇智波斑，剧情里是带土假扮。
+机械鸣人|初始形态|机械鸣人|2025-09-29|r|A|2026-01-25|
+宇智波斑|神驹佑将|神驹斑 佑将斑|2026-01-30|r|S||
+大筒木浦式|异星钓者|浦式|2026-06-01|r|S||
+勘九郎|指导上忍||2026-06-01|r|A||
+大蛇丸|传说中的三忍|三忍大蛇丸|2026-09-24|r|S|2027-01-18|
+角都|晓·北|晓北角都|2026-09-24|r|A|2027-01-18|
+枫|新佩恩六道|枫||d|B||
+佩恩|饿鬼道|饿鬼道|2024-10|d|A||
+佩恩|畜生道|畜生道|2025-10-01|d|A||
+佩恩|人间道|人间道|2024-07|d|A||
+猿飞日斩|三忍之师|三忍之师|2022-04|d|A||
+角都|秽土转生|秽土角都|2024-04|d|A||
+由木人||二位由木人|2021-09|d|B||
+迈特凯||凯 青春凯||s|A||
+干柿鬼鲛||鬼鲛||s|A||另有老资料说在积分赛商店。
+蝎||赤砂之蝎||j|A||
+李洛克||小李||v|B||V1可得。
+日向宁次||宁次||v|A||V6可得。
+我爱罗||||v|A||V10可得。
+手鞠||||q|||
+静音||||q|||
+鬼童丸||||q|||
+左近右近||||q|||
+日向花火||花火||q|||
+海野伊鲁卡||伊鲁卡||q|||
+多由也||||q|||
+次郎坊||||q|||
+月光疾风||||q|||
+萨克镫||||q|||
+宇智波佐助|写轮眼|写轮眼佐助||q|||
+宇智波鼬|暗部|暗部鼬||x|||
+漩涡玖辛奈||玖辛奈 鸣妈||x|||
+通草野饵人|忍刀七人众|饵人||x|||
+漩涡鸣人|新春限定|新春鸣人||x|||
+犬冢牙|疾风传|牙||x|||
+秋道丁次|忍界大战|丁次||x|||
+萨姆伊|忍界大战|忍战萨姆伊||x|||
+奈良鹿丸|最终章|最终章鹿丸|2025-02|f|||
+雨琉|羁绊|雨琉|2025-06-27|f||2025-06-30|
+春野樱|赛事限定|赛事樱|2024-11|f|||当时靠看秋季赛决赛领兑换币。
+宇智波佐助|篮球之星|篮球佐助|2026-10|f|||
+旗木卡卡西·宇智波带土|十一周年|卡卡西带土|2026-12|f|S||
+自来也|妖怪奇谭|妖怪自来也|2026-12|t|A||`.split("\n").map(l=>{const [n,form,alias,date,type,rank,to,note]=l.split("|");return{n,form,alias,date,type,rank,to,note,full:form?`${n}「${form}」`:n}});
+
+const BASES="弥彦|漩涡鸣人·自来也|漩涡鸣人·宇智波佐助|漩涡鸣人|漩涡博人|漩涡玖辛奈|宇智波佐良娜|宇智波佐助|宇智波鼬|宇智波斑|宇智波带土|宇智波止水|宇智波泉奈|千手扉间|千手柱间|波风水门|大蛇丸|自来也|纲手|猿飞阿斯玛|猿飞日斩|猿飞未来|猿飞木叶丸|木叶丸军团|木叶丸|旗木卡卡西|日向雏田|日向宁次|日向花火|春野樱|迪达拉|药师兜|药师野乃宇|佩恩·六道|佩恩|迈特凯|迈特戴|李洛克|梅塔尔·李|天天|手鞠|勘九郎|我爱罗|桃地再不斩|白|蝎|角都|飞段|长门|小南|干柿鬼鲛|鬼灯幻月|鬼灯满月|鬼灯水月|照美冥|长十郎|青|不知火玄间|静音|海野伊鲁卡|御手洗红豆|夕日红|惠比寿|油女志乃|油女取根|油女龙马|犬塚牙|犬塚花|山中井野|山中井阵|山中风|奈良鹿丸|奈良鹿台|秋道丁次|秋道蝶蝶|艾|奇拉比|二位由木人|矢仓|老紫|汉|羽高|不缘|不风|不立土|不动|大野木|黑土|赤土|黄土|无梨甚八|无|萨姆伊|麻布伊|希|达鲁伊|卡鲁伊|奥摩伊|土台|马基|枫|千代|阿三|阿飞|绝|黑绝|神秘面具男|圈圈脸|志村团藏|加藤断|野原琳|大和|佐井|重吾|香燐|次郎坊|鬼童丸|多由也|左近右近|君麻吕|托斯·砧|萨克·镫|金·槌|金角·银角|金角|半藏|罗砂|三代目风影|烈斗|雨琉|雨乃|神农|大筒木舍人|大筒木桃式|大筒木浦式|大筒木金式|月光疾风|卯月夕颜|神月出云|钢子铁|并足雷同|山城青叶|地陆|三船|紫阳花|红莲|森乃伊比喜|水木|通草野饵人|西瓜山河豚鬼|林檎雨由利|栗霰串丸|丸星古介|伊势乌冬|摩托伊|伊豆野山葵|风祭萌黄|笕堇|新希|尤鲁伊|阿茨伊|壹·叁|贰|卑留呼|结乃|静香|荒谷|巳月|帕库拉|狩|机械鸣人".split("|").sort((a,b)=>b.length-a.length);
+const key=t=>t.replace(/[「」【】\[\]\s·・]/g,"").replace(/冢/g,"塚");
+(function(){
+  const have=new Set(DB.map(x=>key(x.n+x.form)));
+  ["宇智波鼬","猿飞木叶丸","达鲁伊","佩恩天道超","大筒木金式","神秘面具男红夜之刃","二位由木人二尾人柱力"].forEach(v=>have.add(key(v)));
+  const site={};"千手扉间永夜逐光A;宇智波佐助篮球之星A;白中秋限定B;大蛇丸传说中的三忍S;角都晓·北A;宇智波鼬晓·朱S;阿茨伊C;不立土A;飞段晓·三A;枫夏日限定B;千手柱间侠隐江湖A;波风水门侠隐江湖A;药师兜少年C;宇智波佐助兄弟之战A;金角尾兽状态S;矢仓奇拉比落风传B;日向雏田八极宗师B;春野樱沙滩排球A;大筒木浦式异星钓者S;勘九郎指导上忍A;惠比寿少年C;漩涡鸣人·自来也修行之旅S;纲手传说中的三忍S;夕日红少女B;油女取根漂泊寻者B;志村团藏漂泊寻者A;干柿鬼鲛青年A;奈良鹿台C;迪达拉晓创生A;二位由木人奇拉比落风传B;猿飞阿斯玛神驹佑将A;小南神驹佑将A;天天神驹佑将B;雨乃B;旗木卡卡西神威对决A;宇智波斑神驹佑将S;宇智波带土十尾人柱力S;秋道丁次赛事限定C;荒谷C;漩涡鸣人·宇智波佐助S;静音冬日睡衣B;迈特凯青春爆炸A;纲手妖怪奇谭A;巳月仙人模式A;佩恩畜生道B;圈圈脸大和A;大野木侠隐江湖A;宇智波佐助侠隐江湖A;机械鸣人初始形态A;宇智波斑五影会谈S;重吾忍界大战B;波风水门九喇嘛连结S;新希C;土台忍界大战A;卯月夕颜忍界大战B;日向花火武当宗师B;香燐夏日限定B;黑土夏日限定A;桃地再不斩秽土转生A;佩恩地狱道B;烈斗初代目风影S;雨琉羁绊B;漩涡鸣人暴怒·第六尾S;神农羁绊A;宇智波斑少年C;自来也传说中的三忍S;宇智波带土漂泊浪客A;野原琳漂泊浪客B;宇智波泉奈A;阿三B;药师野乃宇C;蝎绯流琥A;佐井最终章B;油女龙马B;不动A;大筒木舍人最终章S;药师兜新春限定B;大蛇丸新春限定A;御手洗红豆新春限定B;旗木卡卡西须佐能乎S;山中井野赛事限定C;月光疾风秽土转生B;夕日红冬日限定B;马基B;黑绝A;李洛克忍界大战A;佩恩饿鬼道B;药师兜侠隐江湖A;宇智波止水须佐能乎S;犬塚花B;艾忍界大战S;笕堇C;奈良鹿丸最终章B;旗木卡卡西幻之真容A;日向雏田最终章A;宇智波鼬夏日限定A;漩涡博人桃式显现A;佩恩人间道B;白秽土转生B;天天峨眉宗师B;千手扉间少年C;春野樱赛事限定C;大筒木桃式S;宇智波斑秽土转生·解S;小南漂泊浪客A;君麻吕漂泊浪客B;角都秽土转生A;壹·叁火之意志继承者B;日向宁次忍界大战A;枫新佩恩六道B;我爱罗新春限定A;大和新春限定B;千手柱间木叶创立S;萨姆伊新春限定B;宇智波佐助永恒万花筒S;日向花火冬日限定B;鬼灯满月忍刀七人众B;不缘A;长十郎六代目水影A;宇智波鼬红夜之刃B;纲手侠隐江湖A;漩涡鸣人中秋限定B;神秘面具男红夜之刃S;春野樱忍界大战S;尤鲁伊C;贰火之意志继承者B;卑留呼火之意志继承者A;山中风B;长门青年A;羽高新佩恩六道B;李洛克截拳宗师B;帕库拉元气夏日B;千手柱间少年C;大筒木金式S;漩涡鸣人九喇嘛连结S;佩恩·六道漂泊浪客A;梅塔尔·李C;飞段晓创生A;宇智波佐助忍者之路B;三船青年A;秋道蝶蝶C;艾青年A;汉新佩恩六道B;紫阳花B;大野木忍界大战S;赤土新春限定B;迪达拉新春限定A;黑土新春限定B;迈特凯死门S;宇智波佐助赛事限定C;御手洗红豆冬日限定B;迈特戴C;照美冥侠隐江湖A;三代目风影秽土转生S;达鲁伊五代目雷影A;老紫新佩恩六道B;不风A;宇智波斑木叶创立S;弥彦少年C;奈良鹿丸忍界大战B;宇智波带土忍界大战S;丸星古介C;海野伊鲁卡西装B;神秘面具男忍者之路A;日向雏田忍者之路B;日向宁次咏春宗师B;香燐忍界大战B;波风水门青年A;静音元气夏日B;旗木卡卡西元气夏日A;山中井阵C;千手柱间秽土转生S;猿飞日斩三忍之师A;矢仓新佩恩六道B;千手扉间漂泊武士A;罗砂四代目风影S;春野樱忍者少女B;奇拉比忍界大战A;纲手少女C;摩托伊B;伊势乌冬B;宇智波止水新春限定A;秋道丁次新春限定B;佐井新春限定B;宇智波鼬秽土转生S;伊豆野山葵C;漩涡鸣人赛事限定C;漩涡玖辛奈冬日限定B;天天忍界大战A;二位由木人新佩恩六道B;自来也舞之豪杰S;黑土四代目土影A;赤土B;飞段恶灵之影A;大蛇丸少年C;佩恩·天道超S;猿飞未来B;药师兜仙人模式S;多由也秽土转生C;猿飞阿斯玛七夕限定A;夕日红七夕限定B;李洛克木叶飞人B;日向雏田忍者少女B;宇智波佐助须佐能乎A;西瓜山河豚鬼忍刀七人众B;野原琳元气少女B;加藤断A;长门少年C;宇智波斑秽土转生S;大和木叶工匠B;结乃岩部C;迈特凯忍界大战A;艾三代目雷影S;风祭萌黄B;桃地再不斩漂泊武士A;迪达拉秽土转生A;宇智波佐良娜C;油女取根B;小南新春限定A;日向宁次新春限定B;奈良鹿丸新春限定B;蝎晓创生A;宇智波斑白面具S;并足雷同C;春野樱冬日限定B;旗木卡卡西忍界大战A;狩秽土转生B;宇智波带土暴怒A;天天忍者少女B;猿飞木叶丸A;半藏秽土转生S;佐井中秋限定B;左近右近秽土转生C;巳月C;山中井野忍者少女B;千手扉间秽土转生S;枫七尾人柱力B;卯月夕颜七夕限定B;月光疾风七夕限定B;白漂泊武士B;照美冥夏日泳装A;漩涡鸣人九尾查克拉A;角都晓创生A;奇拉比少年C;千代近松十人卫A;静香C;漩涡博人C;纲手百豪S;林檎雨由利忍刀七人众B;黄土忍界大战A;无二代目土影S;香燐鹰B;药师兜半蛇斗篷A;漩涡玖辛奈少女C;犬塚牙忍界大战B;日向雏田新春限定B;油女志乃新春限定B;山城青叶C;宇智波鼬新春限定A;波风水门秽土转生S;地陆A;黑土冬日限定B;宇智波佐助疾风传咒印A;萨姆伊忍界大战B;我爱罗忍界大战A;日向花火和服B;鬼童丸秽土转生C;金角·银角秽土转生S;羽高六尾人柱力B;宇智波止水忍者新秀C;天天中华面点师B;猿飞日斩秽土转生S;小南夏日泳装A;秋道丁次忍界大战A;麻布伊C;手鞠忍界大战B;李洛克夏日泳装B;大蛇丸晓A;猿飞阿斯玛秽土转生A;自来也少年C;重吾鹰B;长门秽土转生S;野原琳特别护理B;次郎坊秽土转生C;鬼灯幻月二代目水影S;干柿鬼鲛鲛肌融合A;山中井野忍界大战B;油女志乃忍界大战B;大野木三代目土影S;春野樱百豪A;无梨甚八忍刀七人众B;波风水门新春限定A;不知火玄间C;静音新春限定B;漩涡玖辛奈新春限定B;宇智波斑S;汉五尾人柱力B;香燐冬日限定B;三船A;长十郎B;照美冥五代目水影A;青C;栗霰串丸忍刀七人众B;君麻吕恶灵之影B;勘九郎忍界大战A;帕库拉B;宇智波鼬忍者新秀C;日向宁次中秋限定B;千手柱间S;佐井忍界大战B;纲手夏日泳装B;猿飞日斩火影继承人A;神月出云C;黑土B;宇智波佐助万花筒写轮眼A;萨姆伊夏日泳装B;鬼灯水月鹰B;志村团藏A;小南青蛙小队C;我爱罗凭依体B;希C;艾四代目雷影S;红莲B;达鲁伊A;卡鲁伊C;佩恩修罗道B;森乃伊比喜B;奇拉比A;山中井野新春限定B;旗木卡卡西新春限定B;犬塚牙新春限定B;奥摩伊B;水木咒印C;佩恩畜生道B;千手扉间S;老紫四尾人柱力B;天天冬日限定B;自来也仙人模式S;绝A;夕日红和服B;托斯·砧C;漩涡鸣人仙人模式A;通草野饵人忍刀七人众B;药师兜恶灵之影B;漩涡鸣人第四尾B;大蛇丸木叶三忍B;金·槌C;神秘面具男S;惠比寿B;矢仓三尾人柱力B;钢子铁C;旗木卡卡西万花筒写轮眼A;日向雏田元气夏日B;纲手木叶三忍B;卯月夕颜B;萨克·镫C;李洛克醉拳B;野原琳B;二位由木人二尾人柱力B;木叶丸疾风传B;春野樱忍者新秀C;自来也木叶三忍B;宇智波鼬须佐能乎S;蝎百机操演A;飞段死司凭血A;大和暗部B;宇智波止水A;犬塚牙疾风传B;御手洗红豆夏日泳装B;漩涡鸣人新春限定B;月光疾风C;鬼灯水月B;佩恩天道S;漩涡鸣人忍者学员C;猿飞日斩S;千代B;油女志乃疾风传B;角都A;香燐B;宇智波鼬暗部B;秋道丁次疾风传B;宇智波佐助新春限定B;春野樱新春限定B;日向雏田疾风传B;日向雏田冬日限定B;日向花火C;手鞠镰多利C;手鞠疾风传B;左近右近C;山中井野夏日泳装B;旗木卡卡西暗部B;鬼童丸C;春野樱夏日泳装B;迪达拉A;李洛克疾风传B;日向宁次疾风传B;次郎坊C;海野伊鲁卡C;大和B;佐井B;漩涡鸣人疾风传B;宇智波佐助写轮眼C;漩涡玖辛奈B;多由也C;角都地怨虞A;阿飞A;飞段A;重吾B;宇智波鼬A;李洛克杜门B;静音C;旗木卡卡西少年B;天天新春风旗袍C;春野樱疾风传B;山中井野疾风传B;天天疾风传B;宇智波带土少年B;勘九郎疾风传B;漩涡鸣人C;漩涡鸣人第一尾B;宇智波佐助C;宇智波佐助疾风传B;宇智波佐助咒印B;春野樱C;山中井野C;奈良鹿丸C;旗木卡卡西A;迈特凯A;秋道丁次C;奈良鹿丸疾风传B;迈特凯惊门A;日向雏田C;猿飞阿斯玛A;犬塚牙C;油女志乃C;日向宁次C;李洛克C;天天C;木叶丸军团C;御手洗红豆B;夕日红B;手鞠C;我爱罗疾风传A;我爱罗B;勘九郎C;桃地再不斩A;白B;自来也S;大蛇丸S;纲手S;波风水门S;君麻吕B;君麻吕咒印B;药师兜B;小南A;蝎A;干柿鬼鲛A".split(";").forEach(e=>site[key(e.slice(0,-1))]=e.slice(-1));
+  DB.forEach(x=>{const r=site[key(x.n+x.form)];if(!r)return;if(!x.rank)x.rank=r;else if(x.rank!==r)x.note=(x.note?x.note+"<br>":"")+`品级有出入：资料站标的是${r}忍，以游戏内为准。`});
+  const add=(str,type)=>str.split(";").forEach(e=>{const rank=e.slice(-1),name=e.slice(0,-1);
+    if(have.has(key(name)))return;have.add(key(name));
+    const n=BASES.find(b=>name.startsWith(b))||name,form=name.slice(n.length);
+    DB.push({n,form,alias:"",date:"",type,rank,to:"",note:"",full:form?`${n}「${form}」`:n})});
+  add("千手扉间永夜逐光A;宇智波佐助篮球之星A;白中秋限定B;大蛇丸传说中的三忍S;角都晓·北A;宇智波鼬晓·朱S;阿茨伊C;不立土A;飞段晓·三A;枫夏日限定B;千手柱间侠隐江湖A;波风水门侠隐江湖A;药师兜少年C;宇智波佐助兄弟之战A;金角尾兽状态S;矢仓奇拉比落风传B;日向雏田八极宗师B;春野樱沙滩排球A;大筒木浦式异星钓者S;勘九郎指导上忍A;惠比寿少年C;漩涡鸣人·自来也修行之旅S;纲手传说中的三忍S;夕日红少女B;油女取根漂泊寻者B;志村团藏漂泊寻者A;干柿鬼鲛青年A;奈良鹿台C;迪达拉晓创生A;二位由木人奇拉比落风传B;猿飞阿斯玛神驹佑将A;小南神驹佑将A;天天神驹佑将B;雨乃B;旗木卡卡西神威对决A;宇智波斑神驹佑将S;宇智波带土十尾人柱力S;秋道丁次赛事限定C;荒谷C;漩涡鸣人·宇智波佐助S;静音冬日睡衣B;迈特凯青春爆炸A;纲手妖怪奇谭A;巳月仙人模式A;佩恩畜生道B;圈圈脸大和A;大野木侠隐江湖A;宇智波佐助侠隐江湖A;机械鸣人初始形态A;宇智波斑五影会谈S;重吾忍界大战B;波风水门九喇嘛连结S;新希C;土台忍界大战A;卯月夕颜忍界大战B;日向花火武当宗师B;香燐夏日限定B;黑土夏日限定A;桃地再不斩秽土转生A;佩恩地狱道B;烈斗初代目风影S;雨琉羁绊B;漩涡鸣人暴怒·第六尾S;神农羁绊A;宇智波斑少年C;自来也传说中的三忍S;宇智波带土漂泊浪客A;野原琳漂泊浪客B;宇智波泉奈A;阿三B;药师野乃宇C;蝎绯流琥A;佐井最终章B;油女龙马B;不动A;大筒木舍人最终章S;药师兜新春限定B;大蛇丸新春限定A;御手洗红豆新春限定B;旗木卡卡西须佐能乎S;山中井野赛事限定C;月光疾风秽土转生B;夕日红冬日限定B;马基B;黑绝A;李洛克忍界大战A;佩恩饿鬼道B;药师兜侠隐江湖A;宇智波止水须佐能乎S;犬塚花B;艾忍界大战S;笕堇C;奈良鹿丸最终章B;旗木卡卡西幻之真容A;日向雏田最终章A;宇智波鼬夏日限定A;漩涡博人桃式显现A;佩恩人间道B;白秽土转生B;天天峨眉宗师B;千手扉间少年C;春野樱赛事限定C;大筒木桃式S;宇智波斑秽土转生·解S;小南漂泊浪客A;君麻吕漂泊浪客B;角都秽土转生A;壹·叁火之意志继承者B;日向宁次忍界大战A;枫新佩恩六道B;我爱罗新春限定A;大和新春限定B;千手柱间木叶创立S;萨姆伊新春限定B;宇智波佐助永恒万花筒S;日向花火冬日限定B;鬼灯满月忍刀七人众B;不缘A;长十郎六代目水影A;宇智波鼬红夜之刃B;纲手侠隐江湖A;漩涡鸣人中秋限定B;神秘面具男红夜之刃S;春野樱忍界大战S;尤鲁伊C;贰火之意志继承者B;卑留呼火之意志继承者A;山中风B;长门青年A;羽高新佩恩六道B;李洛克截拳宗师B;帕库拉元气夏日B;千手柱间少年C;大筒木金式S;漩涡鸣人九喇嘛连结S;佩恩·六道漂泊浪客A;梅塔尔·李C;飞段晓创生A;宇智波佐助忍者之路B;三船青年A;秋道蝶蝶C;艾青年A;汉新佩恩六道B;紫阳花B;大野木忍界大战S;赤土新春限定B;迪达拉新春限定A;黑土新春限定B;迈特凯死门S;宇智波佐助赛事限定C;御手洗红豆冬日限定B;迈特戴C;照美冥侠隐江湖A;三代目风影秽土转生S;达鲁伊五代目雷影A;老紫新佩恩六道B;不风A;宇智波斑木叶创立S;弥彦少年C;奈良鹿丸忍界大战B;宇智波带土忍界大战S;丸星古介C;海野伊鲁卡西装B;神秘面具男忍者之路A;日向雏田忍者之路B;日向宁次咏春宗师B;香燐忍界大战B;波风水门青年A;静音元气夏日B;旗木卡卡西元气夏日A;山中井阵C;千手柱间秽土转生S;猿飞日斩三忍之师A;矢仓新佩恩六道B;千手扉间漂泊武士A;罗砂四代目风影S;春野樱忍者少女B;奇拉比忍界大战A;纲手少女C;摩托伊B;伊势乌冬B;宇智波止水新春限定A;秋道丁次新春限定B;佐井新春限定B;宇智波鼬秽土转生S;伊豆野山葵C;漩涡鸣人赛事限定C;漩涡玖辛奈冬日限定B;天天忍界大战A;二位由木人新佩恩六道B;自来也舞之豪杰S;黑土四代目土影A;赤土B;飞段恶灵之影A;大蛇丸少年C;佩恩·天道超S;猿飞未来B;药师兜仙人模式S;多由也秽土转生C;猿飞阿斯玛七夕限定A;夕日红七夕限定B;李洛克木叶飞人B;日向雏田忍者少女B;宇智波佐助须佐能乎A;西瓜山河豚鬼忍刀七人众B;野原琳元气少女B;加藤断A;长门少年C;宇智波斑秽土转生S;大和木叶工匠B;结乃岩部C;迈特凯忍界大战A;艾三代目雷影S;风祭萌黄B;桃地再不斩漂泊武士A;迪达拉秽土转生A;宇智波佐良娜C;油女取根B;小南新春限定A;日向宁次新春限定B;奈良鹿丸新春限定B;蝎晓创生A;宇智波斑白面具S;并足雷同C;春野樱冬日限定B;旗木卡卡西忍界大战A;狩秽土转生B;宇智波带土暴怒A;天天忍者少女B;猿飞木叶丸A;半藏秽土转生S;佐井中秋限定B;左近右近秽土转生C;巳月C;山中井野忍者少女B;千手扉间秽土转生S;枫七尾人柱力B;卯月夕颜七夕限定B;月光疾风七夕限定B;白漂泊武士B;照美冥夏日泳装A;漩涡鸣人九尾查克拉A;角都晓创生A;奇拉比少年C;千代近松十人卫A;静香C;漩涡博人C;纲手百豪S;林檎雨由利忍刀七人众B;黄土忍界大战A;无二代目土影S;香燐鹰B;药师兜半蛇斗篷A;漩涡玖辛奈少女C;犬塚牙忍界大战B;日向雏田新春限定B;油女志乃新春限定B;山城青叶C;宇智波鼬新春限定A;波风水门秽土转生S;地陆A;黑土冬日限定B;宇智波佐助疾风传咒印A;萨姆伊忍界大战B;我爱罗忍界大战A;日向花火和服B;鬼童丸秽土转生C;金角·银角秽土转生S;羽高六尾人柱力B;宇智波止水忍者新秀C;天天中华面点师B;猿飞日斩秽土转生S;小南夏日泳装A;秋道丁次忍界大战A;麻布伊C;手鞠忍界大战B;李洛克夏日泳装B;大蛇丸晓A;猿飞阿斯玛秽土转生A;自来也少年C;重吾鹰B;长门秽土转生S;野原琳特别护理B;次郎坊秽土转生C;鬼灯幻月二代目水影S;干柿鬼鲛鲛肌融合A;山中井野忍界大战B;油女志乃忍界大战B;大野木三代目土影S;春野樱百豪A;无梨甚八忍刀七人众B;波风水门新春限定A;不知火玄间C;静音新春限定B;漩涡玖辛奈新春限定B;宇智波斑S;汉五尾人柱力B;香燐冬日限定B;三船A;长十郎B;照美冥五代目水影A;青C;栗霰串丸忍刀七人众B;君麻吕恶灵之影B;勘九郎忍界大战A;帕库拉B;宇智波鼬忍者新秀C;日向宁次中秋限定B;千手柱间S;佐井忍界大战B;纲手夏日泳装B;猿飞日斩火影继承人A;神月出云C;黑土B;宇智波佐助万花筒写轮眼A;萨姆伊夏日泳装B;鬼灯水月鹰B;志村团藏A;小南青蛙小队C;我爱罗凭依体B;希C;艾四代目雷影S;红莲B;达鲁伊A;卡鲁伊C;佩恩修罗道B;森乃伊比喜B;奇拉比A;山中井野新春限定B;旗木卡卡西新春限定B;犬塚牙新春限定B;奥摩伊B;水木咒印C;佩恩畜生道B;千手扉间S;老紫四尾人柱力B;天天冬日限定B;自来也仙人模式S;绝A;夕日红和服B;托斯·砧C;漩涡鸣人仙人模式A;通草野饵人忍刀七人众B;药师兜恶灵之影B;漩涡鸣人第四尾B;大蛇丸木叶三忍B;金·槌C;神秘面具男S;惠比寿B;矢仓三尾人柱力B;钢子铁C;旗木卡卡西万花筒写轮眼A;日向雏田元气夏日B;纲手木叶三忍B;卯月夕颜B;萨克·镫C;李洛克醉拳B;野原琳B;二位由木人二尾人柱力B;木叶丸疾风传B;春野樱忍者新秀C;自来也木叶三忍B;宇智波鼬须佐能乎S;蝎百机操演A;飞段死司凭血A;大和暗部B;宇智波止水A;犬塚牙疾风传B;御手洗红豆夏日泳装B;漩涡鸣人新春限定B;月光疾风C;鬼灯水月B;佩恩天道S;漩涡鸣人忍者学员C;猿飞日斩S;千代B;油女志乃疾风传B;角都A;香燐B;宇智波鼬暗部B;秋道丁次疾风传B;宇智波佐助新春限定B;春野樱新春限定B;日向雏田疾风传B;日向雏田冬日限定B;日向花火C;手鞠镰多利C;手鞠疾风传B;左近右近C;山中井野夏日泳装B;旗木卡卡西暗部B;鬼童丸C;春野樱夏日泳装B;迪达拉A;李洛克疾风传B;日向宁次疾风传B;次郎坊C;海野伊鲁卡C;大和B;佐井B;漩涡鸣人疾风传B;宇智波佐助写轮眼C;漩涡玖辛奈B;多由也C;角都地怨虞A;阿飞A;飞段A;重吾B;宇智波鼬A;李洛克杜门B;静音C;旗木卡卡西少年B;天天新春风旗袍C;春野樱疾风传B;山中井野疾风传B;天天疾风传B;宇智波带土少年B;勘九郎疾风传B;漩涡鸣人C;漩涡鸣人第一尾B;宇智波佐助C;宇智波佐助疾风传B;宇智波佐助咒印B;春野樱C;山中井野C;奈良鹿丸C;旗木卡卡西A;迈特凯A;秋道丁次C;奈良鹿丸疾风传B;迈特凯惊门A;日向雏田C;猿飞阿斯玛A;犬塚牙C;油女志乃C;日向宁次C;李洛克C;天天C;木叶丸军团C;御手洗红豆B;夕日红B;手鞠C;我爱罗疾风传A;我爱罗B;勘九郎C;桃地再不斩A;白B;自来也S;大蛇丸S;纲手S;波风水门S;君麻吕B;君麻吕咒印B;药师兜B;小南A;蝎A;干柿鬼鲛A","u");add("漩涡鸣人暖阳悠憩S;宇智波佐助夜影慵眠S;春野樱樱之愈梦S;千手扉间澜刃鎏光A;旗木卡卡西炽浪逸影A;小南冥昼谕者A;宇智波带土幽刃凌夜A;神秘面具男百战S;波风水门怀刃玉郎A;日向雏田落霞秋水A;春野樱浮光绮夏A;宇智波斑骥玄凌霄S;志村团藏妄虚之瞳A;猿飞阿斯玛龙马精神A;宇智波鼬祥乌衔春A;宇智波鼬绛雪迎春A;小南千祥化福A;漩涡鸣人·宇智波佐助宿命连结S;纲手幽森绮巡A;大野木砾隐磐魂A;宇智波佐助烬影绝踪A;日向花火太极灵韵A;黑土晴浪礁歌A;宇智波鼬百战S;佩恩百战S;药师兜诡刃寒芒A;桃地再不斩刹寂鬼人A;宇智波鼬仲夏微光A;迈特凯钢铁之躯A;波风水门百战S;纲手冷玉豪情A;猿飞阿斯玛桀骜之刃A;大蛇丸百战S;神秘面具男斑之附身A;干柿鬼鲛狂野鲛鲨A;自来也蜀面豪杰S","k");
+})();
+
+const PRICE={
+2980:"宇智波带土暴怒;宇智波佐助疾风传咒印",
+1980:"旗木卡卡西忍界大战;宇智波鼬夏日限定;纲手妖怪奇谭;猿飞阿斯玛七夕限定;卑留呼火之意志继承者;宇智波止水新春限定;千手扉间漂泊武士;旗木卡卡西元气夏日;波风水门新春限定",
+980:"旗木卡卡西新春限定;日向雏田新春限定;纲手夏日泳装;萨姆伊夏日泳装;李洛克夏日泳装;君麻吕恶灵之影;油女志乃忍界大战;野原琳特别护理;日向花火和服"};
+Object.entries(PRICE).forEach(([p,names])=>names.split(";").forEach(n=>{const x=DB.find(v=>key(v.n+v.form)===key(n));if(!x){console.error("price miss "+n);return}
+  x.price=+p; if(x.type==="u"||x.type==="t")x.type="p"; else x.note=(x.note?x.note+"<br>":"")+`也出过点券版：${p}点券。`}));
+const F=re=>x=>re.test(x.form);
+const DUO=["金角·银角","壹·叁","漩涡鸣人·宇智波佐助","漩涡鸣人·自来也","旗木卡卡西·宇智波带土","左近右近"];
+const SERIES={"双人忍者":x=>DUO.includes(x.n),"新春":F(/新春/),"夏日":F(/夏日|沙滩/),"冬日":F(/冬日/),"中秋":F(/中秋/),"七夕":F(/七夕/),
+"永夜逐光":F(/永夜逐光/),"漂泊":F(/漂泊/),"侠隐江湖":F(/侠隐/),"神驹佑将":F(/神驹/),"百战":F(/百战/),
+"秽土转生":F(/秽土转生/),"忍界大战":F(/忍界大战/),"疾风传":F(/疾风传/),"博人传":F(/博人传/),"少年少女":F(/少年|^少女|忍者少女|元气少女/),"青年":F(/青年/),
+"晓":F(/晓/),"人柱力与尾兽":F(/人柱力|尾兽/),"新佩恩六道":F(/新佩恩六道/),"忍刀七人众":F(/忍刀七人众/),"历代影":F(/代目.影|代目水影|火影继承/),
+"仙人模式":F(/仙人模式/),"须佐能乎":F(/须佐能乎/),"万花筒":F(/万花筒/),"最终章":F(/最终章/),"传说中的三忍":F(/传说中的三忍/),"木叶三忍":F(/木叶三忍/),
+"恶灵之影":F(/恶灵之影/),"奇拉比落风传":F(/落风传/),"赛事限定":F(/赛事限定/),"忍者之路与新秀":F(/忍者之路|忍者新秀|忍者学员/),"宗师":F(/宗师/),
+"鹰小队":F(/^鹰$/),"暗部":F(/暗部/),"咒印":F(/咒印/),"火之意志":F(/火之意志/),"佩恩六道":x=>x.n==="佩恩"&&/道/.test(x.form),"九喇嘛连结":F(/九喇嘛/),
+"红夜之刃":F(/红夜/),"木叶创立":F(/木叶创立/),"百豪":F(/百豪/),"妖怪奇谭":F(/妖怪奇谭/),"羁绊":F(/羁绊/),"和服":F(/和服|旗袍/),
+"298":x=>x.price===2980,"198":x=>x.price===1980,"98":x=>x.price===980};
+const inSeries=(x,t)=>SERIES[t](x)&&(t==="百战"||x.type!=="k");
+
+(function(){
+  const get=n=>DB.find(x=>key(x.n+x.form)===key(n));
+  const t=get("千手扉间永夜逐光"); Object.assign(t,{date:"2026-11-20",type:"y",note:""});
+  const d=get("旗木卡卡西·宇智波带土十一周年"); if(d){const old=d.full; d.form="神威连结"; d.alias+=" 十一周年"; d.full=`${d.n}「神威连结」`}
+  if(!get("我爱罗冬日限定")) DB.push({n:"我爱罗",form:"冬日限定",alias:"",date:"",type:"u",rank:"",to:"",note:"11月版本的更新说明里提到了他。",full:"我爱罗「冬日限定」"});
+})();
+
+const NICK={
+"神秘面具男":"虎皮","宇智波佐助须佐能乎":"骨架","千手扉间秽土转生":"死二 战争机器","猿飞日斩秽土转生":"死三 死三代","波风水门秽土转生":"死水",
+"波风水门":"活水","千手扉间":"活二","宇智波斑秽土转生":"死斑","迪达拉秽土转生":"死迪","宇智波佐助疾风传咒印":"鸡翅 鸡翅佐助 咒佐",
+"宇智波佐助永恒万花筒":"紫狗","宇智波佐助万花筒写轮眼":"鹰佐","宇智波带土暴怒":"暴怒小孩","漩涡鸣人九喇嘛连结":"黄猿","宇智波斑白面具":"杨戬",
+"夕日红和服":"女装鼬","惠比寿":"黑色闪光 神秘眼镜男","重吾":"一拳超人","猿飞阿斯玛七夕限定":"爱情哥","迈特凯忍界大战":"青春哥",
+"药师兜仙人模式":"龙兜","药师兜半蛇斗篷":"斗篷兜","鬼灯幻月二代目水影":"小胡子","金角·银角秽土转生":"金毛银毛","无二代目土影":"木乃伊",
+"波风水门新春限定":"新水","波风水门侠隐江湖":"侠水","猿飞日斩火影继承人":"猴子 青年三代"};
+Object.entries(NICK).forEach(([n,v])=>{const x=DB.find(d=>key(d.n+d.form)===key(n));if(!x){console.error("nick miss "+n);return}
+  x.alias=[...new Set((x.alias+" "+v).split(" ").filter(Boolean))].join(" ")});
+DB.forEach(x=>x.alias=x.alias.replace(" 会谈带土",""));
+DB.filter(x=>x.n==="我爱罗").forEach(x=>x.alias=(x.alias+" 葫芦娃").trim());
+
+(function(){
+  const get=n=>{const x=DB.find(d=>key(d.n+d.form)===key(n));if(!x)console.error("miss "+n);return x};
+  Object.assign(get("宇智波泉奈"),{type:"n",note:""});
+  Object.assign(get("佩恩天道"),{type:"n",note:""});
+  Object.assign(get("药师野乃宇"),{type:"z",note:""});
+  DB.filter(x=>x.form.includes("侠隐")).forEach(x=>Object.assign(x,{type:"p",price:1980,note:""}));
+  get("波风水门侠隐江湖").date="2026-07-24";get("大野木侠隐江湖").date="2025-10-17";get("宇智波佐助侠隐江湖").date="2025-10-09";
+  get("波风水门侠隐江湖").note="首发时是在“绝密宝匣”里抽取兑换的。";
+  get("千手柱间侠隐江湖").note="也出过“侠隐寻珍”抽奖活动。";
+})();
+// 返场记录来自官方公告与媒体报道；预测是按记录推测的
+const BACK=[
+ [/侠隐/,"系列多次一起返场：2025年2月、9月，2026年1月、7–8月、10月","多半在2027年1–2月（春节前后），其次暑假或9–10月"],
+ [/漂泊/,"2025年9月、2026年10月出过返场","多半在2027年9–10月，4月前后也有可能"],
+ [/新春/,"多在春节前后返场，个别在其他时间","2027年1月下旬到2月（春节是2月6日）"],
+ [/冬日/,"2024年11月下旬、2025年12月下旬起返场过","2026年12月下旬到2027年1月"],
+ [/夏日|沙滩/,"2024年6–7月返场过","2027年6–8月"],
+ [/七夕/,"2025年2月情人节返场过","2027年2月情人节或8月七夕前后"],
+ [/赛事限定/,"2025年6–7月总决赛期间返场过","2027年6–7月春季总决赛期间"]];
+const REC={
+ "照美冥侠隐江湖":"2025年2月、9月，2026年7月24日、10月9日",
+ "纲手侠隐江湖":"2025年2月、9月，2026年8月7日、10月9日",
+ "药师兜侠隐江湖":"2025年2月、9月，2026年10月16日",
+ "大野木侠隐江湖":"2026年10月16日",
+ "千手柱间侠隐江湖":"2026年10月9日（侠隐寻珍）",
+ "宇智波佐助侠隐江湖":"2026年10月23日",
+ "波风水门侠隐江湖":"2026年7月24日首发，10月的绝密宝匣里又能换到",
+ "志村团藏漂泊寻者":"2026年4月24日–7月8日、11月20日起",
+ "千手扉间漂泊武士":"2025年9月12日、2026年10月16日",
+ "桃地再不斩漂泊武士":"2025年9月12日、2026年10月16日",
+ "白漂泊武士":"2025年9月12日、2026年10月16日",
+ "佩恩·六道漂泊浪客":"2025年9月12日"};
+function back(x){const b=BACK.find(v=>v[0].test(x.form));if(!b||x.type==="k")return null;
+  const r=REC[Object.keys(REC).find(n=>key(n)===key(x.n+x.form))];return{rec:r||"系列情况："+b[1],guess:b[2]}}
+const NOW="2026-12", TYPE={g:"高级招募（高招）",r:"忍法帖",d:"决斗场赛季奖励",s:"生存挑战商店",j:"积分赛商店",v:"V等级奖励",q:"每月签到自选",x:"限定招募",f:"活动免费领取",t:"限时点券商店",u:"还没查到",k:"时装战斗形态",p:"点券购买",n:"普通招募",z:"直购（18元）",y:"永夜逐光招募（点券抽奖）"};
+const BOXED=["宇智波斑「白面具」","长门「秽土转生」","波风水门「秽土转生」"];
+let save={};try{save=JSON.parse(localStorage.getItem("ninjaOwned"))||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem("ninjaOwned",JSON.stringify(save))}catch(e){}};
+{const o="旗木卡卡西·宇智波带土「十一周年」",n="旗木卡卡西·宇智波带土「神威连结」";if(save[o]&&!save[n]){save[n]=save[o];keep()}}
+const clean=t=>t.replace(/[「」【】\[\]\s·・]/g,"");
+const sub=(q,t)=>{let i=0;for(const c of t)if(c===q[i])i++;return i===q.length};
+let onlyMine=false;
+const day=d=>{const [y,m,dd]=d.split("-");return `${y}年${+m}月`+(dd?`${+dd}日`:"")};
+const months=d=>{const [y,m]=d.split("-");return +y*12+ +m};
+function upDate(x){
+  if(x.date) return day(x.date);
+  return "未查到";
+}
+function endDate(x){
+  if(x.to) return day(x.to)+(x.type==="r"?"（赛季结束）":"（活动结束）");
+  if(x.type==="g"||x.type==="r"){
+    const nx=DB.filter(y=>y.type===x.type&&(x.type==="r"||y.rank===x.rank)&&y.date>x.date).map(y=>y.date).sort()[0];
+    if(x.date.slice(0,7)>NOW) return "还没上架";
+    if(nx&&months(nx)-months(x.date)<=5){
+      const what=x.type==="g"?`下一个高招${x.rank}忍上架`:"下一季开启";
+      return nx.slice(0,7)>NOW?`预计${day(nx)}（${what}时）`:`约${day(nx)}（按${what}推算）`;
+    }
+    const m=months(x.date)+3;
+    return `约${Math.floor(m/12)}年${m%12+1}月（按每期4个月推算）`;
+  }
+  return {d:"赛季结束后转到决斗季兑换商店",s:"长期开放",j:"长期开放",v:"长期有效",q:"轮换，当月可选名单看游戏内",x:"当月限定，过期等返场",f:"未查到",t:"限时，以游戏内为准",u:"未查到",k:"未查到",p:"看返场时间，以游戏内为准",n:"长期开放",z:"看游戏内活动时间",y:"看活动页，以游戏内为准"}[x.type];
+}
+function howTo(x,have){
+  const full=x.rank==="S"?100:40, lack=Math.max(0,full-have);
+  if(x.date.slice(0,7)>NOW&&x.type==="g") return `${day(x.date)}上架，现在开始攒金币。用下面的计算器算要攒多少、花多少。`;
+  if(x.type==="g"){
+    if(x.full==="宇智波鼬「晓·朱」") return `目前仍是当期高招S忍，下个S忍上架前可直接高招。保底每10抽至少1片，你还差${lack}片。`;
+    if(x.full==="楔二川木") return `当期高招A忍，上架后直接高招。你还差${lack}片。`;
+    const lo=x.rank==="S"?430:300, hi=x.rank==="S"?680:420;
+    return `首发卡池应该已经下架。常见补碎片途径：许愿宝库、宝匣等返场活动，组织祈愿，特权商店（要一定V等级）。你还差${lack}片，按玩家估算的每片${lo}–${hi}金币，约需 <b>${f(lack*lo)}–${f(lack*hi)}金币</b>。先在游戏里确认哪条途径现在有这名忍者。`+(BOXED.includes(x.full)?"<br>它在2026年9–10月的绝密宝匣返过场（已结束），可以留意下一次。":"");
+  }
+  if(x.type==="r"){
+    if(x.date.startsWith("2026-09")) return x.rank==="S"?"本季忍法帖正在进行：开198元传说版，升到160级拿齐100片。看下面“忍法帖”页算等级。":"本季忍法帖正在进行：开25元豪华版，升到60级拿40片。";
+    if(x.rank==="A") return "所在赛季已结束。官方说25元豪华版忍法帖可拿往期A忍（续杯机制，2025年6月起），能否拿到这一名请看游戏内“获取途径”。";
+    if(x.date>="2025-06") return `赛季已结束。开传说版忍法帖拿传说币，到传说忍法帖商店换碎片（按每片15币算）。你还差${lack}片 = <b>${f(lack*15)}币</b>，从0攒约${Math.ceil(lack*15/600)}季。商店有没有货以游戏内为准。`;
+    return "赛季已结束。2025年6月改版前的忍法帖S忍在“秘藏忍法帖商店”兑换碎片，价格比新版高，数量和价格请看游戏内商店。";
+  }
+  if(x.type==="d") return "赛季内打决斗场攒“决斗季信物”领取。赛季过后，奖励会上架决斗季兑换商店，用信物换。";
+  if(x.type==="s") return "每天打生存挑战攒生存币，到生存商店换碎片。";
+  if(x.type==="j") return "打积分赛攒积分，到积分赛商店换碎片。";
+  if(x.type==="v") return "累计充值达到对应V等级后直接领取。这条来自2020年的玩家资料，请在游戏V特权页核对。";
+  if(x.type==="q") return "在每月签到里从可选名单中挑选。名单来自往年公告，现在的签到奖励可能已经换了。";
+  if(x.type==="x") return "在限定招募里用券招募。每月换一批，错过了等它返场。";
+  if(x.type==="f") return x.date&&x.date.slice(0,7)===NOW?"现在周年活动进行中，去活动页面完成任务领取。":"当时是活动免费领，活动多半已结束。请看游戏内“获取途径”有没有返场。";
+  if(x.type==="n") return "在招募里的普通招募抽碎片，随时可以抽。";
+  if(x.type==="z") return "花<strong>18元</strong>直接购买，以游戏内上架为准。";
+  if(x.type==="y") return "参加游戏里的“永夜逐光招募”活动。要花多少点券我没查到，抽之前先看活动页的保底。";
+  if(x.type==="p") return `用<strong>${x.price}点券</strong>整个购买，在它上架或返场时（比如限时点券商店）才能买。`;
+  if(x.type==="u") return "这名忍者的上架时间和途径我还没查到。请在游戏忍者图鉴点开他，看“获取途径”。";
+  if(x.type==="k") return "时装战斗形态，跟随对应时装获得，请看游戏内装扮页面。";
+  return "预计2026年12月25日加入限时点券商店，用周年送的限时点券兑换（价格以游戏内为准）。";
+}
+const fullOf=x=>x.rank==="S"?100:x.rank==="A"?40:0;
+function prog(x){const st=save[x.full]||{},n=fullOf(x),have=Math.min(st.have||0,n);return{own:!!st.own,n,have,p:st.own?100:n?Math.round(have/n*100):0}}
+function paint(el,x){const g=prog(x);el.style.setProperty("--p",g.p+"%");el.setAttribute("aria-pressed",g.own);el.querySelector("i").textContent=g.own?"已拥有":g.have?`${g.have}/${g.n}片`:""}
+let view={k:"way",t:"g"}, picked=null;
+function rows(){
+  const newest=(a,b)=>b.date.localeCompare(a.date);
+  if(view.k==="way") return (view.t==="all"?DB.filter(x=>x.type!=="k"):DB.filter(x=>x.type===view.t)).sort(newest);
+  if(view.k==="series") return DB.filter(x=>inSeries(x,view.t)).sort(newest);
+  if(view.k==="mine") return DB.filter(x=>prog(x).own||prog(x).have).sort(newest);
+  const q=view.q, hit=x=>{const t=key(x.n+x.form);return t.includes(q)||x.alias.split(" ").some(v=>v.includes(q))};
+  let r=DB.filter(hit); if(!r.length) r=DB.filter(x=>sub(q,key(x.n+x.form)));
+  return r.sort((a,b)=>(key(b.full)===q)-(key(a.full)===q)||newest(a,b));
+}
+function card(i){
+  if(i===null){$("hits").innerHTML="";return}
+  const x=DB[i],g=prog(x),own=g.own,have=g.have;
+  $("hits").innerHTML=`<article class="hit"><h3>${x.full}${x.rank?`<span class="tag">${x.rank}忍</span>`:""}</h3><dl>
+${x.alias?`<dt>外号</dt><dd>${x.alias.split(" ").join("、")}</dd>
+`:""}<dt>上架时间</dt><dd>${upDate(x)}</dd>
+<dt>下架时间</dt><dd>${endDate(x)}</dd>
+<dt>获得方式</dt><dd>${TYPE[x.type]}${x.price?`（${x.price}点券）`:""}</dd>
+<dt>怎么拿</dt><dd>${own?'<span class="ok">你已经拥有，不用再花资源。</span>':howTo(x,have)+(x.note?"<br>"+x.note:"")}</dd>${back(x)?`<dt>返场记录</dt><dd>${back(x).rec}</dd><dt>返场预测</dt><dd>${back(x).guess}<br>（按以往时间猜的，不是官方消息）</dd>`:""}</dl>
+<div class="own2"><button data-i="${i}" data-o="1" aria-pressed="${own}">已拥有</button><button data-i="${i}" data-o="0" aria-pressed="${!own}">还没有</button>${own||!fullOf(x)?"":`<label>已有碎片 <input type="number" min="0" data-h="${i}" value="${have}"></label><input type="range" min="0" max="${fullOf(x)}" value="${have}" data-r="${i}" aria-label="拖动设置碎片数"><span class="of">共${fullOf(x)}片</span>`}</div></article>`;
+}
+function count(){
+  const all=DB.filter(x=>x.type!=="k"), has=a=>a.filter(x=>prog(x).own).length, skin=has(DB.filter(x=>x.type==="k"));
+  $("count").innerHTML=`<span>已拥有忍者 <strong>${has(all)}</strong> / ${all.length}</span>`+["S","A","B","C"].map(r=>{const a=all.filter(x=>x.rank===r);return `<span>${r}忍 ${has(a)}/${a.length}</span>`}).join("")+(skin?`<span>另有时装 ${skin}</span>`:"");
+}
+function grid(reset){
+  count();
+  const r=rows(), old=$("list").querySelector(".roll"), top=old&&!reset?old.scrollTop:0;
+  document.querySelectorAll("#ways button").forEach(b=>b.classList.toggle("on",view.k==="way"&&b.dataset.t===view.t));
+  document.querySelectorAll("#series button").forEach(b=>b.classList.toggle("on",view.k==="series"&&b.dataset.s===view.t));
+  if(!r.length){$("list").innerHTML=view.k==="mine"?'<p class="note">还没有标记过忍者。打开“批量标记”点一点，或点名字填碎片。</p>':`<p class="note">图鉴里没有“${$("q").value.replace(/[<>&]/g,"")}”。试试本名或形态名。</p>`;return}
+  const own=r.filter(x=>prog(x).own).length, part=r.filter(x=>!prog(x).own&&prog(x).have).length;
+  const title=view.k==="search"?`“${$("q").value.replace(/[<>&]/g,"")}”共${r.length}个形态`:view.k==="series"?(/^\d/.test(view.t)?`${view.t}系列（${view.t}0点券）`:`${view.t}系列`):view.k==="mine"?"我的忍者":view.t==="all"?"全部忍者":TYPE[view.t];
+  $("list").innerHTML=`<p class="note">${title}：已拥有 ${own}/${r.length}，攒碎片中 ${part}。${view.k==="series"&&BACK.some(v=>v[0].test(r[0].form))&&!/^\d/.test(view.t)?`<br><b>返场预测（猜测）：${BACK.find(v=>v[0].test(r[0].form))[2]}。</b><br>`:""}${view.k==="series"&&/^\d/.test(view.t)?`没拥有的全买要${r.filter(x=>!prog(x).own).length*view.t*10}点券。名单可能不全。`:""}${$("bulk").checked?"点你拥有的。":"点名字看详情、填碎片。"}</p><div class="roll">`+r.map(x=>`<button data-n="${DB.indexOf(x)}"><b>${x.full}</b><span>${x.rank} ${x.date?day(x.date.slice(0,7)):""} <i></i></span></button>`).join("")+"</div>";
+  $("list").querySelectorAll("[data-n]").forEach(el=>paint(el,DB[el.dataset.n]));
+  $("list").querySelector(".roll").scrollTop=top;
+}
+function show(v){
+  view=v; grid(true);
+  const r=rows(); picked=v.k==="search"&&r.length?DB.indexOf(r[0]):null; card(picked);
+}
+function search(){const q=key($("q").value);show(q?{k:"search",q}:{k:"way",t:"g"})}
+$("q").addEventListener("input",search);
+document.querySelector(".chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("q").value=b.dataset.q||"";b.dataset.f?show({k:"mine"}):search()};
+$("ways").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("q").value="";show({k:"way",t:b.dataset.t})};
+$("series").innerHTML=Object.keys(SERIES).sort((a,b)=>/^\d/.test(a)-/^\d/.test(b)).map(k=>`<button data-s="${k}">${k}${/^\d/.test(k)?"系列":""} ${DB.filter(x=>inSeries(x,k)).length}</button>`).join("");
+$("series").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("q").value="";show({k:"series",t:b.dataset.s})};
+$("bulk").onchange=()=>grid();
+$("list").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const x=DB[b.dataset.n];
+  if($("bulk").checked){save[x.full]={...save[x.full],own:!save[x.full]?.own};keep();grid();if(picked!==null)card(picked);return}
+  picked=+b.dataset.n;card(picked);$("hits").scrollIntoView({block:"nearest"})};
+$("hits").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;const k=DB[b.dataset.i].full;save[k]={...save[k],own:b.dataset.o==="1"};keep();grid();card(+b.dataset.i)});
+$("hits").addEventListener("input",e=>{const i=e.target.dataset.r;if(i===undefined)return;const x=DB[i];save[x.full]={...save[x.full],have:+e.target.value};keep();e.target.parentNode.querySelector("[data-h]").value=e.target.value;const t=$("list").querySelector(`[data-n="${i}"]`);if(t)paint(t,x)});
+$("hits").addEventListener("change",e=>{const i=e.target.dataset.h??e.target.dataset.r;if(i===undefined)return;const k=DB[i].full;save[k]={...save[k],have:Math.max(0,Math.min(fullOf(DB[i]),Math.round(+e.target.value)||0))};keep();grid();card(+i)});
+show(view);
+</script>
+</body></html>
