@@ -137,10 +137,10 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <div class="grid">
 <label>忍者等级<select id="hrank"><option value="S">S忍</option><option value="A">A忍</option></select></label>
 <label>已有碎片<input id="hhave" type="number" value="0" min="0" max="100"></label>
-<label>每片点券<input id="hprice" type="number" value="680" min="0"></label>
-<label>现有点券（特权商店）<input id="hcoupon" type="number" value="0" min="0"></label>
+<label>每片金币<input id="hprice" type="number" value="680" min="0"></label>
+<label>现有金币（补往期用）<input id="hcoupon" type="number" value="0" min="0"></label>
 </div><div class="out" id="hout"></div>
-<div class="note">特权商店卖往期高招忍者碎片，V1（充值6元）开启，V7后可自选。每片价格按当前页面记录：A忍约420点券，S忍约680点券，换等级时会自动带出，你可以按游戏里看到的价格改。购买次数、超影和当月轮换会影响结果，花之前请进游戏核对。</div></div></section>
+<div class="note">特权商店卖往期高招忍者碎片，V1（充值6元）开启，V7后可自选。玩家都用金币买。每片价格按当前页面记录：A忍约420金币，S忍约680金币（S忍的价格来自2021年攻略），换等级时会自动带出，你可以按游戏里看到的价格改。购买次数、超影和当月轮换会影响结果，花之前请进游戏核对。</div></div></section>
 <section class="panel" id="p2" role="tabpanel" hidden><div class="box"><h2>本季忍法帖：大蛇丸「传说中的三忍」</h2>
 <div class="grid">
 <label>我现在的等级<input id="lv" type="number" value="112" min="1" max="220"></label>
@@ -298,7 +298,7 @@ function calc(){
   $("oldout").innerHTML=lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>，每片15传说币，共 <b>${f(cost2)}币</b>。`+(rest2?`现有币不够，还差 <b>${f(rest2)}币</b>，每季最多拿600，约要 <b>${seasons}季</b>传说版（约${f(fee2)}元）。`:`<span class="ok">现有传说币够了，直接换。</span>`);
   const hr=$("hrank").value; if($("hprice").dataset.r!==hr){$("hprice").dataset.r=hr;if(!$("hprice").dataset.u)$("hprice").value=hr==="A"?420:680}
   const hl=Math.max(0,(hr==="S"?100:40)-num("hhave")), hc=hl*num("hprice"), hrest=Math.max(0,hc-num("hcoupon"));
-  $("hout").innerHTML=hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(num("hprice"))}点券，共 <b>${f(hc)}点券</b>。`+(hrest?`还差 <b>${f(hrest)}点券</b>（约${f(hrest/10)}元）。`:'<span class="ok">现有点券够了，直接换。</span>');
+  $("hout").innerHTML=hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(num("hprice"))}金币，共 <b>${f(hc)}金币</b>。`+(hrest?`现有金币还差 <b>${f(hrest)}金币</b>`+(weekly>0?`，按你每周攒 ${f(weekly)} 金币，约要 <b>${Math.ceil(hrest/weekly)}周</b>。`:"。"):'<span class="ok">现有金币够了，直接换。</span>');
 }
 const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","left","have","coin","price","old","hrank","hhave","hprice","hcoupon","yneed","yprice","yrate","ypity"];
 const SAVE_CHK=["rebate","card"];
