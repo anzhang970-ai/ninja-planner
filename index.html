@@ -38,6 +38,7 @@ h2{margin:0 0 10px;font:400 22px var(--fun)}
 .me{margin-top:20px;padding:18px 22px}
 #yfields[hidden]{display:none}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+label[hidden]{display:none!important}
 label{display:block;font-size:13px;color:var(--mute);min-width:0}
 input,select{display:block;width:100%;margin-top:3px;background:var(--soft);color:var(--ink);border:2px solid transparent;border-radius:11px;padding:8px 10px;font:600 15px inherit;font-family:inherit}
 input:focus,select:focus{border-color:var(--orange);background:#fff}
@@ -112,10 +113,10 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <div><h2 id="gridtitle"></h2><div id="grid" role="img" aria-label="整卡碎片来源"></div><div id="legend"></div></div>
 </section>
 <section class="panel me"><h2>我的账号</h2><div class="fields">
-<label>想抽谁<select id="type"><optgroup label="即将上架"><option value="S|漩涡鸣人「阳之力」">S忍 漩涡鸣人「阳之力」</option></optgroup><optgroup label="当前招募（高招 / 限定）"><option value="S|宇智波鼬「晓·朱」">S忍 宇智波鼬「晓·朱」</option><option value="A|川木「楔二」">A忍 川木「楔二」</option><option value="S|旗木卡卡西·宇智波带土「神威连结」">S忍 旗木卡卡西·宇智波带土「神威连结」</option></optgroup><optgroup label="未公布的（按规则算）"><option value="S|下一个高招S忍">S忍 下一个高招S忍</option><option value="A|下一个高招A忍">A忍 下一个高招A忍</option></optgroup></select></label>
-<label>我的V档<select id="vip"><option value="auto">按已累计充值判断</option><option value="0">V0–V4</option><option value="1">V5–V9</option><option value="2">V10–V14</option><option value="3">V15</option></select></label>
-<label>累计充值（元）<input id="paid" type="number" inputmode="numeric" value="0" min="0"></label><label>现有金币<input id="gold" type="number" inputmode="numeric" value="3000" min="0"></label><label>现有点券<input id="coupon" type="number" inputmode="numeric" value="0" min="0"></label><label>高招招募券<input id="tickets" type="number" inputmode="numeric" value="0" min="0"></label><label>已有碎片<input id="owned" type="number" inputmode="numeric" value="0" min="0" max="100"></label><label>几周后上架<input id="weeks" type="number" inputmode="numeric" value="5" min="0" max="52"></label>
-<label>抽卡运气<select id="luck"><option value="avg">平均</option><option value="pity">黑脸，只吃保底</option><option value="low">最坏，隐藏保底失效</option></select></label>
+<label>想抽谁<select id="type"><optgroup label="即将上架"><option value="S|漩涡鸣人「阳之力」">S忍 漩涡鸣人「阳之力」</option></optgroup><optgroup label="当前招募（高招 / 限定）"><option value="S|宇智波鼬「晓·朱」">S忍 宇智波鼬「晓·朱」</option><option value="A|川木「楔二」">A忍 川木「楔二」</option><option value="S|旗木卡卡西·宇智波带土「神威连结」">S忍 旗木卡卡西·宇智波带土「神威连结」</option></optgroup><optgroup label="抽奖活动（自己填价格和概率）"><option value="Y|波风水门「侠隐江湖」">波风水门「侠隐江湖」（绝密宝匣）</option><option value="Y|宇智波佐助「侠隐江湖」">宇智波佐助「侠隐江湖」（寒霜之石）</option></optgroup><optgroup label="点券直购（整个买）"><option value="P|980|98系列">98系列 980点券</option><option value="P|1980|198系列">198系列 1980点券（侠隐江湖直购的几位）</option><option value="P|2980|298系列">298系列 2980点券</option></optgroup><optgroup label="未公布的（按规则算）"><option value="S|下一个高招S忍">S忍 下一个高招S忍</option><option value="A|下一个高招A忍">A忍 下一个高招A忍</option></optgroup></select></label>
+<label id="l_vip">我的V档<select id="vip"><option value="auto">按已累计充值判断</option><option value="0">V0–V4</option><option value="1">V5–V9</option><option value="2">V10–V14</option><option value="3">V15</option></select></label>
+<label id="l_paid">累计充值（元）<input id="paid" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_gold">现有金币<input id="gold" type="number" inputmode="numeric" value="3000" min="0"></label><label id="l_coupon" hidden>现有点券<input id="coupon" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_owned">已有碎片<input id="owned" type="number" inputmode="numeric" value="0" min="0" max="100"></label><label id="l_weeks">几周后上架<input id="weeks" type="number" inputmode="numeric" value="5" min="0" max="52"></label>
+<input id="tickets" type="hidden" value="0"><label id="l_luck">抽卡运气<select id="luck"><option value="avg">平均</option><option value="pity">黑脸，只吃保底</option><option value="low">最坏，隐藏保底失效</option></select></label>
 </div>
 <div class="fields" id="yfields" hidden>
 <label>永夜逐光需要碎片<input id="yneed" type="number" inputmode="numeric" value="40" min="0" max="100"></label>
@@ -132,10 +133,18 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <nav role="tablist"><button role="tab" data-t="p1" aria-selected="true">高招</button><button role="tab" data-t="p2" aria-selected="false">忍法帖</button><button role="tab" data-t="p3" aria-selected="false">每周金币</button><button role="tab" data-t="p4" aria-selected="false">钱花哪里</button></nav>
 <section class="panel" id="p1" role="tabpanel"><div class="box"><h2>高招：各V等级要抽多少</h2>
 <div class="scroll"><table id="vt"></table></div>
-<div class="note">高招默认只用攒的金币和招募券，不充金币。V档可在“我的账号”直接选择；自动判断只算已累计充值（含已购买的月卡），不提前算未来月卡。黄色行是当前选中的档。</div></div></section>
+<div class="note">高招默认只用攒的金币和招募券，不充金币。V档可在“我的账号”直接选择；自动判断只算已累计充值（含已购买的月卡），不提前算未来月卡。黄色行是当前选中的档。</div></div><div class="box"><h2>往期高招忍者补碎片（特权商店）</h2>
+<div class="grid">
+<label>忍者等级<select id="hrank"><option value="S">S忍</option><option value="A">A忍</option></select></label>
+<label>已有碎片<input id="hhave" type="number" value="0" min="0" max="100"></label>
+<label>每片点券<input id="hprice" type="number" value="680" min="0"></label>
+<label>现有点券（特权商店）<input id="hcoupon" type="number" value="0" min="0"></label>
+</div><div class="out" id="hout"></div>
+<div class="note">特权商店卖往期高招忍者碎片，V1（充值6元）开启，V7后可自选。每片价格按当前页面记录：A忍约420点券，S忍约680点券，换等级时会自动带出，你可以按游戏里看到的价格改。购买次数、超影和当月轮换会影响结果，花之前请进游戏核对。</div></div></section>
 <section class="panel" id="p2" role="tabpanel" hidden><div class="box"><h2>本季忍法帖：大蛇丸「传说中的三忍」</h2>
 <div class="grid">
 <label>我现在的等级<input id="lv" type="number" value="112" min="1" max="220"></label>
+<label>现有点券（补级用）<input id="bpcoupon" type="number" inputmode="numeric" value="0" min="0"></label>
 <label>已买档位<select id="tier"><option value="0">没买</option><option value="25">25元豪华版</option><option value="198">198元传说版</option></select></label>
 <label>本季剩余时间<input id="left" type="hidden" value="5"><span class="fixed-value">约5周（按 2026-12-12 页面数据固定）</span></label>
 </div><div class="out" id="bp"></div></div><div class="box"><h2>下一季忍法帖（忍者未公布）</h2>
@@ -150,16 +159,14 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <table><tr><th>来源</th><th>经验</th><th>等级</th></tr>
 <tr><td>周任务（上限）</td><td>3500</td><td>3.5</td></tr><tr><td>周活跃</td><td>6300</td><td>6.3</td></tr><tr><td>排行榜点赞</td><td>300</td><td>0.3</td></tr>
 <tr><td><b>合计</b></td><td><b>10100</b></td><td><b>10.1</b></td></tr></table>
-<div class="note">1000经验=1级，一季16周，每周一5:00重置。点赞的300经验来自较早的攻略，请在游戏里确认。</div></div><div class="box"><h2>往期高招忍者补碎片（特权商店）</h2>
+<div class="note">1000经验=1级，一季16周，每周一5:00重置。点赞的300经验来自较早的攻略，请在游戏里确认。</div></div><div class="box"><h2>往期忍法帖忍者补碎片</h2>
 <div class="grid">
-<label>想补谁<select id="old"><option>鬼灯幻月</option><option>金角银角</option><option>二代目土影·无</option><option>半藏「秽土转生」</option><option>艾「三代目雷影」</option><option>超·天道佩恩</option><option>暴怒六尾鸣人</option><option>大蛇丸「传说中的三忍」</option><option>其他往期S忍</option></select></label>
+<label>想补谁<select id="old"><option>鬼灯幻月</option><option>金角银角</option><option>二代目土影·无</option><option>半藏「秽土转生」</option><option>艾「三代目雷影」</option><option>超·天道佩恩</option><option>暴怒六尾鸣人</option><option>大蛇丸「传说中的三忍」</option><option>其他往期忍法帖S忍</option></select></label>
 <label>已有碎片<input id="have" type="number" value="0" min="0" max="100"></label>
 <label>已有传说币<input id="coin" type="number" value="0" min="0"></label>
-<label>已有点券（特权商店）<input id="oldcoupon" type="number" value="0" min="0"></label>
-<label>忍者等级<select id="oldrank"><option value="S">S忍</option><option value="A">A忍</option></select></label>
 <label>每季花费<select id="price"><option value="198">198元</option><option value="173" selected>173元（续杯券）</option><option value="146">146元（预售+续杯券）</option></select></label>
 </div><div class="out" id="oldout"></div>
-<div class="note">特权商店只放往期高招忍者，不放忍法帖忍者。V1（充值6元）开启；V7后可自选忍者，选择更自由。价格按当前页面记录：A忍约420点券/片，S忍约680点券/片；购买次数、超影和当月轮换可能影响结果，花之前请进游戏核对。</div><div class="note">V档优势：V1开启特权商店；V3起购买次数和日常便利增加；V5可享更多商店/活动权益；V7可在特权商店自选往期高招忍者；V10、V15主要是更高返利和更多专属权益，具体以游戏内V特权页为准。</div><div class="note">传说币只用于忍法帖相关兑换：传说版160级后能拿，每季最多600，赛季结束清零；前100片每片15币。往期高招忍者不走这条线。</div></div></section>
+<div class="note">传说币只用于忍法帖相关兑换：传说版160级后能拿，每季最多600，赛季结束清零；前100片每片15币。2025年6月改版前的忍法帖S忍在“秘藏忍法帖商店”换，价格比这个高，请看游戏内商店。</div></div></section>
 <section class="panel" id="p3" role="tabpanel" hidden><div class="box"><h2>每周能拿多少金币</h2><div class="scroll"><table id="inc"></table></div>
 <div class="note">固定数额的项目直接显示数字；有输入框的三项会变，照你实际拿到的改。数字来自玩家攻略。忍法帖金币和兑换码没有可靠数字，默认填0。</div></div></section>
 <section class="panel" id="p4" role="tabpanel" hidden><div class="box"><h2>钱只花在这三样</h2>
@@ -208,7 +215,24 @@ function calc(){
   $("cardw").textContent=card?"1,120":"0";
   $("incsum").textContent=f(weekly);
   // 高招不充金币：只算攒的金币和招募券
+  const isP=raw.startsWith("P|");
   $("yfields").hidden=!isY;
+  $("l_coupon").hidden=!(isY||isP);
+  ["l_paid","l_gold","l_vip","l_weeks","l_luck"].forEach(k=>$(k).hidden=isY||isP);
+  $("l_owned").hidden=isP;
+  if(isP){
+    const price=+raw.split("|")[1], coupon=num("coupon"), short=Math.max(0,price-coupon), rmb=short/10;
+    $("vt").innerHTML="<tr><td>点券直购不分V档，10点券=1元。</td></tr>";
+    $("plab").textContent="还要花"; $("ptail").textContent="元";
+    $("money").textContent=f(rmb);
+    $("why").textContent=short===0?"现有点券够了，直接买。":`整个买要${f(price)}点券，现有${f(coupon)}，还差${f(short)}点券（约${f(rmb)}元）。买之前请在游戏里确认它现在有没有上架。`;
+    $("stats").innerHTML=[[f(coupon),"现有点券"],[f(price),"要花点券"],[f(short),"还差点券"]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("");
+    const parts=[["own",Math.min(coupon,price),"已有点券"],["later",short,"还差点券"]];
+    $("grid").innerHTML=parts.filter(p=>p[1]>0).map(p=>`<i class="${p[0]}" style="flex:${p[1]} 0 0">${f(p[1])}</i>`).join("");
+    $("legend").innerHTML=parts.filter(p=>p[1]>0).map(p=>`<span><i class="${p[0]}"></i>${p[2]} ${f(p[1])}</span>`).join("");
+    $("gridtitle").textContent=`${raw.split("|")[2]}要${f(price)}点券`;
+    return;
+  }
   if(isY){
     const need=Math.max(0,num("yneed")-num("owned")), price=num("yprice"), rate=num("yrate")/100, pity=num("ypity");
     $("vt").innerHTML="<tr><td>永夜逐光不分V档，按点券抽，下面的数字可以直接改。</td></tr>";
@@ -235,12 +259,12 @@ function calc(){
   const th=type==="S"?100:50, full=type==="S"?100:40, owned=Math.min(num("owned"),full);
   const luck=$("luck").value, rebOn=$("rebate").checked;
   const drop=n=>luck==="avg"?Math.floor(n*(type==="S"?24:20)/100):Math.floor(n/10)+(luck==="pity"?(type==="S"?5*Math.floor(n/50):4*Math.floor(n/40)):0);
-  const n0=num("tickets")+Math.floor(have/168), n16=num("tickets")+Math.floor((have+16*weekly)/168);
+  const n0=0+Math.floor(have/168), n16=0+Math.floor((have+16*weekly)/168);
   let cur=0; TIERS.forEach((t,i)=>{if(paid>=t[1])cur=i});
   if($("vip").value!=="auto")cur=Number($("vip").value);
   const rows=TIERS.map((t,i)=>{
     const reb=rebOn&&n0>=th?REB[type][i]:0, need=pulls(type,full-owned,reb,luck);
-    const short=Math.max(0,(need-num("tickets"))*168-have);
+    const short=Math.max(0,(need-0)*168-have);
     const wk=short===0?0:weekly>0?Math.ceil(short/weekly):Infinity;
     return {i,name:t[0],reb,need,short,wk};
   });
@@ -268,16 +292,20 @@ function calc(){
   let lvCost=Infinity,k0=0; for(let k=0;k<=3;k++){const c=1980*k+100*Math.max(0,gap-50*k); if(c<lvCost){lvCost=c;k0=k}}
   const open=tier==="198"?"":tier==="25"?"先花1980点券升级传说版（+60级）。":"先买传说版198元（有续杯券173元，+60级）。";
   const tc=Math.min(220,end), coins=Math.max(0,tc-160)*10;
-  $("bp").innerHTML=`${open}做满任务，赛季末约 <b>${Math.min(end,220)}级</b>。<br>`+(gap?`<span class="bad">离160级还差${gap}级</span>，补级约需 ${f(lvCost)} 点券${k0?`（含${k0}个1980点券的50级包）`:''}，你现有 ${f(num("coupon"))}。`:`<span class="ok">能拿齐大蛇丸100片</span>，另得约 ${coins} 传说币。`);
+  $("bp").innerHTML=`${open}做满任务，赛季末约 <b>${Math.min(end,220)}级</b>。<br>`+(gap?`<span class="bad">离160级还差${gap}级</span>，补级约需 ${f(lvCost)} 点券${k0?`（含${k0}个1980点券的50级包）`:''}，你现有 ${f(num("bpcoupon"))}。`:`<span class="ok">能拿齐大蛇丸100片</span>，另得约 ${coins} 传说币。`);
 
-  const oldRank=$("oldrank").value, oldUnit=oldRank==="A"?420:680, lack=Math.max(0,100-num("have")), cost=lack*oldUnit, rest=Math.max(0,cost-num("oldcoupon"));
-  $("oldout").innerHTML=lack===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack}片</b>，按${oldRank}忍约${oldUnit}点券/片，共需 <b>${f(cost)}点券</b>。`+(rest?`还差 <b>${f(rest)}点券</b>。`:`<span class="ok">现有点券够了，直接换。</span>`);
+  const lack2=Math.max(0,100-num("have")), cost2=lack2*15, rest2=Math.max(0,cost2-num("coin")), seasons=Math.ceil(rest2/600), fee2=seasons*num("price");
+  $("oldout").innerHTML=lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>，每片15传说币，共 <b>${f(cost2)}币</b>。`+(rest2?`现有币不够，还差 <b>${f(rest2)}币</b>，每季最多拿600，约要 <b>${seasons}季</b>传说版（约${f(fee2)}元）。`:`<span class="ok">现有传说币够了，直接换。</span>`);
+  const hr=$("hrank").value; if($("hprice").dataset.r!==hr){$("hprice").dataset.r=hr;if(!$("hprice").dataset.u)$("hprice").value=hr==="A"?420:680}
+  const hl=Math.max(0,(hr==="S"?100:40)-num("hhave")), hc=hl*num("hprice"), hrest=Math.max(0,hc-num("hcoupon"));
+  $("hout").innerHTML=hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(num("hprice"))}点券，共 <b>${f(hc)}点券</b>。`+(hrest?`还差 <b>${f(hrest)}点券</b>（约${f(hrest/10)}元）。`:'<span class="ok">现有点券够了，直接换。</span>');
 }
-const SAVE_IDS=["vip","type","paid","gold","coupon","tickets","owned","weeks","luck","lv","tier","left","have","coin","oldcoupon","price","old","oldrank","yneed","yprice","yrate","ypity"];
+const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","left","have","coin","price","old","hrank","hhave","hprice","hcoupon","yneed","yprice","yrate","ypity"];
 const SAVE_CHK=["rebate","card"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>d.ids[i]=$(i).value);SAVE_CHK.forEach(i=>d.chk[i]=$(i).checked);localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
 function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined)$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
 restoreAll();
+$("hprice").addEventListener("input",()=>{$("hprice").dataset.u="1"});
 document.addEventListener("input",()=>{saveAll();calc()});
 document.addEventListener("change",()=>{saveAll();calc()});
 calc();
@@ -477,8 +505,23 @@ DB.filter(x=>x.n==="我爱罗").forEach(x=>x.alias=(x.alias+" 葫芦娃").trim()
   Object.assign(get("药师野乃宇"),{type:"z",note:""});
   DB.filter(x=>x.form.includes("侠隐")).forEach(x=>Object.assign(x,{type:"p",price:1980,note:""}));
   get("波风水门侠隐江湖").date="2026-07-24";get("大野木侠隐江湖").date="2025-10-17";get("宇智波佐助侠隐江湖").date="2025-10-09";
-  get("波风水门侠隐江湖").note="首发时是在“绝密宝匣”里抽取兑换的。";
-  get("千手柱间侠隐江湖").note="也出过“侠隐寻珍”抽奖活动。";
+  ["药师兜","纲手","照美冥","大野木"].forEach(n=>{get(n+"侠隐江湖").note="在招募里的“江湖召集令”直购，1980点券。"});
+  Object.assign(get("波风水门侠隐江湖"),{type:"y",price:0,note:"首发是在“绝密宝匣”抽奖里兑换。要花多少点券我没查到。"});
+  Object.assign(get("宇智波佐助侠隐江湖"),{type:"y",price:0,note:"在“寒霜之石”活动抽奖，用红玉宝珠兑换。要花多少点券我没查到。"});
+  Object.assign(get("千手柱间侠隐江湖"),{type:"u",price:0,note:"出过“侠隐寻珍”活动，具体怎么拿我没查到。"});
+})();
+// 按名称规律补途径（依据：官方公告与早期攻略，旧资料请以游戏内为准）
+(function(){
+  const set=(x,t,n)=>{x.type=t;x.note=(x.note?x.note+" ":"")+n};
+  DB.filter(x=>x.type==="u").forEach(x=>{
+    const k=x.n+"|"+x.form;
+    if(["蝎|百机操演","飞段|死司凭血"].includes(k)) set(x,"d","在决斗商店买，需要对应段位（早期公告）。");
+    else if(x.rank==="C"&&(x.form==="少年"||x.form==="少女")) set(x,"z","按同系列推断为18元直购（少年自来也、少女玖辛奈已确认），请核对。");
+    else if(["手鞠|镰多利","漩涡鸣人|忍者学员","春野樱|忍者新秀","水木|咒印","托斯·砧|"].includes(k)) set(x,"q","早期是当月签到忍者，之后只能碰返场，请以游戏内为准。");
+    else if(x.rank==="B"&&x.form==="疾风传") set(x,"n","普通招募或高级招募会抽到；早期也能刷精英副本、生存挑战或积分赛商店（2016–2017年资料）。");
+    else if(x.rank==="C"&&x.form==="") set(x,"n","普通招募会抽到C忍碎片。");
+    else if(x.rank==="B"&&x.form==="新春限定") set(x,"x","首发是当月限定招募（2018年公告有例子），返场时可能在限时特惠里买碎片。");
+  });
 })();
 // 返场记录来自官方公告与媒体报道；预测是按记录推测的
 const BACK=[
@@ -504,7 +547,7 @@ const REC={
  "佩恩·六道漂泊浪客":"2025年9月12日"};
 function back(x){const b=BACK.find(v=>v[0].test(x.form));if(!b||x.type==="k")return null;
   const r=REC[Object.keys(REC).find(n=>key(n)===key(x.n+x.form))];return{rec:r||"系列情况："+b[1],guess:b[2]}}
-const NOW="2026-12", TYPE={g:"高级招募（高招）",r:"忍法帖",d:"决斗场赛季奖励",s:"生存挑战商店",j:"积分赛商店",v:"V等级奖励",q:"每月签到自选",x:"限定招募",f:"活动免费领取",t:"限时点券商店",u:"还没查到",k:"时装战斗形态",p:"点券购买",n:"普通招募",z:"直购（18元）",y:"永夜逐光招募（点券抽奖）"};
+const NOW="2026-12", TYPE={g:"高级招募（高招）",r:"忍法帖",d:"决斗场赛季奖励",s:"生存挑战商店",j:"积分赛商店",v:"V等级奖励",q:"每月签到自选",x:"限定招募",f:"活动免费领取",t:"限时点券商店",u:"还没查到",k:"时装战斗形态",p:"点券购买",n:"普通招募",z:"直购（18元）",y:"点券抽奖活动"};
 const BOXED=["宇智波斑「白面具」","长门「秽土转生」","波风水门「秽土转生」"];
 let save={};try{save=JSON.parse(localStorage.getItem("ninjaOwned"))||{}}catch(e){}
 const keep=()=>{try{localStorage.setItem("ninjaOwned",JSON.stringify(save))}catch(e){}};
@@ -556,7 +599,7 @@ function howTo(x,have){
   if(x.type==="f") return x.date&&x.date.slice(0,7)===NOW?"现在周年活动进行中，去活动页面完成任务领取。":"当时是活动免费领，活动多半已结束。请看游戏内“获取途径”有没有返场。";
   if(x.type==="n") return "在招募里的普通招募抽碎片，随时可以抽。";
   if(x.type==="z") return "花<strong>18元</strong>直接购买，以游戏内上架为准。";
-  if(x.type==="y") return "参加游戏里的“永夜逐光招募”活动。要花多少点券我没查到，抽之前先看活动页的保底。";
+  if(x.type==="y") return "参加游戏里对应的点券抽奖活动。要花多少点券我没查到，抽之前先看活动页的保底；在上面“想抽谁”里能选到几个，价格和概率自己填。";
   if(x.type==="p") return `用<strong>${x.price}点券</strong>整个购买，在它上架或返场时（比如限时点券商店）才能买。`;
   if(x.type==="u") return "这名忍者的上架时间和途径我还没查到。请在游戏忍者图鉴点开他，看“获取途径”。";
   if(x.type==="k") return "时装战斗形态，跟随对应时装获得，请看游戏内装扮页面。";
