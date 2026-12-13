@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>忍者攒金规划器</title>
 <meta name="claude:search" content="火影忍者手游的高招与忍法帖计算器。用一格一格的碎片图显示整卡怎么凑齐，比较充值方案，算忍法帖进度和往期忍者兑换。游戏菜单风格。">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/index.css" media="print" onload="this.media='all'">
 <style>
 :root{--sky:#2456c7;--ink:#152248;--paper:#fff;--soft:#eef3ff;--mute:#5b668a;--orange:#ff8a14;--gold:#ffcb2e;--leaf:#22b573;--fun:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
@@ -159,8 +159,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 .chip-sel.on{background:var(--gold);box-shadow:0 2px 0 var(--ink)}
 
 </style>
-<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-<script>LA.init({id:"3S7bUfu0Egpq9gHq",ck:"3S7bUfu0Egpq9gHq"})</script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js" async onload="window.LA&&LA.init({id:'3S7bUfu0Egpq9gHq',ck:'3S7bUfu0Egpq9gHq'})"></script>
 </head>
 <body><div class="wrap">
 <header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#ffcb2e" stroke="#152248" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" fill="#152248"/></svg>
@@ -183,7 +182,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <section class="panel me"><h2>我的账号</h2><div class="fields">
 <label>想抽谁<select id="type"><optgroup label="即将上架"><option value="S|漩涡鸣人「阳之力」">S忍 漩涡鸣人「阳之力」</option></optgroup><optgroup label="当前招募（高招 / 限定）"><option value="S|宇智波鼬「晓·朱」">S忍 宇智波鼬「晓·朱」</option><option value="A|川木「楔二」">A忍 川木「楔二」</option><option value="S|旗木卡卡西·宇智波带土「神威连结」">S忍 旗木卡卡西·宇智波带土「神威连结」</option></optgroup><optgroup label="点券直购 / 198档"><option value="P|980|98系列">98系列 980点券</option><option value="P|1980|198系列">198系列 1980点券（含常规198档活动）</option><option value="P|2980|298系列">298系列 2980点券</option></optgroup><optgroup label="未公布的（按规则算）"><option value="S|下一个高招S忍">S忍 下一个高招S忍</option><option value="A|下一个高招A忍">A忍 下一个高招A忍</option></optgroup></select></label>
 <label id="l_vip">我的V档<select id="vip"><option value="auto">按已累计充值判断</option><option value="0">V0–V4</option><option value="1">V5–V9</option><option value="2">V10–V14</option><option value="3">V15</option></select></label>
-<label id="l_paid">累计充值（元）<input id="paid" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_gold">现有金币<input id="gold" type="number" inputmode="numeric" value="3000" min="0"></label><label id="l_tickets">现有高级招募券（1张=168金币）<input id="tickets" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_coupon" hidden>现有点券<input id="coupon" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_cbonus" hidden>充值额外赠点（%）<input id="cbonus" type="number" inputmode="numeric" value="10" min="0" max="100"></label><label id="l_anni" hidden>周年庆限时点券<input id="anni" type="number" inputmode="numeric" value="3000" min="0"></label><label id="l_owned">已有碎片<input id="owned" type="number" inputmode="numeric" value="0" min="0" max="100"></label><label id="l_weeks">几周后上架<input id="weeks" type="number" inputmode="numeric" value="5" min="0" max="52"></label>
+<label id="l_paid">累计充值（元）<input id="paid" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_gold">现有金币<input id="gold" type="number" inputmode="numeric" value="3000" min="0" step="500"></label><label id="l_tickets">现有高级招募券（1张=168金币）<input id="tickets" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_coupon" hidden>现有点券<input id="coupon" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_cbonus" hidden>充值额外赠点（%）<input id="cbonus" type="number" inputmode="numeric" value="10" min="0" max="100"></label><label id="l_anni" hidden>周年庆限时点券<input id="anni" type="number" inputmode="numeric" value="3000" min="0"></label><label id="l_owned">已有碎片<input id="owned" type="number" inputmode="numeric" value="0" min="0" max="100"></label><label id="l_weeks">几周后上架<input id="weeks" type="number" inputmode="numeric" value="5" min="0" max="52"></label>
 <label id="l_luck">抽卡运气<select id="luck"><option value="avg">平均</option><option value="pity">黑脸，只吃大保底（S忍50抽5片 / A忍40抽4片）</option><option value="low">最坏，连大保底也不算</option></select></label>
 <div class="note" id="proj" style="grid-column:1/-1"></div>
 </div>
