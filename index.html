@@ -313,8 +313,9 @@ function calc(){
   $("bp").innerHTML=`${open}做满任务，赛季末约 <b>${Math.min(end,220)}级</b>。<br>`+(gap?`<span class="bad">离160级还差${gap}级</span>，补级约需 ${f(lvCost)} 点券${k0?`（含${k0}个1980点券的50级包）`:''}，你现有 ${f(num("bpcoupon"))}。`:`<span class="ok">能拿齐大蛇丸100片</span>，另得约 ${coins} 传说币。`);
 
   const oc=15, oldSel=$("old").selectedOptions[0], pre=oldSel&&oldSel.dataset.d<"2025-06", lack2=Math.max(0,100-num("have")), cost2=lack2*oc, rest2=Math.max(0,cost2-num("coin")), seasons=Math.ceil(rest2/600), fee2=seasons*num("price");
-  $("ocoinTxt").textContent=pre?"改版前价格没查到":"15 传说币";
-  $("oldout").innerHTML=pre?`<span class="bad">这是2025年6月改版前的忍法帖，在“秘藏忍法帖商店”换，价格比新版高，我没查到具体数字，所以这里不算，请在游戏里看。</span>`:(lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>，每片${oc}传说币，共 <b>${f(cost2)}币</b>。`+(rest2?`现有币不够，还差 <b>${f(rest2)}币</b>，每季最多拿600，约要 <b>${seasons}季</b>传说版（约${f(fee2)}元）。`:`<span class="ok">现有传说币够了，直接换。</span>`));
+  $("ocoinTxt").textContent=pre?"前80片25币，后20片50币（2020–2021年旧规则）":"15 传说币";
+  const hv0=Math.min(100,num("have")), oldCost=Math.max(0,Math.min(80,100)-hv0)*25+Math.max(0,100-Math.max(80,hv0))*50, oldRest=Math.max(0,oldCost-num("coin"));
+  $("oldout").innerHTML=pre?(lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>。按旧规则（前80片每片25币，后20片每片50币），共需 <b>${f(oldCost)}币</b>，`+(oldRest?`你的币还差 <b>${f(oldRest)}</b>。`:`<span class="ok">你现有的币够了。</span>`)+`<br><span class="bad">这是2020–2021年的资料，2025年6月改版后往期忍者的兑换价格可能变了，我没查到新的数字，花之前请在游戏里核对。</span>`):(lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>，每片${oc}传说币，共 <b>${f(cost2)}币</b>。`+(rest2?`现有币不够，还差 <b>${f(rest2)}币</b>，每季最多拿600，约要 <b>${seasons}季</b>传说版（约${f(fee2)}元）。`:`<span class="ok">现有传说币够了，直接换。</span>`));
   const hr=$("hrank").value; $("hprice").value=hr==="A"?420:680; $("hpriceTxt").textContent=$("hprice").value+" 金币";
   $("hday").value=$("hv").value||0; $("hdayTxt").textContent=$("hv").value?$("hv").value+" 片":"没查到"; $("hdt").value=1; $("hdtTxt").textContent="1 次（暂按页面记录）";
   const hl=Math.max(0,(hr==="S"?100:40)-num("hhave")), hc=hl*num("hprice"), hrest=Math.max(0,hc-num("hcoupon"));
