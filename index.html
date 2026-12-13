@@ -187,6 +187,10 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <tr><td>直购通灵</td><td>通常98元，只能直接购买，不能和点券混用</td></tr></table></div>
 <ol><li>先充值点券，再用点券激活月卡或购买忍法帖；同一笔充值不用重复算。</li><li>长期玩优先月卡，点券攒着买忍法帖或点券忍者。</li><li>高招不充金币，只用攒的金币和招募券。</li><li>直购通灵通常98元，属于单独直购，不能用点券购买。</li></ol></div></section>
 </main>
+<section class="panel" id="bk" style="margin:12px"><details><summary><b>存档备份（换手机、换浏览器、怕丢记录时用）</b></summary>
+<p class="note">你标的“已拥有”和填的数字只存在这个浏览器里。换设备、换浏览器、换网址（claude.ai 和 github.io 算两个地方），或者清了浏览器数据，就会没有。点“导出”把存档复制下来，存到备忘录里；要恢复时粘贴到下面点“导入”。</p>
+<textarea id="bkText" rows="4" style="width:100%" placeholder="导出的存档会出现在这里；要导入就把存档粘贴到这里"></textarea>
+<div class="chips"><button type="button" id="bkOut">导出（复制）</button><button type="button" id="bkIn">导入</button></div><p class="note" id="bkMsg"></p></details></section>
 <footer><p style="background:rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;margin-bottom:10px">⚠️ 本工具为玩家自制，非官方内容，与腾讯公司无关。数据仅供参考，花金币或充值前请以游戏内实际显示为准。</p><p>返利碎片（S忍 V0/V5/V10/V15 = 25/28/33/38）和保底来自玩家攻略。「平均」按每100抽出24片(S)/20片(A)估算，是假设值。V档门槛按 V5=100元、V10=1000元、V15=20000元。1月高招具体日期未公布。</p>
 <p>来源：
 <a style="color:var(--gold)" href="https://narutomobilehub.com/zh/guides/beginners/season-pass/">忍法帖档位</a> ·
@@ -711,6 +715,10 @@ function toCalc(i){
   alert("这个忍者暂时没有对应的计算器。")
 }
 
+// ---- 存档备份 / 申请持久存储
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+$("bkOut").onclick=()=>{const d=JSON.stringify({v:1,owned:localStorage.getItem("ninjaOwned"),inputs:localStorage.getItem("ninjaInputs")});$("bkText").value=d;$("bkText").select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(d)}catch(e){}$("bkMsg").textContent=ok?"已复制，粘贴到备忘录里保存。":"已放在上面的框里，请长按全选后复制。"};
+$("bkIn").onclick=()=>{try{const d=JSON.parse($("bkText").value);if(!d||d.v!==1)throw 0;if(d.owned)localStorage.setItem("ninjaOwned",d.owned);if(d.inputs)localStorage.setItem("ninjaInputs",d.inputs);$("bkMsg").textContent="导入成功，正在刷新……";setTimeout(()=>location.reload(),600)}catch(e){$("bkMsg").textContent="这段文字不是有效的存档，请重新复制完整内容。"}};
 show(view);
 </script>
 </body></html>
