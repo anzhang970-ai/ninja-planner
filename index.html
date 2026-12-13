@@ -819,9 +819,10 @@ ${x.alias?`<dt>外号</dt><dd>${x.alias.split(" ").join("、")}</dd>
 <dt>怎么拿</dt><dd>${own?'<span class="ok">你已经拥有，不用再花资源。</span>':howTo(x,have)+(x.note?"<br>"+x.note:"")}</dd>${back(x)?`<dt>返场记录</dt><dd>${back(x).rec}</dd><dt>返场预测</dt><dd>${back(x).guess}<br>（按以往时间猜的，不是官方消息）</dd>`:""}</dl>
 ${skSlot(x)}${own||x.type==="b"?"":`<p><button type="button" data-calc="${i}" style="border:2px solid var(--ink);border-radius:20px;padding:6px 14px">带到下面的计算器 ↓</button></p>`}<div class="own2"><button data-i="${i}" data-o="1" aria-pressed="${own}">已拥有</button><button data-i="${i}" data-o="0" aria-pressed="${!own}">还没有</button>${own||!fullOf(x)?"":`<label>已有碎片 <input type="number" min="0" data-h="${i}" value="${have}"></label><input type="range" min="0" max="${fullOf(x)}" value="${have}" data-r="${i}" aria-label="拖动设置碎片数"><span class="of">共${fullOf(x)}片</span>`}</div></article>`;loadSkills(x)
 }
-let SK=null,_skS=null;
+let SK=null,_skS=null,_skReq=null,_skLoading=null;
 function skSlot(x){if(x.beastId)return"";const id=IMG_ID[x.full];if(!id)return"";return `<div class="skbox"><h4 class="skh">技能</h4><div class="sktabs" id="sktabs"></div><div class="skdetail" id="skdetail"></div></div>`}
 function skRender(id){
+  if(id!==_skReq)return;
   const d=SK&&SK[id];const box=document.querySelector(".skbox");if(!box)return;
   if(!d){box.remove();return}
   if(!_skS||_skS.id!==id)_skS={id,t:0,f:0};
@@ -832,12 +833,14 @@ function skRender(id){
 }
 function loadSkills(x){
   const id=x.beastId?null:IMG_ID[x.full];if(!id)return;
-  const go=()=>skRender(id);
-  if(window.SKILLS_DB){SK=window.SKILLS_DB;go();return}
-  const s=document.createElement("script");s.src="skills.js";s.async=true;
-  s.onload=()=>{SK=window.SKILLS_DB;go()};
-  s.onerror=()=>{const b=document.querySelector(".skbox");if(b)b.remove()};
-  document.head.appendChild(s);
+  _skReq=id;
+  const go=()=>{SK=window.SKILLS_DB;skRender(id)};
+  if(window.SKILLS_DB){go();return}
+  if(!_skLoading)_skLoading=new Promise(resolve=>{
+    const s=document.createElement("script");s.src="skills.js";s.async=true;
+    s.onload=resolve;s.onerror=resolve;document.head.appendChild(s);
+  });
+  _skLoading.then(go);
 }
 function count(){
   const all=DB.filter(x=>x.type!=="k"&&x.type!=="b"), has=a=>a.filter(x=>prog(x).own).length, skin=has(DB.filter(x=>x.type==="k"));
