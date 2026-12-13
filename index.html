@@ -158,6 +158,36 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 .chip-sel{display:inline-block;width:auto;margin:0;padding:4px 12px;border-radius:999px;border:2px solid var(--ink);background:#eef3ff;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;line-height:1.4;white-space:nowrap}
 .chip-sel.on{background:var(--gold);box-shadow:0 2px 0 var(--ink)}
 
+
+/* 技能区（方案A） */
+.skbox{border:2px solid var(--ink);border-radius:16px;background:var(--soft);padding:12px 14px;margin:12px 0 4px}
+.skh{margin:0 0 10px;font:400 20px var(--fun)}
+.sktabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin}
+.sktab{flex:none;width:84px;padding:8px 4px 7px;border-radius:16px;border:2px solid var(--ink);background:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+.sktab[aria-pressed=true]{background:var(--gold);box-shadow:0 3px 0 var(--ink);transform:translateY(-2px)}
+.skico{width:50px;height:50px;border-radius:12px;overflow:hidden;background:#fff;border:2px solid var(--ink);display:grid;place-items:center}
+.skico img{width:100%;height:100%;object-fit:cover;display:block}
+.skph{font:400 12px var(--fun);color:var(--mute);font-style:normal;text-align:center;line-height:1.15;padding:2px}
+.skrole{font:400 14px var(--fun)}
+.skcnt{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--orange);color:#fff;font:400 12px/18px var(--fun);text-align:center;border:2px solid var(--ink);font-style:normal}
+.skdetail{margin-top:10px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px}
+.skforms{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.skform{font:400 13px var(--fun);padding:4px 11px;border-radius:999px;border:2px solid var(--ink);background:var(--soft)}
+.skform[aria-pressed=true]{background:var(--ink);color:#fff}
+.sknm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.sknm b{font:400 20px var(--fun)}
+.sknm i{font-style:normal;font-size:12px;color:var(--mute);border:1.5px solid #c9d3ee;border-radius:999px;padding:1px 8px;background:var(--soft)}
+.skdesc{margin:0 0 10px}
+.sktip{display:flex;gap:8px;background:var(--soft);border-left:5px solid var(--gold);border-radius:10px;padding:9px 12px;margin:0 0 12px}
+.sktip strong{font:400 13px var(--fun);background:var(--gold);border-radius:6px;padding:1px 7px;height:fit-content;flex:none;margin-top:2px}
+.sktip span{font-size:14px}
+.skvid{position:relative;width:min(320px,100%);aspect-ratio:16/9;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#000;display:block;padding:0;cursor:pointer}
+.skvid img{width:100%;height:100%;object-fit:cover;display:block}
+.skpg{position:absolute;inset:0;display:grid;place-items:center}
+.skpg::after{content:"";width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.skvidbox{position:relative;width:min(320px,100%);aspect-ratio:16/9;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#000}
+.skvidbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.skvnote{font-size:12px;color:var(--mute);margin:6px 0 0}
 </style>
 <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js" async onload="window.LA&&LA.init({id:'3S7bUfu0Egpq9gHq',ck:'3S7bUfu0Egpq9gHq'})"></script>
 </head>
@@ -787,7 +817,27 @@ ${x.alias?`<dt>外号</dt><dd>${x.alias.split(" ").join("、")}</dd>
 <dt>下架时间</dt><dd>${endDate(x)}</dd>
 `}<dt>获得方式</dt><dd>${TYPE[x.type]}${x.price?`（${x.price}点券）`:""}</dd>
 <dt>怎么拿</dt><dd>${own?'<span class="ok">你已经拥有，不用再花资源。</span>':howTo(x,have)+(x.note?"<br>"+x.note:"")}</dd>${back(x)?`<dt>返场记录</dt><dd>${back(x).rec}</dd><dt>返场预测</dt><dd>${back(x).guess}<br>（按以往时间猜的，不是官方消息）</dd>`:""}</dl>
-${own||x.type==="b"?"":`<p><button type="button" data-calc="${i}" style="border:2px solid var(--ink);border-radius:20px;padding:6px 14px">带到下面的计算器 ↓</button></p>`}<div class="own2"><button data-i="${i}" data-o="1" aria-pressed="${own}">已拥有</button><button data-i="${i}" data-o="0" aria-pressed="${!own}">还没有</button>${own||!fullOf(x)?"":`<label>已有碎片 <input type="number" min="0" data-h="${i}" value="${have}"></label><input type="range" min="0" max="${fullOf(x)}" value="${have}" data-r="${i}" aria-label="拖动设置碎片数"><span class="of">共${fullOf(x)}片</span>`}</div></article>`;
+${skSlot(x)}${own||x.type==="b"?"":`<p><button type="button" data-calc="${i}" style="border:2px solid var(--ink);border-radius:20px;padding:6px 14px">带到下面的计算器 ↓</button></p>`}<div class="own2"><button data-i="${i}" data-o="1" aria-pressed="${own}">已拥有</button><button data-i="${i}" data-o="0" aria-pressed="${!own}">还没有</button>${own||!fullOf(x)?"":`<label>已有碎片 <input type="number" min="0" data-h="${i}" value="${have}"></label><input type="range" min="0" max="${fullOf(x)}" value="${have}" data-r="${i}" aria-label="拖动设置碎片数"><span class="of">共${fullOf(x)}片</span>`}</div></article>`;loadSkills(x)
+}
+let SK=null,_skS=null;
+function skSlot(x){if(x.beastId)return"";const id=IMG_ID[x.full];if(!id)return"";return `<div class="skbox"><h4 class="skh">技能</h4><div class="sktabs" id="sktabs"></div><div class="skdetail" id="skdetail"></div></div>`}
+function skRender(id){
+  const d=SK&&SK[id];const box=document.querySelector(".skbox");if(!box)return;
+  if(!d){box.remove();return}
+  if(!_skS||_skS.id!==id)_skS={id,t:0,f:0};
+  const st=_skS;
+  $("sktabs").innerHTML=d.skills.map((k,i)=>`<button type="button" class="sktab" data-st="${i}" aria-pressed="${i===st.t}" title="${k.title}">${k.forms.length>1?`<em class="skcnt">${k.forms.length}</em>`:""}<span class="skico">${k.icon?`<img src="${k.icon}" alt="${k.role}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<i class=skph>'+this.alt+'</i>'">`:`<i class="skph">${k.role}</i>`}</span><span class="skrole">${k.role}</span></button>`).join("");
+  const k=d.skills[st.t],f=k.forms[st.f]||k.forms[0];
+  $("skdetail").innerHTML=`${k.forms.length>1?`<div class="skforms">${k.forms.map((y,i)=>`<button type="button" class="skform" data-sf="${i}" aria-pressed="${i===st.f}">${y.l||"常态"}</button>`).join("")}</div>`:""}<div class="sknm"><b>${f.n||k.title}</b>${f.t?`<i>${f.t}</i>`:""}</div><p class="skdesc">${f.d}</p>${f.tip?`<p class="sktip"><strong>提示</strong><span>${f.tip}</span></p>`:""}${f.v?`<button type="button" class="skvid" data-skv="${f.v}" aria-label="播放官方演示视频"><img src="${f.p||""}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="skpg"></span></button><p class="skvnote">官方演示视频，点击播放</p>`:""}`;
+}
+function loadSkills(x){
+  const id=x.beastId?null:IMG_ID[x.full];if(!id)return;
+  const go=()=>skRender(id);
+  if(window.SKILLS_DB){SK=window.SKILLS_DB;go();return}
+  const s=document.createElement("script");s.src="skills.js";s.async=true;
+  s.onload=()=>{SK=window.SKILLS_DB;go()};
+  s.onerror=()=>{const b=document.querySelector(".skbox");if(b)b.remove()};
+  document.head.appendChild(s);
 }
 function count(){
   const all=DB.filter(x=>x.type!=="k"&&x.type!=="b"), has=a=>a.filter(x=>prog(x).own).length, skin=has(DB.filter(x=>x.type==="k"));
@@ -824,7 +874,7 @@ $("bulk").onchange=()=>grid();
 $("list").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const x=DB[b.dataset.n];
   if($("bulk").checked){save[x.full]={...save[x.full],own:!save[x.full]?.own};keep();grid();if(picked!==null)card(picked);return}
   picked=picked===+b.dataset.n?null:+b.dataset.n;card(picked);if(picked!==null)$("hits").scrollIntoView({block:"nearest"})};
-$("hits").addEventListener("click",e=>{const cb=e.target.closest("[data-calc]");if(cb){toCalc(+cb.dataset.calc);return}if(e.target.closest("[data-close]")){picked=null;card(null);return}const b=e.target.closest("[data-o]");if(!b)return;const k=DB[b.dataset.i].full;save[k]={...save[k],own:b.dataset.o==="1"};keep();grid();card(+b.dataset.i)});
+$("hits").addEventListener("click",e=>{const sk=e.target.closest("[data-st],[data-sf],[data-skv]");if(sk){if(sk.dataset.st!==undefined){_skS.f=0;_skS.t=+sk.dataset.st;skRender(_skS.id)}else if(sk.dataset.sf!==undefined){_skS.f=+sk.dataset.sf;skRender(_skS.id)}else{const n=sk.nextElementSibling;if(n&&n.className==="skvnote")n.remove();sk.outerHTML=`<div class="skvidbox"><iframe src="https://v.qq.com/txp/iframe/player.html?vid=${sk.dataset.skv}&autoplay=true" allowfullscreen scrolling="no" frameborder="0"></iframe></div>`}return}const cb=e.target.closest("[data-calc]");if(cb){toCalc(+cb.dataset.calc);return}if(e.target.closest("[data-close]")){picked=null;card(null);return}const b=e.target.closest("[data-o]");if(!b)return;const k=DB[b.dataset.i].full;save[k]={...save[k],own:b.dataset.o==="1"};keep();grid();card(+b.dataset.i)});
 $("hits").addEventListener("input",e=>{const i=e.target.dataset.r;if(i===undefined)return;const x=DB[i];save[x.full]={...save[x.full],have:+e.target.value};keep();e.target.parentNode.querySelector("[data-h]").value=e.target.value;const t=$("list").querySelector(`[data-n="${i}"]`);if(t)paint(t,x)});
 $("hits").addEventListener("change",e=>{const i=e.target.dataset.h??e.target.dataset.r;if(i===undefined)return;const k=DB[i].full;save[k]={...save[k],have:Math.max(0,Math.min(fullOf(DB[i]),Math.round(+e.target.value)||0))};keep();grid();card(+i)});
 (function(){const o=$("old");DB.filter(x=>x.type==="r"&&x.rank==="S"&&x.date.slice(0,7)<"2026-09").sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>{const e=document.createElement("option");e.value=x.full;e.textContent=x.date.slice(0,7).replace("-","年")+"月 "+x.full;e.dataset.d=x.date.slice(0,7);o.appendChild(e)});try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(d&&d.ids&&d.ids.old)o.value=d.ids.old}catch(e){}if(o.selectedIndex<0)o.selectedIndex=0;calc()})();
