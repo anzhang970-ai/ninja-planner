@@ -116,32 +116,39 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 .fb-close{position:absolute;top:10px;right:12px;font-size:22px;line-height:1;padding:4px 8px;color:var(--mute)}
 @media print{.fb-btn{display:none}}
 
-/* === 忍者官方海报卡片与详情海报升级 === */
-.roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;max-height:460px;overflow:auto;padding:4px 2px}
-.roll button{position:relative;height:118px;border:2.5px solid var(--ink);border-radius:14px;padding:10px;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(135deg,var(--a,#3d7bff),var(--b,#152248));color:#fff;box-shadow:0 3px 0 rgba(21,34,72,.22);transition:transform .14s ease,box-shadow .14s ease}
-.roll button:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(21,34,72,.3)}
-.roll button img.cbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;z-index:0;transition:transform .25s ease}
+/* === 忍者官方海报卡片与详情海报升级（方案 3：暖米纸点阵 + 底部纯色名牌） === */
+.roll{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;max-height:480px;overflow:auto;padding:4px 2px}
+.roll button{position:relative;height:142px;border:2px solid var(--ink);border-radius:14px;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:#faf6eb radial-gradient(#e5dcc3 1.2px,transparent 1.2px) 0 0/14px 14px!important;color:#fff;box-shadow:0 3px 0 rgba(21,34,72,.18);transition:transform .14s ease,box-shadow .14s ease}
+.roll button:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(21,34,72,.28)}
+.roll button img.cbg{position:absolute;top:0;left:0;width:100%;height:calc(100% - 46px);object-fit:cover;object-position:center 12%;z-index:1;transition:transform .25s ease}
 .roll button:hover img.cbg{transform:scale(1.06)}
-.roll button:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,22,48,.08) 0%,rgba(14,22,48,.35) 52%,rgba(14,22,48,.88) 100%);z-index:1;pointer-events:none}
-.roll button b,.roll button span{position:relative;z-index:2}
-.roll button b{display:block;font-weight:700;font-size:14px;line-height:1.25;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.95);margin-bottom:2px}
-.roll button span{font-size:11.5px;color:rgba(255,255,255,.92)!important;text-shadow:0 1px 3px rgba(0,0,0,.95)}
-.roll button i{position:absolute;top:7px;right:7px;z-index:3;float:none;font-style:normal;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--gold);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 2px 0 rgba(21,34,72,.35)}
+.roll button:after{display:none!important}
+.roll button .crk{position:absolute;top:7px;left:7px;z-index:4;font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;border:1.5px solid var(--ink);background:#eef3ff;color:var(--ink)}
+.roll button .crk.kS{background:var(--gold);color:var(--ink)}
+.roll button .crk.kA{background:#eef3ff;color:var(--ink)}
+.roll button .crk.kB{background:#dff2ff;color:var(--ink)}
+.roll button .crk.kC{background:#e4f7ec;color:var(--ink)}
+.roll button .crk.kT{background:#ffe5cc;color:var(--ink)}
+.roll button i{position:absolute;top:7px;right:7px;z-index:4;float:none;font-style:normal;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--gold);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 2px 0 rgba(21,34,72,.25)}
 .roll button i:empty{display:none}
-.roll button .cbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.22);z-index:3}
+.roll button .cmeta{position:relative;z-index:3;height:46px;padding:6px 10px 7px;background:var(--ink);border-top:2px solid var(--ink);display:flex;flex-direction:column;justify-content:center}
+.roll button .cmeta b{display:block;font-weight:700;font-size:13px;line-height:1.25;color:#fff!important;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.roll button .cmeta span{display:block;font-size:11px;line-height:1.2;color:#b9cbf5!important;text-shadow:none;margin-top:2px}
+.roll button .cbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.16);z-index:4}
 .roll button .cbar em{display:block;height:100%;width:var(--p,0%);background:var(--leaf);transition:width .2s}
-.roll button[aria-pressed=true]{border-color:#22b573;box-shadow:0 0 0 2px #22b573,0 4px 0 rgba(12,122,73,.35);background:linear-gradient(135deg,var(--a,#3d7bff),var(--b,#152248))}
+.roll button[aria-pressed=true]{border-color:#22b573!important;box-shadow:0 0 0 2px #22b573,0 4px 0 rgba(12,122,73,.3)!important}
 .roll button[aria-pressed=true] i{background:#22b573;color:#fff;border-color:#fff}
-.roll button[aria-pressed=true] span{color:rgba(255,255,255,.92)}
 .roll button[aria-pressed=true] .cbar em{background:#22b573}
-.poster{min-height:210px}
-.poster img.pimg{position:absolute;right:64px;bottom:-6px;height:104%;width:auto;max-width:56%;object-fit:contain;object-position:right bottom;z-index:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
-.poster .pgrad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,22,48,.78) 0%,rgba(14,22,48,.32) 48%,transparent 82%);z-index:1;pointer-events:none}
+.poster{min-height:205px;background:#faf6eb radial-gradient(#e5dcc3 1.4px,transparent 1.4px) 0 0/16px 16px!important;color:var(--ink)!important}
+.poster:before{display:none!important}
+.poster img.pimg{position:absolute;right:56px;bottom:0;height:102%;width:auto;max-width:56%;object-fit:contain;object-position:right bottom;z-index:1;filter:drop-shadow(0 6px 12px rgba(21,34,72,.18))}
+.poster .pgrad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,246,235,.94) 0%,rgba(250,246,235,.68) 44%,transparent 76%);z-index:1;pointer-events:none}
 .poster .ptxt{z-index:2;max-width:58%}
-.poster .pstamp{z-index:3}
+.poster h3{color:var(--ink)!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+.poster .psub{color:var(--mute)!important;text-shadow:none!important;font-weight:600}
+.poster .pstamp{z-index:3;background:#22b573!important;border-color:#fff!important;color:#fff!important}
 .poster .pclose{z-index:4}
-@media(max-width:560px){.roll{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.roll button{height:104px;padding:8px}.roll button b{font-size:13px}.poster{min-height:168px}}
-
+@media(max-width:560px){.roll{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.roll button{height:126px}.roll button .cmeta{height:44px;padding:5px 8px}.roll button .cmeta b{font-size:12.5px}.poster{min-height:168px}}
 
 /* === 极简分类与系列筛选条 === */
 .frow{align-items:center;gap:7px;margin-top:9px}
@@ -755,7 +762,7 @@ function grid(reset){
   if(!r.length){$("list").innerHTML=view.k==="part"?'<p class="note">还没有记录攒碎片进度。</p>':view.k==="mine"?'<p class="note">还没有标记已拥有的忍者。打开“批量标记”点一点，或在详情里标记已拥有。</p>':`<p class="note">图鉴里没有“${$("q").value.replace(/[<>&]/g,"")}”。试试本名或形态名。</p>`;return}
   const own=r.filter(x=>prog(x).own).length, part=r.filter(x=>!prog(x).own&&prog(x).have).length;
   const title=view.k==="search"?`“${$("q").value.replace(/[<>&]/g,"")}”共${r.length}个形态`:view.k==="series"?(/^\d/.test(view.t)?`${view.t}系列（${view.t}0点券）`:`${view.t}系列`):view.k==="mine"?"已拥有忍者":view.k==="part"?"攒碎片中的忍者":view.t==="all"?"全部忍者":TYPE[view.t];
-  $("list").innerHTML=`<p class="note">${title}：已拥有 ${own}/${r.length}，攒碎片中 ${part}。${view.k==="series"&&BACK.some(v=>v[0].test(r[0].form))&&!/^\d/.test(view.t)?`<br><b>返场预测（猜测）：${BACK.find(v=>v[0].test(r[0].form))[2]}。</b><br>`:""}${view.k==="series"&&/^\d/.test(view.t)?`没拥有的全买要${r.filter(x=>!prog(x).own).length*view.t*10}点券。名单可能不全。`:""}${$("bulk").checked?"点你拥有的。":"点名字看详情、填碎片。"}</p><div class="roll">`+r.map(x=>`<button data-n="${DB.indexOf(x)}" class="r${x.rank||"X"}" style="${posterStyle(x)}">${imgTag(x,"cbg")}<i></i><b>${x.full}</b><span>${x.type==="b"?"通灵兽":(x.rank+" "+(x.date?day(x.date.slice(0,7)):""))}</span><div class="cbar"><em></em></div></button>`).join("")+"</div>";
+  $("list").innerHTML=`<p class="note">${title}：已拥有 ${own}/${r.length}，攒碎片中 ${part}。${view.k==="series"&&BACK.some(v=>v[0].test(r[0].form))&&!/^\d/.test(view.t)?`<br><b>返场预测（猜测）：${BACK.find(v=>v[0].test(r[0].form))[2]}。</b><br>`:""}${view.k==="series"&&/^\d/.test(view.t)?`没拥有的全买要${r.filter(x=>!prog(x).own).length*view.t*10}点券。名单可能不全。`:""}${$("bulk").checked?"点你拥有的。":"点名字看详情、填碎片。"}</p><div class="roll">`+r.map(x=>`<button data-n="${DB.indexOf(x)}">${imgTag(x,"cbg")}<em class="crk k${x.type==="b"?"T":(x.rank||"A")}">${x.type==="b"?"通灵":(x.rank||"忍")}</em><i></i><div class="cmeta"><b>${x.full}</b><span>${x.type==="b"?"通灵兽":(x.rank+(x.date?" · "+day(x.date.slice(0,7)):""))}</span></div><div class="cbar"><em></em></div></button>`).join("")+"</div>";
   $("list").querySelectorAll("[data-n]").forEach(el=>paint(el,DB[el.dataset.n]));
   $("list").querySelector(".roll").scrollTop=top;
 }
