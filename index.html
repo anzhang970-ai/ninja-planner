@@ -186,8 +186,8 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 </div><div class="out" id="oldout"></div>
 <details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">传说币只用于忍法帖相关兑换：传说版160级后能拿，每季最多600，赛季结束清零；前100片每片15币。2025年6月改版前的忍法帖S忍在“秘藏忍法帖商店”换，价格比这个高，请看游戏内商店。</div></details></div></section>
 <section class="panel" id="p3" role="tabpanel" hidden><div class="box"><h2>每周能拿多少金币</h2>
-<div class="chips" id="presets"><button type="button" data-p="0">零氪日常档</button><button type="button" data-p="1">月卡组织肝帝档</button></div><div class="scroll"><table id="inc"></table></div>
-<details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">固定数额的项目直接显示数字；有输入框的三项会变，照你实际拿到的改。数字来自玩家攻略。忍法帖金币和兑换码没有可靠数字，默认填0。</div></details></div></section>
+<div class="switch" id="presets" role="group" aria-label="选一档" style="margin-bottom:6px"><button type="button" data-p="0" aria-pressed="false">零氪（不开月卡）</button><button type="button" data-p="1" aria-pressed="false">开月卡</button></div><p class="note" style="margin:0 0 6px">点一下切换，和“我的账号”里的“开月卡”是同一个开关。</p><div class="scroll"><table id="inc"></table></div>
+<details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">固定数额的项目直接显示数字，只有“忍法帖里的金币”要自己填（没有可靠数字，默认0）。组织按天地、要塞的个人保底算：天地参与得150、个人积分≥400再加50，要塞个人积分≥40得200，每周共400；组织排名奖励每周不固定，没有计入。数字来自玩家攻略。</div></details></div></section>
 <section class="panel" id="p4" role="tabpanel" hidden><div class="box"><h2>钱只花在这三样</h2>
 <div class="scroll"><table>
 <tr><th>花钱方式</th><th>得到</th></tr>
@@ -221,7 +221,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 const $=id=>document.getElementById(id), num=id=>Math.max(0,+$(id).value||0);
 const TIERS=[["V0–V4",0],["V5–V9",100],["V10–V14",1000],["V15",20000]];
 const REB={S:[25,28,33,38],A:[10,11,13,15]};
-const INCOME=[["每日活跃宝箱",420,"60×7",true],["决斗场每日首胜",210,"30×7",true],["每日分享",70,"10×7",true],["决斗场周胜20场",600,"",true],["每周签到",180,"",true],["组织：天地+要塞",400,""],["忍法帖里的金币",0,"自己填"],["活动/兑换码",0,"自己填"]];
+const INCOME=[["每日活跃宝箱",420,"60×7",true],["决斗场每日首胜",210,"30×7",true],["每日分享",70,"10×7",true],["决斗场周胜20场",600,"",true],["每周签到",180,"",true],["组织：天地+要塞",400,"保底200+200",true],["忍法帖里的金币",0,"自己填"]];
 $("inc").innerHTML="<tr><th>来源</th><th>每周金币</th></tr>"+INCOME.map((r,i)=>`<tr><td>${r[0]} <small>${r[2]}</small></td><td>${r[3]?`<input class="in" type="hidden" value="${r[1]}">${r[1]}`:`<input class="in" type="number" min="0" value="${r[1]}" aria-label="${r[0]}">`}</td></tr>`).join("")+`<tr><td>月卡每日160 <small>勾选后计入</small></td><td id="cardw"></td></tr><tr><td><b>合计</b></td><td><b id="incsum"></b></td></tr>`;
 
 function pulls(type,need,reb,luck){
@@ -351,7 +351,7 @@ function calc(){
 const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hcoupon","hday","hv","hdt","yneed","yprice","yrate","ypity"];
 const SAVE_CHK=["rebate","card","hdirect"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>d.ids[i]=$(i).value);SAVE_CHK.forEach(i=>d.chk[i]=$(i).checked);localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
-function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined)$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
+function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined)$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
 restoreAll();
 
 
@@ -723,8 +723,9 @@ $("hits").addEventListener("change",e=>{const i=e.target.dataset.h??e.target.dat
   $("leftTxt").textContent=`约${left}周（按本季从 2026-09-28 起共16周推算）`;
 })();
 // ---- 每周金币一键预设：只用页面里已有的数字
-$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const on=b.dataset.p==="1", ins=[...document.querySelectorAll("#inc input.in[type=number]")];
-  ins.forEach((el,k)=>{el.value=k===0?(on?400:0):0}); $("card").checked=on; document.dispatchEvent(new Event("input"))});
+function syncP(){const on=$("card").checked;$("presets").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.p==="1")===on)))}
+$("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("card").checked=b.dataset.p==="1";syncP();document.dispatchEvent(new Event("input"))});
+document.addEventListener("input",syncP);document.addEventListener("change",syncP);syncP();
 // ---- 图鉴 -> 计算器
 function toCalc(i){
   const x=DB[i], have=prog(x).have, tab=t=>document.querySelector('[data-t="'+t+'"]').click(), setv=(id,v)=>{$(id).value=v}, go=id=>{document.dispatchEvent(new Event("input"));$(id).scrollIntoView({behavior:"smooth",block:"center"})};
