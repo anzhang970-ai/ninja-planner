@@ -171,7 +171,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <input id="q" type="search" placeholder="输入名字或外号，比如：白面具" aria-label="搜索忍者" autocomplete="off">
 <div class="chips"><button data-q="虎皮">虎皮</button><button data-q="死二">死二</button><button data-q="阳之力">阳之力</button><button data-q="秽土鼬">秽土鼬</button><button data-q="大蛇丸">大蛇丸</button><button data-q="迪达拉">迪达拉</button><button data-f="mine">已拥有</button><button data-f="part">攒碎片中</button></div>
 <div class="chips frow" id="ways" aria-label="按获得方式浏览"><button data-t="g">高招</button><button data-t="r">忍法帖</button><button data-t="p">点券</button><button data-t="b">通灵兽</button><button data-t="all">全部</button><select id="moreWay" class="chip-sel" aria-label="更多分类"><option value="">更多分类</option><option value="z">直购</option><option value="x">限定招募</option><option value="d">决斗场</option><option value="f">活动免费</option><option value="q">签到</option><option value="v">V等级</option><option value="s">生存挑战</option><option value="j">积分赛</option><option value="n">普通招募</option><option value="k">时装形态</option><option value="u">途径待查</option></select></div>
-<div class="chips frow" id="series" aria-label="按系列浏览"><span class="flab">系列</span><button data-s="18元C忍">18元C忍</button><button data-s="新春">新春</button><button data-s="夏日">夏日</button><button data-s="漂泊">漂泊</button><button data-s="侠隐江湖">侠隐江湖</button><button data-s="98">98系列</button><button data-s="198">198系列</button><button data-s="298">298系列</button><select id="moreSeries" class="chip-sel" aria-label="全部系列"><option value="">全部系列</option></select></div>
+<div class="chips frow" id="series" aria-label="按系列浏览"><span class="flab">系列</span><button data-s="新春">新春</button><button data-s="夏日">夏日</button><button data-s="漂泊">漂泊</button><button data-s="侠隐江湖">侠隐江湖</button><button data-s="18系列">18系列</button><button data-s="98">98系列</button><button data-s="198">198系列</button><button data-s="298">298系列</button><select id="moreSeries" class="chip-sel" aria-label="全部系列"><option value="">全部系列</option></select></div>
 <label class="bulk"><input type="checkbox" id="bulk"> 批量标记：打开后，点名字就记为“已拥有”，再点取消</label>
 <div id="list"></div>
 <div id="hits" aria-live="polite"></div>
@@ -619,7 +619,7 @@ const SERIES={"双人忍者":x=>DUO.includes(x.n),"新春":F(/新春/),"夏日":
 "恶灵之影":F(/恶灵之影/),"奇拉比落风传":F(/落风传/),"赛事限定":F(/赛事限定/),"忍者之路与新秀":F(/忍者之路|忍者新秀|忍者学员/),"宗师":F(/宗师/),
 "鹰小队":F(/^鹰$/),"暗部":F(/暗部/),"咒印":F(/咒印/),"火之意志":F(/火之意志/),"佩恩六道":x=>x.n==="佩恩"&&/道/.test(x.form),"九喇嘛连结":F(/九喇嘛/),
 "红夜之刃":F(/红夜/),"木叶创立":F(/木叶创立/),"百豪":F(/百豪/),"妖怪奇谭":F(/妖怪奇谭/),"羁绊":F(/羁绊/),"和服":F(/和服|旗袍/),
-"298":x=>x.price===2980,"198":x=>x.price===1980,"98":x=>x.price===980,"18元C忍":x=>!!x.c18||x.rank==="C"&&x.type==="z"};
+"298":x=>x.price===2980,"198":x=>x.price===1980,"98":x=>x.price===980,"18系列":x=>!!x.c18||x.rank==="C"&&x.type==="z"};
 const inSeries=(x,t)=>SERIES[t](x)&&(t==="百战"||x.type!=="k");
 
 (function(){
@@ -800,11 +800,11 @@ function grid(reset){
   document.querySelectorAll("#series button").forEach(b=>b.classList.toggle("on",view.k==="series"&&b.dataset.s===view.t));
   const mw=$("moreWay"),ms=$("moreSeries");
   if(mw){const inMain=["g","r","p","b","all"].includes(view.t);mw.value=view.k==="way"&&!inMain?view.t:"";mw.classList.toggle("on",!!mw.value);}
-  if(ms){const inHot=["18元C忍","新春","夏日","漂泊","侠隐江湖","98","198","298"].includes(view.t);ms.value=view.k==="series"&&!inHot?view.t:"";ms.classList.toggle("on",!!ms.value);}
+  if(ms){const inHot=["新春","夏日","漂泊","侠隐江湖","18系列","98","198","298"].includes(view.t);ms.value=view.k==="series"&&!inHot?view.t:"";ms.classList.toggle("on",!!ms.value);}
   if(!r.length){$("list").innerHTML=view.k==="part"?'<p class="note">还没有记录攒碎片进度。</p>':view.k==="mine"?'<p class="note">还没有标记已拥有的忍者。打开“批量标记”点一点，或在详情里标记已拥有。</p>':`<p class="note">图鉴里没有“${$("q").value.replace(/[<>&]/g,"")}”。试试本名或形态名。</p>`;return}
   const own=r.filter(x=>prog(x).own).length, part=r.filter(x=>!prog(x).own&&prog(x).have).length;
-  const title=view.k==="search"?`“${$("q").value.replace(/[<>&]/g,"")}”共${r.length}个形态`:view.k==="series"?(/^\d+$/.test(view.t)?`${view.t}系列（${view.t}0点券）`:`${view.t}系列`):view.k==="mine"?"已拥有忍者":view.k==="part"?"攒碎片中的忍者":view.t==="all"?"全部忍者":TYPE[view.t];
-  $("list").innerHTML=`<p class="note">${title}：已拥有 ${own}/${r.length}，攒碎片中 ${part}。${view.k==="series"&&BACK.some(v=>v[0].test(r[0].form))&&!/^\d+$/.test(view.t)?`<br><b>返场预测（猜测）：${BACK.find(v=>v[0].test(r[0].form))[2]}。</b><br>`:""}${view.k==="series"&&/^\d+$/.test(view.t)?`没拥有的全买要${r.filter(x=>!prog(x).own).length*view.t*10}点券。名单可能不全。`:""}${view.k==="series"&&view.t==="18元C忍"?`直购每名约18元，没拥有的全买约${r.filter(x=>!prog(x).own).length*18}元。`:""}${$("bulk").checked?"点你拥有的。":"点名字看详情、填碎片。"}</p><div class="roll">`+r.map(x=>`<button data-n="${DB.indexOf(x)}">${imgTag(x,"cbg")}<em class="crk k${x.type==="b"?"T":(x.rank||"A")}">${x.type==="b"?"通灵":(x.rank||"忍")}</em><i></i><div class="cmeta"><b>${x.full}</b><span>${x.type==="b"?"通灵兽":(x.rank+(x.date?" · "+day(x.date.slice(0,7)):""))}</span></div><div class="cbar"><em></em></div></button>`).join("")+"</div>";
+  const title=view.k==="search"?`“${$("q").value.replace(/[<>&]/g,"")}”共${r.length}个形态`:view.k==="series"?(/^\d+$/.test(view.t)?`${view.t}系列（${view.t}0点券）`:view.t.endsWith("系列")?view.t:`${view.t}系列`):view.k==="mine"?"已拥有忍者":view.k==="part"?"攒碎片中的忍者":view.t==="all"?"全部忍者":TYPE[view.t];
+  $("list").innerHTML=`<p class="note">${title}：已拥有 ${own}/${r.length}，攒碎片中 ${part}。${view.k==="series"&&BACK.some(v=>v[0].test(r[0].form))&&!/^\d+$/.test(view.t)?`<br><b>返场预测（猜测）：${BACK.find(v=>v[0].test(r[0].form))[2]}。</b><br>`:""}${view.k==="series"&&/^\d+$/.test(view.t)?`没拥有的全买要${r.filter(x=>!prog(x).own).length*view.t*10}点券。名单可能不全。`:""}${view.k==="series"&&view.t==="18系列"?`直购每名约18元，没拥有的全买约${r.filter(x=>!prog(x).own).length*18}元。`:""}${$("bulk").checked?"点你拥有的。":"点名字看详情、填碎片。"}</p><div class="roll">`+r.map(x=>`<button data-n="${DB.indexOf(x)}">${imgTag(x,"cbg")}<em class="crk k${x.type==="b"?"T":(x.rank||"A")}">${x.type==="b"?"通灵":(x.rank||"忍")}</em><i></i><div class="cmeta"><b>${x.full}</b><span>${x.type==="b"?"通灵兽":(x.rank+(x.date?" · "+day(x.date.slice(0,7)):""))}</span></div><div class="cbar"><em></em></div></button>`).join("")+"</div>";
   $("list").querySelectorAll("[data-n]").forEach(el=>paint(el,DB[el.dataset.n]));
   $("list").querySelector(".roll").scrollTop=top;
 }
