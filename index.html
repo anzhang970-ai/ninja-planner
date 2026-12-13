@@ -70,6 +70,18 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chips button{background:var(--soft);border-radius:30px;padding:4px 13px;font-size:13px}
 .hit{margin-top:14px;border:2px solid var(--ink);border-radius:16px;padding:14px 16px}
+.hit{overflow:hidden}
+.poster{position:relative;margin:-14px -16px 12px;min-height:150px;padding:16px 18px;color:#fff;border-bottom:3px solid var(--ink);background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:flex-end;overflow:hidden}
+.poster:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 82% 60%,rgba(255,255,255,.16) 0 7deg,transparent 7deg 18deg)}
+.poster svg{position:absolute;right:10px;bottom:0;height:140px;width:auto}
+.rS{--a:#ff9d1c;--b:#e5342b}.rA{--a:#9b5cf6;--b:#3b4fd8}.rB{--a:#2fc98a;--b:#127d9e}.rC{--a:#7e8fb8;--b:#3c4a78}.rX{--a:#3d7bff;--b:#152248}
+.ptxt{position:relative;max-width:68%}
+.poster h3{font:400 28px/1.2 var(--fun);color:#fff;text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink);margin:6px 0 4px;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.pbadge{display:inline-block;background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:0 12px;font:400 17px/1.5 var(--fun);box-shadow:0 2px 0 var(--ink)}
+.psub{font-size:13px;text-shadow:0 1px 0 var(--ink)}
+.pclose{position:absolute;top:10px;right:12px;z-index:2;background:#fff;border:2px solid var(--ink)!important;border-radius:20px;padding:4px 12px}
+.pstamp{position:absolute;top:12px;left:16px;z-index:1;transform:rotate(-10deg);border:3px solid #fff;color:#fff;border-radius:10px;padding:2px 12px;font:400 22px var(--fun);background:rgba(21,34,72,.55)}
+@media(max-width:560px){.poster{min-height:130px}.poster h3{font-size:22px}.poster svg{height:110px}}
 .hit h3{margin:0;font:400 21px var(--fun)}
 .tag{display:inline-block;background:var(--gold);border-radius:20px;padding:0 10px;font-size:12px;margin-left:8px;font-family:"PingFang SC",sans-serif;vertical-align:3px}
 .hit dl{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;margin:10px 0 0}
@@ -671,10 +683,11 @@ function rows(){
   let r=DB.filter(hit); if(!r.length) r=DB.filter(x=>sub(q,key(x.n+x.form)));
   return r.sort((a,b)=>(key(b.full)===q)-(key(a.full)===q)||newest(a,b));
 }
+const POSTER_SVG='<svg viewBox="0 0 160 160" aria-hidden="true"><g fill="#152248" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M10 160c4-38 30-52 70-52s66 14 70 52z"/><path d="M52 112l28 26 28-26-10-10H62z" fill="#e5342b"/><circle cx="80" cy="62" r="34"/></g><path d="M46 56h68v16H46z" fill="#ffcb2e" stroke="#152248" stroke-width="3"/><path d="M114 60l30 8-6 10-26-4zM114 66l24 18-10 6-18-14z" fill="#ffcb2e" stroke="#152248" stroke-width="3"/><rect x="68" y="55" width="24" height="10" rx="3" fill="#fff" stroke="#152248" stroke-width="2.5"/><path d="M70 84q10 6 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff" stroke="#152248" stroke-width="2.5"><path d="M24 30l6 10 10 6-10 6-6 10-6-10-10-6 10-6z"/></g></svg>';
 function card(i){
   if(i===null){$("hits").innerHTML="";return}
   const x=DB[i],g=prog(x),own=g.own,have=g.have;
-  $("hits").innerHTML=`<article class="hit"><button type="button" data-close style="float:right;border:2px solid var(--ink);border-radius:20px;padding:4px 12px;margin:0 0 8px 8px">收起详情 ×</button><h3>${x.full}${x.rank?`<span class="tag">${x.rank}忍</span>`:""}</h3><dl>
+  $("hits").innerHTML=`<article class="hit"><div class="poster r${x.rank||"X"}">${POSTER_SVG}<button type="button" data-close class="pclose">收起详情 ×</button><div class="ptxt"><div class="pbadge">${x.rank?x.rank+"忍":x.type==="k"?"时装":"忍者"}</div><h3>${x.full}</h3><div class="psub">${upDate(x)} 上架</div></div>${own?'<div class="pstamp">已拥有</div>':""}</div><dl>
 ${x.alias?`<dt>外号</dt><dd>${x.alias.split(" ").join("、")}</dd>
 `:""}<dt>上架时间</dt><dd>${upDate(x)}</dd>
 <dt>下架时间</dt><dd>${endDate(x)}</dd>
