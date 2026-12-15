@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>忍者攒金规划器</title>
+<title>忍者攒金与战力规划器</title>
 <meta name="claude:search" content="火影忍者手游的高招与忍法帖计算器。用一格一格的碎片图显示整卡怎么凑齐，比较充值方案，算忍法帖进度和往期忍者兑换。游戏菜单风格。">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-kuaile@5/index.css" media="print" onload="this.media='all'">
 <style>
@@ -188,13 +188,144 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 .skvidbox{position:relative;width:min(320px,100%);aspect-ratio:16/9;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#000}
 .skvidbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .skvnote{font-size:12px;color:var(--mute);margin:6px 0 0}
+.mode-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.mode-bar button{background:#b9cbf5;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px 14px;text-align:left;transition:transform .12s}
+.mode-bar button:active{transform:translateY(2px)}
+.mode-bar button b{display:block;font:400 22px/1.15 var(--fun);color:var(--ink)}
+.mode-bar button span{display:block;font-size:12px;color:#28365f;margin-top:3px}
+.mode-bar button[aria-pressed=true]{background:var(--gold)}
+.pbar{padding:16px 20px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.pbar-info{flex:1 1 320px;min-width:0}
+.pbar-info h2{margin:0 0 4px}
+.pbar-info p{margin:0;font-size:13px;color:var(--mute)}
+.pbar .switch{flex:0 1 340px;min-width:250px}
+.pbar .switch button{font-size:16px;padding:8px 10px}
+.pnav{display:flex;gap:6px;margin:16px 14px 0;overflow-x:auto}
+.pnav [role=tab]{font:400 18px var(--fun)}
+.pw-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center}
+.pw-hero>div{min-width:0}
+.pw-badge-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pw-grade{display:grid;place-items:center;width:78px;height:78px;border-radius:20px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);font:400 48px/1 var(--fun);background:var(--gold);color:var(--ink);flex:none}
+.pw-grade.gS{background:#22b573;color:#fff}
+.pw-grade.gA{background:var(--gold)}
+.pw-grade.gB{background:var(--orange);color:#fff}
+.pw-grade.gC{background:#e5484d;color:#fff}
+.pw-stage-tag{display:inline-block;background:var(--soft);border:2px solid var(--ink);border-radius:20px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.pw-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.pw-kpis div{background:var(--soft);border-radius:14px;padding:8px 10px;font-size:12px;color:var(--mute)}
+.pw-kpis b{display:block;font:400 22px/1.2 var(--fun);color:var(--ink);margin-bottom:2px}
+.pw-radar-wrap{display:flex;flex-direction:column;align-items:center;background:var(--soft);border-radius:18px;padding:12px}
+.pw-radar-wrap svg{width:100%;max-width:300px;height:auto;display:block}
+.pw-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-pop{background:var(--gold);border:2.5px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:8px 16px;font:400 16px var(--fun);color:var(--ink)}
+.btn-pop.alt{background:#fff}
+.btn-pop:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.rx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.rx-card{background:var(--soft);border:2px solid var(--ink);border-radius:16px;padding:14px}
+.rx-card.top1{background:#fff4cc}
+.rx-rank{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;margin-bottom:6px}
+.rx-card h3{margin:0 0 6px;font:400 20px var(--fun)}
+.rx-card p{margin:0 0 6px;font-size:13px}
+.rx-card .rx-do{background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;border-left:4px solid var(--orange)}
+.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.stage-card{background:var(--soft);border:2px solid #c9d3f0;border-radius:16px;padding:14px}
+.stage-card.cur{background:#fff4cc;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.stage-card h3{margin:0 0 6px;font:400 19px var(--fun)}
+.stage-card ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.guide-card{border:2.5px solid var(--ink);border-radius:18px;padding:16px;background:#fff}
+.guide-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.guide-head h3{margin:0;font:400 21px var(--fun)}
+.badge{display:inline-block;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.badge.t1{background:var(--orange);color:#fff}
+.badge.t2{background:var(--leaf);color:#fff}
+.badge.share{background:var(--soft);color:var(--ink);margin-left:4px}
+.guide-meta{font-size:13px;color:var(--mute);margin-bottom:8px}
+.guide-route{background:#eef8f2;border:1.5px solid var(--leaf);border-radius:12px;padding:9px 11px;font-size:13px;margin:8px 0}
+.guide-route.pwr{background:#fff4cc;border-color:var(--orange)}
+.guide-pit{background:#fff0f0;border-left:4px solid #e5484d;border-radius:8px;padding:8px 10px;font-size:13px;color:#7a1c1c;margin-top:8px}
+.pit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pit-box{border:2.5px solid var(--ink);border-radius:16px;padding:16px}
+.pit-box.badbox{background:#fff5f5}
+.pit-box.goodbox{background:#eefbf3}
+.pit-box h3{margin:0 0 10px;font:400 21px var(--fun)}
+.pit-box ul{margin:0;padding-left:18px;font-size:14px}
+.pit-box li+li{margin-top:6px}
+.chk-list{display:grid;gap:8px;margin-top:12px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;background:var(--soft);border:2px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer}
+.chk-item.done{background:#e7f8ef;border-color:var(--leaf)}
+.chk-item input{width:19px;height:19px;margin:2px 0 0;flex:none;accent-color:var(--leaf)}
+.chk-item b{display:block;font-size:15px}
+.chk-item span{display:block;font-size:13px;color:var(--mute)}
+.chk-item.done b{text-decoration:line-through;color:#0c7a49}
+.prog-bar{height:14px;background:var(--soft);border:2px solid var(--ink);border-radius:20px;overflow:hidden;margin:8px 0}
+.prog-bar i{display:block;height:100%;background:var(--leaf);transition:width .2s}
+.pw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:30px;font-size:14px;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tier-meter{margin-top:12px;background:var(--soft);border:2px solid #c9d3f0;border-radius:14px;padding:10px 12px}
+.tier-row{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:6px;gap:6px;flex-wrap:wrap}
+.tier-row b{color:var(--ink)}
+.tier-track{position:relative;height:12px;border-radius:10px;background:linear-gradient(90deg,#ffd166 0 38%,#4cc9a0 38% 72%,#2456c7 72% 100%);border:2px solid var(--ink)}
+.tier-pin{position:absolute;top:-5px;width:16px;height:18px;border-radius:6px;background:#ff8a14;border:2.5px solid var(--ink);transform:translateX(-50%);transition:left .25s}
+.rx-meta{display:grid;gap:4px;margin:6px 0 8px;font-size:12.5px}
+.rx-meta div{background:#fff;border-radius:8px;padding:4px 8px}
+.rx-pill{display:inline-block;border-radius:12px;padding:0 7px;font-size:11.5px;font-weight:700;margin-left:4px}
+.rx-pill.yes{background:#e7f8ef;color:#0c7a49}
+.rx-pill.no{background:#fff0f0;color:#c22b2b}
+.rx-pill.opt{background:#fff4cc;color:#8a5a00}
+.pw-adv{margin-top:14px;border:2px dashed #b8c6ea;border-radius:14px;padding:10px 14px;background:#f8faff}
+.pw-adv summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px}
+.pw-adv .fields{margin-top:10px}
+.stage-art{width:100%;height:auto;display:block;border-radius:12px;border:2px solid var(--ink);margin-bottom:10px;background:#fff}
+.cd-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.cd-card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px 14px;min-width:0}
+.cd-card.hot{background:#fff4cc}
+.cd-tag{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:700;margin-bottom:5px}
+.cd-card.hot .cd-tag{background:var(--orange)}
+.cd-card b{display:block;font:400 19px/1.2 var(--fun);color:var(--ink)}
+.cd-card span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.wish-box{margin-top:20px;padding:18px 22px}
+.wish-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.wish-item{background:var(--soft);border:2px solid var(--ink);border-radius:16px;padding:12px}
+.wish-item h3{margin:0 0 8px;font:400 18px var(--fun);display:flex;justify-content:space-between;align-items:center}
+.wish-res{margin-top:12px;display:grid;gap:8px}
+.wish-step{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:2px solid var(--ink);background:#eefbf3}
+.wish-step.short{background:#fff2f2;border-color:#e5484d}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tool-card{border:2.5px solid var(--ink);border-radius:18px;padding:16px;background:#fff}
+.tool-card h3{margin:0 0 10px;font:400 21px var(--fun)}
+.slot-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.slot-btn{border:2.5px dashed #9fb2de;border-radius:16px;padding:12px 8px;background:var(--soft);text-align:center;transition:transform .12s}
+.slot-btn:active{transform:scale(.97)}
+.slot-btn b{display:block;font:400 17px var(--fun);color:var(--ink);margin-top:4px}
+.slot-btn span{display:block;font-size:11.5px;color:var(--mute)}
+.slot-btn[aria-pressed=true]{background:linear-gradient(135deg,#fff4cc,#ffd97d);border:2.5px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.slot-btn[aria-pressed=true] span{color:#0c7a49;font-weight:700}
+.slot-ico{font-size:24px;line-height:1}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.shop-card{background:var(--soft);border:2px solid var(--ink);border-radius:16px;padding:14px}
+.shop-card h4{margin:0 0 6px;font:400 19px var(--fun)}
+.shop-card p{margin:0;font-size:13px;line-height:1.55}
+@media(max-width:760px){
+  .mode-bar,.cd-bar,.wish-grid,.tool-grid,.shop-grid{grid-template-columns:1fr}
+  .pw-hero,.rx-grid,.stage-grid,.guide-grid,.pit-grid{grid-template-columns:1fr}
+  .pw-kpis{grid-template-columns:1fr 1fr 1fr}
+  .pbar .switch{min-width:0;width:100%}
+  .pnav{margin:14px 6px 0;gap:4px}
+  .pnav [role=tab]{font-size:15px;padding:7px 10px}
+}
 </style>
 <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js" async onload="window.LA&&LA.init({id:'3S7bUfu0Egpq9gHq',ck:'3S7bUfu0Egpq9gHq'})"></script>
 </head>
 <body><div class="wrap">
 <header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#ffcb2e" stroke="#152248" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" fill="#152248"/></svg>
-<div><h1>忍者攒金规划器</h1><p>火影忍者手游，今天 <span id="today"></span>，资料整理于 2026-12-12，花钱前请进游戏核对</p></div></header>
+<div><h1>忍者攒金与战力规划器</h1><p>火影忍者手游 · 忍者党攒金 & 战力党提升，今天 <span id="today"></span>，花钱前请进游戏核对</p></div></header>
+<div class="mode-bar" role="group" aria-label="玩法模式切换">
+<button type="button" data-app="ninja" aria-pressed="true"><b>🥷 忍者党 · 攒金与图鉴</b><span>高招碎片计算、忍法帖、每周金币、官方海报与技能图鉴</span></button>
+<button type="button" data-app="power" aria-pressed="false"><b>⚔️ 战力党 · 体检与提升</b><span>战力诊断雷达图、分系统教学避坑、抗魔速查、每日打卡</span></button>
+</div>
 <main>
+<div id="app-ninja">
+<section class="cd-bar" id="cd-bar" aria-label="高招与返场倒计时"></section>
 <section class="panel finder"><h2>忍者搜索</h2>
 <div id="count" aria-live="polite"></div>
 <input id="q" type="search" placeholder="输入名字或外号，比如：白面具" aria-label="搜索忍者" autocomplete="off">
@@ -228,6 +359,28 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <label class="chk" id="t_cbonus" hidden><input id="useBonus" type="checkbox" checked>计入买点券额外赠送（实付更少）</label>
 <label class="chk" id="t_anni" hidden><input id="useAnni" type="checkbox">计入今年周年庆送3000限时点券（限特定忍者）</label>
 </div></section>
+<section class="panel wish-box">
+<h2>🎯 连续攒金心愿单（串算 2–3 个目标）</h2>
+<p class="note" style="margin:0 0 8px">自动读取你上面的“现有金币”和“每周进账”，按时间顺序逐个扣除，帮你看抽完第一个后下一个会不会断首付。</p>
+<div class="wish-grid" id="wish-inputs">
+<div class="wish-item"><h3>目标 1 <span class="tag">近期</span></h3>
+<label>目标名称<input id="w1-name" type="text" value="1月高招S 阳之力鸣人"></label>
+<label>预计花费金币<input id="w1-cost" type="number" value="16800" min="0" step="500"></label>
+<label>距今几周后<input id="w1-wk" type="number" value="4" min="0" max="52"></label>
+</div>
+<div class="wish-item"><h3>目标 2 <span class="tag">中期</span></h3>
+<label>目标名称<input id="w2-name" type="text" value="3月高招A（首付50抽）"></label>
+<label>预计花费金币<input id="w2-cost" type="number" value="8400" min="0" step="500"></label>
+<label>距今几周后<input id="w2-wk" type="number" value="12" min="0" max="52"></label>
+</div>
+<div class="wish-item"><h3>目标 3 <span class="tag">远期</span></h3>
+<label>目标名称<input id="w3-name" type="text" value="5月高招S（首付100抽）"></label>
+<label>预计花费金币<input id="w3-cost" type="number" value="16800" min="0" step="500"></label>
+<label>距今几周后<input id="w3-wk" type="number" value="20" min="0" max="52"></label>
+</div>
+</div>
+<div class="wish-res" id="wish-res"></div>
+</section>
 <div id="summary"></div>
 <p class="note" id="firstpay" style="margin:6px 4px"></p>
 <nav role="tablist"><button role="tab" data-t="p1" aria-selected="true">高招</button><button role="tab" data-t="p2" aria-selected="false">忍法帖</button><button role="tab" data-t="p3" aria-selected="false">每周金币</button><button role="tab" data-t="p4" aria-selected="false">钱花哪里</button></nav>
@@ -274,6 +427,14 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">传说币只用于忍法帖相关兑换：传说版160级后能拿，每季最多600，赛季结束清零；前100片每片15币。2025年6月改版前的忍法帖S忍在“秘藏忍法帖商店”换，价格比这个高，请看游戏内商店。</div></details></div></section>
 <section class="panel" id="p3" role="tabpanel" hidden><div class="box"><h2>每周能拿多少金币</h2>
 <div class="switch" id="presets" role="group" aria-label="选一档" style="margin-bottom:6px"><button type="button" data-p="0" aria-pressed="false">零氪（不开月卡）</button><button type="button" data-p="1" aria-pressed="false">开月卡</button></div><p class="note" style="margin:0 0 6px">点一下切换，和“我的账号”里的“开月卡”是同一个开关。</p><div class="scroll"><table id="inc"></table></div>
+<div class="out" id="p3-pwr-box" style="background:var(--soft)">
+<b>⚔️ 战力党日常金币开销联动（可选，不改上方原填数字）</b>
+<div class="toggles" style="margin-top:8px">
+<label class="chk" style="background:#fff"><input id="p3-team3" type="checkbox"> 每日小队突袭 3 倍（约 −1,050/周）</label>
+<label class="chk" style="background:#fff"><input id="p3-stam3" type="checkbox"> 每日买 3 次体力（约 −420/周）</label>
+</div>
+<p id="p3-net-out" style="margin:8px 0 0;font-size:14px"></p>
+</div>
 <details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">固定数额的项目直接显示数字，只有“忍法帖里的金币”要自己填（没有可靠数字，默认0）。组织按天地、要塞的个人保底算：天地参与得150、个人积分≥400再加50，要塞个人积分≥40得200，每周共400；组织排名奖励每周不固定，没有计入。数字来自玩家攻略。</div></details></div></section>
 <section class="panel" id="p4" role="tabpanel" hidden><div class="box"><h2>钱只花在这三样</h2>
 <div class="scroll"><table>
@@ -282,7 +443,214 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <tr><td>充值点券后买忍法帖</td><td>传说版198元（续杯券173元）：当期S忍100片</td></tr>
 <tr><td>点券忍者</td><td>整只购买：980 / 1980 / 2980点券</td></tr>
 <tr><td>直购通灵</td><td>通常98元，只能直接购买，不能和点券混用</td></tr></table></div>
-<ol><li>先充值点券，再用点券激活月卡或购买忍法帖；同一笔充值不用重复算。</li><li>长期玩优先月卡，点券攒着买忍法帖或点券忍者。</li><li>高招不充金币，只用攒的金币和招募券。</li><li>直购通灵通常98元，属于单独直购，不能用点券购买。</li></ol></div></section>
+<ol><li>先充值点券，再用点券激活月卡或购买忍法帖；同一笔充值不用重复算。</li><li>长期玩优先月卡，点券攒着买忍法帖或点券忍者。</li><li>高招不充金币，只用攒的金币和招募券。</li><li>直购通灵通常98元，属于单独直购，不能用点券购买。</li></ol>
+<div class="out"><strong>忍者党 vs 战力党区别：</strong>忍者党把攒来的金币全部留给高招首付（S忍100抽=16,800金币）；战力党则会把部分金币投入小队突袭3倍、买体力和材料活动。点顶部 <b>「⚔️ 战力党 · 体检与提升」</b> 可查看两种路线的详细对照与战力体检。</div></div></section>
+</div>
+<div id="app-power" hidden>
+<section class="panel pbar">
+<div class="pbar-info"><h2>战力提升路线</h2><p id="pw-route-desc">当前为战力党路线：小队突袭开3倍、体力买满、活动优先换保护符/轮回石/绿瓶，先把战力大头拉起来。</p></div>
+<div class="switch" role="group" aria-label="养成流派切换">
+<button type="button" data-route="power" aria-pressed="true">⚔️ 战力党路线</button>
+<button type="button" data-route="ninja" aria-pressed="false">🥷 忍者党路线</button>
+</div>
+</section>
+<nav class="pnav" role="tablist" aria-label="战力系统标签">
+<button type="button" role="tab" data-pt="pw1" aria-selected="true">🩺 战力体检</button>
+<button type="button" role="tab" data-pt="pw2" aria-selected="false">📚 教学与避坑</button>
+<button type="button" role="tab" data-pt="pw3" aria-selected="false">🛡️ 抗魔速查</button>
+<button type="button" role="tab" data-pt="pw4" aria-selected="false">✅ 打卡与花法</button>
+<button type="button" role="tab" data-pt="pw5" aria-selected="false">🧮 工具与商店</button>
+</nav>
+
+<section class="panel" id="pw1" role="tabpanel">
+<div class="pw-hero">
+<div>
+<span class="pw-stage-tag" id="pw-stage-badge">成长期（90–129级）</span>
+<div class="pw-badge-row">
+<div class="pw-grade gA" id="pw-grade">A</div>
+<div>
+<h2 id="pw-verdict" style="margin:0 0 4px">同级稳健达标</h2>
+<p id="pw-summary" class="note" style="margin:0"></p>
+</div>
+</div>
+<div class="pw-kpis" id="pw-kpis"></div>
+<div class="tier-meter" id="pw-tier-meter"></div>
+<div class="pw-actions">
+<button type="button" class="btn-pop" id="pw-copy">📋 复制体检报告</button>
+<button type="button" class="btn-pop alt" id="pw-poster">🖼️ 导出体检海报 PNG</button>
+</div>
+<div class="fields" style="margin-top:10px;grid-template-columns:1fr 1fr">
+<label>海报昵称（选填）<input id="pw-nick" type="text" placeholder="如：木叶小旋风" maxlength="16"></label>
+<label>区服水印（选填）<input id="pw-srv" type="text" placeholder="如：微信100区" maxlength="16"></label>
+</div>
+</div>
+<div class="pw-radar-wrap">
+<svg id="pw-radar" viewBox="0 0 300 260" role="img" aria-label="六维战力体检雷达图"></svg>
+<span class="note">蓝线 = 你的当前进度 · 虚线 = 同级参考线</span>
+</div>
+</div>
+
+<div class="box">
+<h2>🎯 Top 3 优先提升处方（按短板排序）</h2>
+<div class="rx-grid" id="pw-rx"></div>
+<div class="out" id="pw-adv-out" hidden></div>
+</div>
+
+<div class="box">
+<h2>📝 填写我的战力面板（自动保存）</h2>
+<div class="fields">
+<label>区服时间<select id="pw-age"><option value="new">新区（开服半年内）</option><option value="old" selected>老区（开服半年以上）</option></select></label>
+<label>氪度档位<select id="pw-spend"><option value="f2p">零氪（纯白嫖）</option><option value="card" selected>月卡党（50元月卡）</option><option value="low">微氪（月卡 + 忍法帖）</option><option value="mid">中重氪（高V / 活动礼包）</option></select></label>
+<label>当前等级<input id="pw-lv" type="number" inputmode="numeric" value="110" min="1" max="150"></label>
+<label>总战力（万）<input id="pw-cp" type="number" inputmode="decimal" value="380" min="0" step="10"></label>
+<label>饰品抗魔值<input id="pw-am" type="number" inputmode="numeric" value="24000" min="0" step="500"></label>
+<label>勾玉平均等级<input id="pw-jade" type="number" inputmode="numeric" value="6" min="1" max="10"></label>
+<label>忍具进度（看图标有没有“究”字）<select id="pw-tool"><option value="0">蓝/紫过渡（还没齐6件橙忍具）</option><option value="1" selected>全橙散件（图标没写“究”字，战力约50–150万）</option><option value="2">成套“究”忍具（图标带“究”字，痛楚/瞬身等）</option><option value="3">高精炼“究”套装（高强化精炼，战力300万+）</option></select></label>
+<label>通灵兽进度<select id="pw-summon"><option value="0">前期（蓝蛇–蛤蟆吉）</option><option value="1" selected>中期（猿魔–鲨鱼）</option><option value="2">中后期（螃蟹–熊猫–乌鸦）</option><option value="3">高阶 / 基本满级</option></select></label>
+<label>神器进度（看解锁到哪一把+雕纹颜色）<select id="pw-artifact"><option value="0">前中期（还没解锁到牙 / 平目鲽）</option><option value="1" selected>正在升牙 / 平目鲽（飞雷神苦无等未全开）</option><option value="2">神器已全解锁，雕纹洗炼紫/橙/红中</option><option value="3">神器全满级，雕纹基本全红高洗炼</option></select></label>
+<label>装备进阶<select id="pw-equip"><option value="0">滞后当前等级 2 阶以上</option><option value="1" selected>滞后 1 阶</option><option value="2">基本跟上当前等级</option></select></label>
+</div>
+<details class="pw-adv">
+<summary>➕ 进阶体检项（选填：忍者星级、称号、秘卷、组织祈福；不填不影响评分）</summary>
+<div class="fields">
+<label>主力/收集忍者星级<select id="pw-adv-star"><option value="">暂不填（不参与评分）</option><option value="low">偏低（很少升星/收集少）</option><option value="mid">正常（免费忍者基本收集）</option><option value="high">较高（高招/活动星级较满）</option></select></label>
+<label>战力称号收集<select id="pw-adv-title"><option value="">暂不填（不参与评分）</option><option value="low">较少（活动称号经常漏）</option><option value="mid">正常（常规免费称号基本拿齐）</option><option value="high">较全（决斗/活动称号丰富）</option></select></label>
+<label>常用秘卷平均等级<select id="pw-adv-scroll"><option value="">暂不填（不参与评分）</option><option value="low">1–4 级（偏低）</option><option value="mid">5–7 级（正常）</option><option value="high">8 级以上（较高）</option></select></label>
+<label>组织活跃与祈福<select id="pw-adv-org"><option value="">暂不填（不参与评分）</option><option value="low">佛系 / 低活跃小组织</option><option value="mid">正常活跃（每周打天地要塞）</option><option value="high">高排名大组织（祈福/要塞拉满）</option></select></label>
+</div>
+</details>
+<p class="note" style="margin-top:8px">小提示：忍具图标没写“究”字就是普通橙散件；神器只要后面还有带锁未开启的（如飞雷神苦无），就选“正在升牙 / 平目鲽”。所有经验参考线<b>仅供参考，请以游戏内为准</b>。</p>
+</div>
+
+<div class="box">
+<h2>🗺️ 分阶段成长路线图</h2>
+<div class="stage-grid" id="pw-stages"></div>
+</div>
+</section>
+
+<section class="panel" id="pw2" role="tabpanel" hidden>
+<div class="box">
+<h2>📚 战力系统拆解（按性价比排序）</h2>
+<div class="chips" id="pw-gfilter">
+<button type="button" data-gf="all" class="on">全部系统</button>
+<button type="button" data-gf="t1">第一梯队（战力大头）</button>
+<button type="button" data-gf="t2">第二梯队（稳定白嫖）</button>
+<button type="button" data-gf="pit">只看避坑红黑榜</button>
+</div>
+<div class="guide-grid" id="pw-guides"></div>
+<div class="pit-grid" id="pw-pitbox">
+<div class="pit-box badbox">
+<h3>❌ 新手千万别踩的 6 个坑</h3>
+<ul>
+<li><b>别直接在商店用金币买勾玉</b>：性价比极低，勾玉主要靠组织商店、修行之路、小队和活动白嫖。</li>
+<li><b>前期过渡饰品别死洗属性</b>：没到当前等级能刷的传说/高阶饰品前，别浪费保护符和秘术之尘。</li>
+<li><b>别只盯着“暴击”堆虚战</b>：双暴加的面板战力好看，但实战（要塞、本服争霸、秘境）攻击和生命更实在。</li>
+<li><b>别把保护符乱砸在低强化等级</b>：低强化成功率高，保护符留给高阶饰品冲高强化阶段最省。</li>
+<li><b>忍者党别一边抽高招一边买战力礼包</b>：两头分散最后高招首付凑不齐、战力也没涨起来。</li>
+<li><b>别忽略组织玩法</b>：不进活跃组织就少一大截叛忍、天地战场、要塞和组织商店材料。</li>
+</ul>
+</div>
+<div class="pit-box goodbox">
+<h3>✅ 最稳的 6 条涨战力习惯</h3>
+<ul>
+<li><b>先凑抗魔门槛，再洗饰品</b>：抗魔一过线，秘境掉落直接跨档，比硬强化旧饰品省一半材料。</li>
+<li><b>勾玉平均升，不单点极限</b>：全套平均升 5→6→7 级，比单拉一颗 9 级省材料且战力更稳。</li>
+<li><b>每天清完丰饶之间与小队突袭</b>：声望、铜币、秘卷碎片是长期底盘，断几天差距就会拉开。</li>
+<li><b>团本佩恩入侵每周必打</b>：究级忍具和忍具之尘的核心免费产出，早凑成套（痛楚/瞬身）早享受。</li>
+<li><b>体力优先扫荡卡脖子的装备材料</b>：装备进阶吃体力最稳，别让体力常年溢出。</li>
+<li><b>活动兑换先看流派</b>：战力党优先保护符/轮回石/绿瓶/忍具尘，忍者党优先高招券/金币/忍者碎片。</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="panel" id="pw3" role="tabpanel" hidden>
+<div class="box">
+<h2>🛡️ 饰品抗魔值速查器</h2>
+<div class="fields" style="max-width:460px">
+<label>我的当前抗魔值（与体检页同步）<input id="pw-am2" type="number" inputmode="numeric" value="24000" min="0" step="500"></label>
+</div>
+<div class="out" id="pw-am-out"></div>
+</div>
+<div class="box">
+<h2>秘境饰品抗魔门槛参考表</h2>
+<div class="scroll"><table id="pw-am-tbl"></table></div>
+<p class="note">抗魔门槛和等级要求整理自玩家常见攻略，不同版本可能微调，刷秘境前请以游戏内秘境界面显示为准。</p>
+</div>
+<div class="box">
+<h2>💡 洗炼与保护符小贴士</h2>
+<div class="out" style="background:var(--soft)">
+<b>暴击虚战 vs 攻击实战：</b>同一条属性里，<b>暴击</b>给的面板战力最高（俗称“虚战”，适合冲组织排名或战力门槛），<b>攻击 + 暴击 / 生命</b>综合最稳。洗炼时先把 3 条属性洗成高阶饰品再锁词条，保护符尽量留到高强化等级再开。
+</div>
+</div>
+</section>
+
+<section class="panel" id="pw4" role="tabpanel" hidden>
+<div class="box">
+<h2>✅ 每日 / 每周战力打卡清单</h2>
+<p class="note" id="pw-chk-hint">勾选状态按今天日期自动保存。切换顶部「战力党 / 忍者党」会自动调整每项的推荐力度。</p>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<strong id="pw-chk-stat">今日已完成 0 / 8 项</strong>
+<button type="button" class="btn-pop alt" id="pw-chk-reset" style="padding:5px 12px;font-size:14px">重置今日打卡</button>
+</div>
+<div class="prog-bar"><i id="pw-chk-bar" style="width:0%"></i></div>
+<div class="chk-list" id="pw-chk-list"></div>
+</div>
+
+<div class="box">
+<h2>💰 金币与材料怎么花（性价比建议）</h2>
+<div class="fields">
+<label>手头现有金币<input id="pw-gold" type="number" inputmode="numeric" value="8000" min="0" step="500"></label>
+<label>保护符数量<input id="pw-charm" type="number" inputmode="numeric" value="120" min="0" step="10"></label>
+<label>轮回石数量<input id="pw-stone" type="number" inputmode="numeric" value="800" min="0" step="50"></label>
+</div>
+<div class="out" id="pw-spend-out"></div>
+</div>
+</section>
+
+<section class="panel" id="pw5" role="tabpanel" hidden>
+<div class="box">
+<h2>🧮 战力实用计算器</h2>
+<div class="tool-grid">
+<article class="tool-card">
+<h3>🔮 勾玉合成计算器</h3>
+<div class="fields">
+<label>当前勾玉等级<input id="jd-cur" type="number" value="5" min="1" max="9"></label>
+<label>目标勾玉等级<input id="jd-tgt" type="number" value="7" min="2" max="10"></label>
+<label>要升的孔位数<input id="jd-slots" type="number" value="18" min="1" max="60"></label>
+<label>每周白嫖1级勾玉<input id="jd-wk" type="number" value="120" min="10" step="10"></label>
+</div>
+<div class="out" id="jd-out"></div>
+</article>
+
+<article class="tool-card">
+<h3>🛡️ 饰品强化与保护符估算</h3>
+<div class="fields">
+<label>当前强化等级<input id="ch-cur" type="number" value="15" min="0" max="39"></label>
+<label>目标强化等级<input id="ch-tgt" type="number" value="25" min="1" max="40"></label>
+<label>现有保护符<input id="ch-have" type="number" value="120" min="0" step="10"></label>
+</div>
+<div class="out" id="ch-out"></div>
+</article>
+</div>
+</div>
+
+<div class="box">
+<h2>⚔️ 究忍具 6 部位套装追踪器（点格子标记）</h2>
+<div class="fields" style="max-width:340px">
+<label>追踪套装<select id="tr-set"><option value="tongchu">痛楚套装（推荐主力）</option><option value="shunshen">瞬身套装（推荐主力）</option><option value="zhishui">止水 / 瞬身变体</option><option value="shuimen">水门 / 飞雷神系</option></select></label>
+</div>
+<div class="slot-board" id="tr-board"></div>
+<div class="out" id="tr-out"></div>
+</div>
+
+<div class="box">
+<h2>🏪 全商店兑换优先级速查（随顶部路线切换）</h2>
+<div class="shop-grid" id="pw-shops"></div>
+</div>
+</section>
+</div>
 </main>
 <section class="panel" id="bk" style="margin:12px"><details><summary><b>存档备份（换手机、换浏览器、怕丢记录时用）</b></summary>
 <p class="note">你标的“已拥有”和填的数字只存在这个浏览器里。换设备、换浏览器、换网址（claude.ai 和 github.io 算两个地方），或者清了浏览器数据，就会没有。点“导出”把存档复制下来，存到备忘录里；要恢复时粘贴到下面点“导入”。</p>
@@ -483,7 +851,7 @@ document.addEventListener("change",()=>{saveAll();calc()});
 calc();
 
 
-document.querySelectorAll("[role=tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[role=tab]").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("[role=tabpanel]").forEach(p=>p.hidden=p.id!==b.dataset.t)});
+document.querySelectorAll("#app-ninja [role=tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("#app-ninja [role=tab]").forEach(x=>x.setAttribute("aria-selected",x===b));document.querySelectorAll("#app-ninja [role=tabpanel]").forEach(p=>p.hidden=p.id!==b.dataset.t)});
 
 // 名称|形态|别名|上架日期|类型|品级|官方结束日期|备注
 const DB=`自来也||初代自来也|2016-01-08|g|S||
@@ -537,7 +905,7 @@ const DB=`自来也||初代自来也|2016-01-08|g|S||
 猿飞木叶丸|博人传|木叶丸|2020-11|g|A||
 迪达拉|秽土转生|秽土迪达拉|2021-03|g|A||
 宇智波佐助|须佐能乎|须佐佐助|2021-07|g|A||
-黑土|||2021-11|g|A||
+黑土|四代目土影|四代土影 博人传黑土|2021-11|g|A||
 奇拉比|忍界大战|忍战奇拉比|2022-03|g|A||
 波风水门|青年|青年水门 青水|2022-07-15|g|A||
 达鲁伊|博人传||2022-11-04|g|A||
@@ -725,6 +1093,7 @@ const BOXED=["宇智波斑「白面具」","长门「秽土转生」","波风水
 let save={};try{save=JSON.parse(localStorage.getItem("ninjaOwned"))||{}}catch(e){}
 const keep=()=>{try{localStorage.setItem("ninjaOwned",JSON.stringify(save))}catch(e){}};
 {const o="旗木卡卡西·宇智波带土「十一周年」",n="旗木卡卡西·宇智波带土「神威连结」";if(save[o]&&!save[n]){save[n]=save[o];keep()}}
+{if(save["黑土"]&&!save["黑土「四代目土影」"]){save["黑土「四代目土影」"]=save["黑土"];delete save["黑土"];keep()}}
 const clean=t=>t.replace(/[「」【】\[\]\s·・]/g,"");
 const sub=(q,t)=>{let i=0;for(const c of t)if(c===q[i])i++;return i===q.length};
 let onlyMine=false;
@@ -906,9 +1275,714 @@ function toCalc(i){
 
 // ---- 存档备份 / 申请持久存储
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-$("bkOut").onclick=()=>{const d=JSON.stringify({v:1,owned:localStorage.getItem("ninjaOwned"),inputs:localStorage.getItem("ninjaInputs")});$("bkText").value=d;$("bkText").select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(d)}catch(e){}$("bkMsg").textContent=ok?"已复制，粘贴到备忘录里保存。":"已放在上面的框里，请长按全选后复制。"};
-$("bkIn").onclick=()=>{try{const d=JSON.parse($("bkText").value);if(!d||d.v!==1)throw 0;if(d.owned)localStorage.setItem("ninjaOwned",d.owned);if(d.inputs)localStorage.setItem("ninjaInputs",d.inputs);$("bkMsg").textContent="导入成功，正在刷新……";setTimeout(()=>location.reload(),600)}catch(e){$("bkMsg").textContent="这段文字不是有效的存档，请重新复制完整内容。"}};
+$("bkOut").onclick=()=>{const d=JSON.stringify({v:1,owned:localStorage.getItem("ninjaOwned"),inputs:localStorage.getItem("ninjaInputs"),power:localStorage.getItem("ninjaPower")});$("bkText").value=d;$("bkText").select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}try{navigator.clipboard&&navigator.clipboard.writeText(d)}catch(e){}$("bkMsg").textContent=ok?"已复制，粘贴到备忘录里保存。":"已放在上面的框里，请长按全选后复制。"};
+$("bkIn").onclick=()=>{try{const d=JSON.parse($("bkText").value);if(!d||d.v!==1)throw 0;if(d.owned)localStorage.setItem("ninjaOwned",d.owned);if(d.inputs)localStorage.setItem("ninjaInputs",d.inputs);if(d.power)localStorage.setItem("ninjaPower",d.power);$("bkMsg").textContent="导入成功，正在刷新……";setTimeout(()=>location.reload(),600)}catch(e){$("bkMsg").textContent="这段文字不是有效的存档，请重新复制完整内容。"}};
 show(view);
+
+// ==================== 战力党 / 战力体检与提升系统 ====================
+(function(){
+  const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+  const PW_IDS=["pw-age","pw-spend","pw-lv","pw-cp","pw-am","pw-jade","pw-tool","pw-summon","pw-artifact","pw-equip","pw-adv-star","pw-adv-title","pw-adv-scroll","pw-adv-org","pw-gold","pw-charm","pw-stone","jd-cur","jd-tgt","jd-slots","jd-wk","ch-cur","ch-tgt","ch-have","tr-set","pw-nick","pw-srv"];
+  const WISH_IDS=["w1-name","w1-cost","w1-wk","w2-name","w2-cost","w2-wk","w3-name","w3-cost","w3-wk"];
+  let pwState={app:"ninja",route:"power",pt:"pw1",gf:"all",chkDate:todayStr(),chk:{},vals:{},wish:{},sets:{},p3:{team3:false,stam3:false}};
+  try{
+    const saved=JSON.parse(localStorage.getItem("ninjaPower")||"null");
+    if(saved) pwState=Object.assign(pwState,saved);
+  }catch(e){}
+  if(pwState.chkDate!==todayStr()){pwState.chkDate=todayStr();pwState.chk={}}
+
+  const savePw=()=>{
+    PW_IDS.forEach(id=>{const el=$(id);if(el)pwState.vals[id]=el.value});
+    WISH_IDS.forEach(id=>{const el=$(id);if(el)pwState.wish[id]=el.value});
+    if($("p3-team3")&&$("p3-stam3")) pwState.p3={team3:$("p3-team3").checked,stam3:$("p3-stam3").checked};
+    try{localStorage.setItem("ninjaPower",JSON.stringify(pwState))}catch(e){}
+  };
+  PW_IDS.forEach(id=>{if(pwState.vals&&pwState.vals[id]!==undefined&&$(id))$(id).value=pwState.vals[id]});
+  WISH_IDS.forEach(id=>{if(pwState.wish&&pwState.wish[id]!==undefined&&$(id))$(id).value=pwState.wish[id]});
+  if(!pwState.sets)pwState.sets={};
+  if(!pwState.p3)pwState.p3={team3:false,stam3:false};
+  if($("p3-team3"))$("p3-team3").checked=!!pwState.p3.team3;
+  if($("p3-stam3"))$("p3-stam3").checked=!!pwState.p3.stam3;
+  if($("pw-am2")&&$("pw-am"))$("pw-am2").value=$("pw-am").value;
+
+  const toast=msg=>{
+    const old=document.querySelector(".pw-toast");if(old)old.remove();
+    const t=document.createElement("div");t.className="pw-toast";t.textContent=msg;document.body.appendChild(t);
+    setTimeout(()=>t.remove(),2200);
+  };
+
+  function setApp(mode){
+    pwState.app=mode==="power"?"power":"ninja";
+    document.querySelectorAll(".mode-bar button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.app===pwState.app));
+    $("app-ninja").hidden=pwState.app!=="ninja";
+    $("app-power").hidden=pwState.app!=="power";
+    savePw();
+  }
+  function setRoute(r){
+    pwState.route=r==="ninja"?"ninja":"power";
+    document.querySelectorAll(".pbar [data-route]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.route===pwState.route));
+    $("pw-route-desc").textContent=pwState.route==="power"
+      ?"当前为战力党路线：小队突袭开3倍、体力买满、活动优先换保护符/轮回石/绿瓶，先把战力大头拉起来。"
+      :"当前为忍者党路线：优先留够高招S忍首付（16,800金币），战力只走免费和极低消耗的高性价比途径。";
+    savePw();
+    renderAllPower();
+  }
+  function setPwTab(pt){
+    pwState.pt=pt||"pw1";
+    document.querySelectorAll("#app-power .pnav [role=tab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.pt===pwState.pt));
+    document.querySelectorAll("#app-power [role=tabpanel]").forEach(p=>p.hidden=p.id!==pwState.pt);
+    savePw();
+  }
+
+  document.querySelectorAll(".mode-bar button").forEach(b=>b.onclick=()=>setApp(b.dataset.app));
+  document.querySelectorAll(".pbar [data-route]").forEach(b=>b.onclick=()=>setRoute(b.dataset.route));
+  document.querySelectorAll("#app-power .pnav [role=tab]").forEach(b=>b.onclick=()=>setPwTab(b.dataset.pt));
+
+  const AM_TIERS=[
+    {name:"自由 / 落岩饰品",min:0,lv:30,tip:"纯过渡阶段，千万别浪费保护符和秘术之尘洗炼，有啥戴啥先冲级。"},
+    {name:"梦魇饰品",min:2900,lv:60,tip:"开始凑抗魔门槛，强化到够进下一档即可，别死磕完美词条。"},
+    {name:"忠诚饰品",min:5920,lv:80,tip:"过渡中段，重点攒秘术之尘和保护符，准备迈入传说饰品期。"},
+    {name:"梦魇/忠诚高阶过渡",min:9500,lv:90,tip:"留意跨档抗魔值，优先把 6 件饰品平均强化拉抗魔。"},
+    {name:"祈愿饰品",min:13000,lv:100,tip:"重要分水岭！抗魔过线后刷出橙色祈愿再适度洗炼，暴击虚战或攻击实战按需选。"},
+    {name:"祝福饰品",min:19500,lv:115,tip:"中后期核心过渡档，建议刷齐橙色并留存保护符为更高档做准备。"},
+    {name:"破晓饰品",min:25500,lv:125,tip:"主力战力大头之一，刷出高抗魔橙件后可认真洗炼双攻/双暴。"},
+    {name:"赤魂饰品",min:30500,lv:135,tip:"高阶饰品，强化消耗大，保护符主要留给这一档及以后的高强化冲刺。"},
+    {name:"封印 / 更高阶传说",min:34500,lv:140,tip:"顶级饰品阶段，细扣三攻/双暴一攻词条，优先把保护符用在高强化等级。"}
+  ];
+
+  const GUIDES=[
+    {id:"am",tier:"t1",name:"饰品系统",share:"占比约 25–30%",stars:"★★★★★",
+     how:"秘境探险获取，先凑够抗魔门槛跨档，再刷高阶橙色饰品强化与洗炼。",
+     power:"战力党：每周秘境券刷满，活动优先换保护符与秘术之尘；先冲抗魔跨档再锁定洗炼。",
+     ninja:"忍者党：不花金币翻牌，靠每日免费秘境券和活动白嫖保护符，慢慢凑抗魔跨档。",
+     pit:"避坑：过渡期饰品别开保护符硬砸；前期别死洗完美属性，换档就作废。"},
+    {id:"tool",tier:"t1",name:"忍具系统",share:"占比约 20–25%",stars:"★★★★★",
+     how:"团队副本（佩恩入侵等）与忍具合成获取，优先凑齐痛楚/瞬身等究级套装，再精炼强化。",
+     power:"战力党：每周团本必打，活动遇到究忍具/忍具之尘优先兑换，先凑 4 件套激活套装战力。",
+     ninja:"忍者党：每周免费团本打满，不花金币买忍具礼包，靠合成和活动白嫖慢慢凑套装。",
+     pit:"避坑：别把未凑成套的普通橙散件精炼太高，优先留材料给带“究”字的毕业套装（如痛楚/瞬身）。"},
+    {id:"jade",tier:"t1",name:"勾玉 & 通灵兽",share:"占比约 18–22%",stars:"★★★★☆",
+     how:"勾玉镶嵌在装备与通灵上，平均升级收益最高；通灵兽靠声望与铜币进阶解锁。",
+     power:"战力党：小队突袭开 3 倍攒声望，组织商店和修行之路换勾玉，全套平均升 6→7→8 级。",
+     ninja:"忍者党：小队突袭只打免费或按需开，声望靠丰饶之间与日常积累，勾玉只白嫖绝不用金币买。",
+     pit:"避坑：商店直接用金币买勾玉性价比极低；不要单点一颗高级勾玉而忽略其他孔位。"},
+    {id:"artifact",tier:"t2",name:"神器 & 雕纹",share:"占比约 10–14%",stars:"★★★★☆",
+     how:"用忍玉把神器依次升到 70 级解锁下一把，再用轮回石洗炼雕纹（绿→蓝→紫→橙→红）。",
+     power:"战力党：小队 3 倍给大量忍玉，活动换轮回石，先全开神器再把雕纹全洗到橙/红。",
+     ninja:"忍者党：靠日常小队和组织活动白嫖忍玉与轮回石，先把未解锁的神器慢慢开齐，不花金币买石。",
+     pit:"避坑：还没全开神器时别死锁单条低品质雕纹，先把所有神器解锁并洗到紫/橙以上再精洗。"},
+    {id:"equip",tier:"t2",name:"装备进阶 & 天赋",share:"占比约 10–12%",stars:"★★★★☆",
+     how:"消耗体力扫荡副本材料进阶装备，铜币点满天赋，是最稳、零随机性的战力底盘。",
+     power:"战力党：每天买 3–6 次体力（或买满）扫荡卡脖子的装备材料，保持装备跟上当前等级。",
+     ninja:"忍者党：利用每日免费体力+拉面+组织体力，把体力集中扫荡缺口装备，不花金币硬买体力。",
+     pit:"避坑：体力溢出就是白白丢战力；扫荡时优先补武器和护额等攻击加成高的部位。"},
+    {id:"extra",tier:"t2",name:"秘卷 / 称号 / 忍者收集",share:"占比约 8–12%",stars:"★★★☆☆",
+     how:"小队突袭攒秘卷碎片升级、收集免费活动/决斗场称号、给常用忍者升星加收集属性。",
+     power:"战力党：小队 3 倍顺带把秘卷拉高，限时战力称号和免费忍者尽量不错过。",
+     ninja:"忍者党：你抽高招、做忍法帖和白嫖活动忍者本身就在涨收集战力，记得及时升星和领称号。",
+     pit:"避坑：不要为了凑收集战力去乱抽低性价比点券/限定忍者，免费渠道和主线高招足够。"}
+  ];
+
+  const CHECKLIST=[
+    {id:"c1",name:"小队突袭（每日 3 次）",freq:"每日",
+     power:"必开 3 倍！声望、忍玉、秘卷碎片的最大来源，战力党核心日常。",
+     ninja:"打完免费 3 次即可，不强求开 3 倍（把金币留给高招首付）。"},
+    {id:"c2",name:"丰饶之间（赏金 / 历练 / 闯关）",freq:"每日",
+     power:"全部一键完成，白拿铜币、声望和经验，一天都别漏。",
+     ninja:"全部一键完成，零金币消耗的稳定铜币和声望来源。"},
+    {id:"c3",name:"秘境探险（清秘境券）",freq:"每日",
+     power:"每天清券别溢出，优先组队打当前抗魔能进的最高档秘境。",
+     ninja:"免费秘境券打完，不花金币翻牌，稳定攒饰品和秘术之尘。"},
+    {id:"c4",name:"装备材料扫荡 & 清体力",freq:"每日",
+     power:"买 3–6 次体力（冲刺期可买满），集中扫荡卡阶的装备材料。",
+     ninja:"领完每日拉面和免费体力，全部扫荡缺口装备，不花金币买体力。"},
+    {id:"c5",name:"组织活动（祈福 / 叛忍 / 天地 / 要塞）",freq:"每周",
+     power:"全勤参加！拿组织功勋换勾玉/轮回石，拿要塞与天地奖励。",
+     ninja:"全勤参加！天地+要塞稳定拿每周金币，还能白嫖组织商店材料。"},
+    {id:"c6",name:"团队副本（佩恩入侵等）",freq:"每周",
+     power:"每周必打满次数，刷究级忍具和忍具之尘，早日凑齐痛楚/瞬身套。",
+     ninja:"每周免费次数打满，零消耗攒究忍具，战力提升极明显。"},
+    {id:"c7",name:"修行之路 & 积分赛",freq:"每日/周",
+     power:"扫荡拿勾玉、铜币和积分，商店按需换忍者碎片或材料。",
+     ninja:"日常扫荡顺手拿勾玉和免费忍者碎片，稳步补齐图鉴收集战力。"},
+    {id:"c8",name:"决斗场日常（首胜 + 周胜20场）",freq:"每日/周",
+     power:"稳定拿金币补给小队3倍和买体力开销，别断档。",
+     ninja:"核心生命线！每周 810+ 金币稳进账，直接关系到高招能不能首付。"}
+  ];
+
+  function refCurve(lv,age,spend){
+    const L=Math.max(1,Math.min(150,lv));
+    let cp=10;
+    if(L<60) cp=Math.round(5 + L*1.2);
+    else if(L<90) cp=Math.round(77 + (L-60)*4.8);
+    else if(L<120) cp=Math.round(220 + (L-90)*11);
+    else if(L<135) cp=Math.round(550 + (L-120)*24);
+    else cp=Math.round(910 + (L-135)*40);
+
+    const ageMul=age==="new"?0.84:1;
+    const spendMul={f2p:0.82,card:1,low:1.12,mid:1.35}[spend]||1;
+    const normCp=Math.max(10,Math.round(cp*ageMul*spendMul));
+    const baseCp=Math.max(8,Math.round(normCp*0.78));
+    const goodCp=Math.round(normCp*1.25);
+
+    let am=0;
+    if(L<60) am=Math.round(L*40);
+    else if(L<90) am=Math.round(2400 + (L-60)*240);
+    else if(L<120) am=Math.round(9600 + (L-90)*450);
+    else if(L<135) am=Math.round(23100 + (L-120)*550);
+    else am=Math.round(31350 + (L-135)*350);
+    am=Math.round(am*(age==="new"?0.9:1)*(spend==="mid"?1.06:spend==="f2p"?0.92:1));
+
+    const jade=L<60?3:L<90?5:L<115?6:L<135?7:8;
+    const toolRef=L<90?0.4:L<115?1.3:L<135?2.0:2.6;
+    const sumRef=L<70?0.5:L<105?1.4:L<130?2.1:2.7;
+    const artRef=L<70?0.5:L<105?1.3:L<130?2.0:2.6;
+    const ageTxt=age==="new"?"新区":"老区";
+    const spendTxt={f2p:"零氪",card:"月卡党",low:"微氪",mid:"中重氪"}[spend]||"月卡党";
+    return {cp:normCp,baseCp,normCp,goodCp,am,jade,toolRef,sumRef,artRef,tierLabel:`${ageTxt} · ${spendTxt}`};
+  }
+
+  let lastDiag=null;
+
+  function computeDiag(){
+    const age=$("pw-age")?$("pw-age").value:"old";
+    const spend=$("pw-spend")?$("pw-spend").value:"card";
+    const lv=Math.max(1,Math.min(150,num("pw-lv")||1));
+    const cp=num("pw-cp");
+    const am=num("pw-am");
+    const jade=Math.max(1,Math.min(10,num("pw-jade")||1));
+    const tool=Number($("pw-tool").value)||0;
+    const summon=Number($("pw-summon").value)||0;
+    const artifact=Number($("pw-artifact").value)||0;
+    const equip=Number($("pw-equip").value)||0;
+    const ref=refCurve(lv,age,spend);
+
+    const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(v)));
+    const sAm=clamp(ref.am>0?(am/ref.am)*75:80, 15, 100);
+    const sTool=clamp(ref.toolRef>0?((tool+0.25)/(ref.toolRef+0.25))*75:80, 15, 100);
+    const sJade=clamp((jade/ref.jade)*75, 15, 100);
+    const sSum=clamp(((summon+0.3)/(ref.sumRef+0.3))*75, 15, 100);
+    const sArt=clamp(((artifact+0.3)/(ref.artRef+0.3))*75, 15, 100);
+    const sEq=equip===2?92:equip===1?66:35;
+
+    const nextAmTier=AM_TIERS.find(t=>t.min>am);
+    const amGoal=nextAmTier?`先凑到 ${f(nextAmTier.min)} 抗魔（跨档「${nextAmTier.name}」）`:"保持高阶饰品强化与优质攻击/暴击词条";
+    const toolGoal=tool<2?"先凑齐 4 件同系「究」忍具（痛楚/瞬身等）":"持续精炼当前究套装，冲高强化等级";
+    const jadeGoal=`先把全套勾玉平均升到 ${Math.min(10,Math.max(jade+1,ref.jade))} 级`;
+    const sumGoal=summon<2?"持续攒声望进阶通灵，早日解锁更多勾玉孔位":"稳步升满高阶通灵并补齐通灵勾玉";
+    const artGoal=artifact<2?"优先用忍玉把当前神器升到 70 级，解锁下一把":"先把全神器雕纹洗出橙/红，再锁高属性";
+    const eqGoal="把武器与护额等主力部位先补到当前等级对应阶数";
+
+    const dims=[
+      {key:"am",label:"饰品抗魔",score:sAm,val:`${f(am)} 抗魔`,refText:`参考 ${f(ref.am)}`,goal:amGoal,
+       goldPwr:{t:"活动特惠换保护符/尘",c:"opt"},goldNin:{t:"不花金币（靠免费秘境）",c:"no"},ninWorth:{t:"必做（免费跨档收益极高）",c:"yes"},
+       pwr:"优先刷当前最高档秘境凑抗魔跨档，活动换保护符和秘术之尘。",
+       nin:"清完每日免费秘境券，平均强化 6 件饰品先过抗魔门槛，别花金币翻牌。"},
+      {key:"tool",label:"忍具套装",score:sTool,val:$("pw-tool").selectedOptions[0].text.split("（")[0],refText:lv>=90?"建议凑成套究忍具":"前期先过渡",goal:toolGoal,
+       goldPwr:{t:"仅限究忍具/尘特惠活动",c:"opt"},goldNin:{t:"不花金币（每周白嫖团本）",c:"no"},ninWorth:{t:"必做（免费团本给大头战力）",c:"yes"},
+       pwr:"每周团本佩恩入侵必打，活动优先换究忍具/忍具之尘，先凑 4 件套装。",
+       nin:"每周免费团本打满，慢慢合成攒痛楚/瞬身套装，不买金币忍具包。"},
+      {key:"jade",label:"勾玉等级",score:sJade,val:`平均 ${jade} 级`,refText:`参考 ${ref.jade} 级`,goal:jadeGoal,
+       goldPwr:{t:"别直买！靠组织与活动换",c:"no"},goldNin:{t:"严禁花金币买勾玉",c:"no"},ninWorth:{t:"必做（组织商店免费换）",c:"yes"},
+       pwr:"组织商店、修行之路和活动集中换勾玉，全套平均往上拉，别单点一颗。",
+       nin:"全靠组织商店和日常活动白嫖勾玉，平均升级，千万别在商店用金币买。"},
+      {key:"summon",label:"通灵兽",score:sSum,val:$("pw-summon").selectedOptions[0].text,refText:"靠声望铜币稳升",goal:sumGoal,
+       goldPwr:{t:"建议投入小队突袭 3 倍",c:"yes"},goldNin:{t:"不建议开 3 倍，优先保高招",c:"no"},ninWorth:{t:"随缘白嫖（靠丰饶+免费小队）",c:"opt"},
+       pwr:"小队突袭开 3 倍 + 丰饶之间全清，声望优先拉通灵进阶解锁新勾玉孔。",
+       nin:"丰饶之间 + 免费小队攒声望，铜币优先给通灵和天赋，稳扎稳打。"},
+      {key:"artifact",label:"神器雕纹",score:sArt,val:$("pw-artifact").selectedOptions[0].text.split("（")[0],refText:"先全开再洗橙/红",goal:artGoal,
+       goldPwr:{t:"小队 3 倍+活动换轮回石",c:"opt"},goldNin:{t:"不花金币买轮回石",c:"no"},ninWorth:{t:"必做（白嫖忍玉先把神器开齐）",c:"yes"},
+       pwr:"小队 3 倍拿忍玉冲神器等级解锁全部神器，活动换轮回石把雕纹洗到橙/红。",
+       nin:"日常白嫖忍玉和轮回石，先把未解锁的神器升到 70 级开齐，不花金币买石。"},
+      {key:"equip",label:"装备进阶",score:sEq,val:$("pw-equip").selectedOptions[0].text,refText:"建议跟上当前等级",goal:eqGoal,
+       goldPwr:{t:"建议每天买 3 次体力",c:"yes"},goldNin:{t:"不买体力（用免费拉面体力）",c:"no"},ninWorth:{t:"必做（清免费体力防溢出）",c:"yes"},
+       pwr:"每天买 3–6 次体力扫荡缺口装备材料，优先补武器/护额等高攻击部位。",
+       nin:"每日免费体力+拉面全部用来扫荡卡阶装备，避免体力溢出即可。"}
+    ];
+
+    // 选填进阶项：没填不参与评分，填了且偏低时给出补充提醒
+    const advNotes=[];
+    const advMap=[
+      ["pw-adv-star","忍者星级/收集","多清免费活动忍者与生存/积分赛碎片，抽高招顺带补齐收集战力。"],
+      ["pw-adv-title","战力称号","记得领决斗场赛季和限时免费活动称号，零金币白涨战力。"],
+      ["pw-adv-scroll","秘卷等级","每天小队突袭别漏，优先升常用主力秘卷（霸体/气旋/散等）。"],
+      ["pw-adv-org","组织活跃/祈福","强烈建议换一个能稳定打天地战场和要塞的活跃组织，每周多拿金币和材料。"]
+    ];
+    advMap.forEach(([id,name,tip])=>{
+      const v=$(id)?$(id).value:"";
+      if(v==="low") advNotes.push(`<b>${name}偏低</b>：${tip}`);
+    });
+
+    const pctDiff=ref.normCp>0?Math.round((cp-ref.normCp)/ref.normCp*100):0;
+    const cpRatio=ref.normCp>0?cp/ref.normCp:1;
+    const dimAvg=dims.reduce((a,d)=>a+d.score,0)/dims.length;
+    const totalScore=Math.round(Math.min(100,cpRatio*75)*0.45 + dimAvg*0.55);
+    const grade=cp>=ref.goodCp&&totalScore>=80?"S":cp>=ref.normCp*0.92&&totalScore>=68?"A":cp>=ref.baseCp*0.9&&totalScore>=52?"B":"C";
+    const verdict={S:"优秀领先 · 同档很扎实",A:"正常达标 · 节奏很稳",B:"略低于正常线 · 补短板涨得快",C:"低于基础线 · 先补大头最划算"}[grade];
+    const stageIdx=lv<90?0:lv<130?1:2;
+    const stageNames=["萌新冲级期（1–89级）","中期抗魔与究忍具期（90–129级）","后期千万冲刺期（130级+）"];
+    const sorted=[...dims].sort((a,b)=>a.score-b.score);
+    return {lv,cp,am,ref,dims,sorted,totalScore,grade,verdict,stageIdx,stageName:stageNames[stageIdx],pctDiff,advNotes};
+  }
+
+  function drawRadar(dims){
+    const cx=150,cy=132,R=88,n=dims.length;
+    const pt=(i,ratio)=>{
+      const a=-Math.PI/2 + i*2*Math.PI/n;
+      return [cx+Math.cos(a)*R*ratio, cy+Math.sin(a)*R*ratio];
+    };
+    const poly=ratios=>ratios.map((r,i)=>pt(i,r).map(v=>v.toFixed(1)).join(",")).join(" ");
+    let svg="";
+    [0.25,0.5,0.75,1].forEach((lv,idx)=>{
+      svg+=`<polygon points="${poly(Array(n).fill(lv))}" fill="${idx===3?"#fff":"none"}" stroke="${idx===2?"#ff8a14":"#c3d0f2"}" stroke-width="${idx===2?1.8:1}" ${idx===2?'stroke-dasharray="4 3"':""}/>`;
+    });
+    dims.forEach((d,i)=>{
+      const [x,y]=pt(i,1);
+      svg+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#c3d0f2" stroke-width="1"/>`;
+    });
+    const vals=dims.map(d=>d.score/100);
+    svg+=`<polygon points="${poly(vals)}" fill="rgba(36,86,199,.24)" stroke="#2456c7" stroke-width="2.6" stroke-linejoin="round"/>`;
+    dims.forEach((d,i)=>{
+      const [x,y]=pt(i,d.score/100);
+      svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${d.score<60?"#e5484d":"#2456c7"}" stroke="#fff" stroke-width="1.5"/>`;
+      const [lx,ly]=pt(i,1.24);
+      const anchor=Math.abs(lx-cx)<12?"middle":lx>cx?"start":"end";
+      svg+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="#152248">${d.label}</text>`;
+      svg+=`<text x="${lx.toFixed(1)}" y="${(ly+18).toFixed(1)}" text-anchor="${anchor}" font-size="11" fill="${d.score<60?"#c22b2b":"#5b668a"}">${d.score}分</text>`;
+    });
+    $("pw-radar").innerHTML=svg;
+  }
+
+  const STAGE_SVGS=[
+    // 阶段1：萌新冲级期（护额 + 升级箭头 + 体力星芒）
+    `<svg class="stage-art" viewBox="0 0 260 88" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8fff3"/><stop offset="100%" stop-color="#fff4cc"/></linearGradient></defs><rect width="260" height="88" fill="url(#sg1)"/><circle cx="222" cy="18" r="22" fill="#ffcb2e" opacity=".35"/><rect x="20" y="28" width="76" height="32" rx="10" fill="#2456c7" stroke="#152248" stroke-width="3"/><rect x="34" y="34" width="48" height="20" rx="5" fill="#dce6ff" stroke="#152248" stroke-width="2.5"/><path d="M50 44c0-5 8-5 8 0s-8 5-8 0zm8 0h6" fill="none" stroke="#152248" stroke-width="2.2" stroke-linecap="round"/><path d="M126 62V30m-11 11l11-12 11 12" fill="none" stroke="#22b573" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="160" y="20" width="80" height="22" rx="11" fill="#22b573" stroke="#152248" stroke-width="2.5"/><text x="200" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">冲级解锁</text><rect x="160" y="48" width="80" height="22" rx="11" fill="#fff" stroke="#152248" stroke-width="2.5"/><text x="200" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#152248">攒尘别乱洗</text></svg>`,
+    // 阶段2：中期抗魔与究忍具期（抗魔盾 + 究忍具阵盘）
+    `<svg class="stage-art" viewBox="0 0 260 88" aria-hidden="true"><defs><linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8f1ff"/><stop offset="100%" stop-color="#ffe7cc"/></linearGradient></defs><rect width="260" height="88" fill="url(#sg2)"/><path d="M46 16l24 9v19c0 16-10 25-24 30-14-5-24-14-24-30V25z" fill="#2456c7" stroke="#152248" stroke-width="3" stroke-linejoin="round"/><text x="46" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#ffcb2e">抗魔</text><circle cx="122" cy="44" r="24" fill="#fff" stroke="#152248" stroke-width="3"/><circle cx="122" cy="44" r="16" fill="#ff8a14" stroke="#152248" stroke-width="2"/><text x="122" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">究</text><rect x="162" y="20" width="80" height="22" rx="11" fill="#ff8a14" stroke="#152248" stroke-width="2.5"/><text x="202" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">抗魔跨档</text><rect x="162" y="48" width="80" height="22" rx="11" fill="#fff" stroke="#152248" stroke-width="2.5"/><text x="202" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#152248">凑痛楚/瞬身</text></svg>`,
+    // 阶段3：后期千万冲刺期（红雕纹苦无 + 千万皇冠）
+    `<svg class="stage-art" viewBox="0 0 260 88" aria-hidden="true"><defs><linearGradient id="sg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0f3"/><stop offset="100%" stop-color="#fff4cc"/></linearGradient></defs><rect width="260" height="88" fill="url(#sg3)"/><path d="M26 56l14-30 14 14 14-14 14 30z" fill="#ffcb2e" stroke="#152248" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="56" width="56" height="10" rx="4" fill="#ff8a14" stroke="#152248" stroke-width="2.5"/><circle cx="122" cy="44" r="23" fill="#e5484d" stroke="#152248" stroke-width="3"/><circle cx="122" cy="44" r="14" fill="#fff4cc" stroke="#152248" stroke-width="2"/><text x="122" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#c22b2b">红纹</text><rect x="160" y="20" width="82" height="22" rx="11" fill="#e5484d" stroke="#152248" stroke-width="2.5"/><text x="201" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">冲千万战力</text><rect x="160" y="48" width="82" height="22" rx="11" fill="#fff" stroke="#152248" stroke-width="2.5"/><text x="201" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#152248">精洗+称号</text></svg>`
+  ];
+
+  function renderDiag(){
+    const D=computeDiag(); lastDiag=D;
+    const isPwr=pwState.route==="power";
+    $("pw-stage-badge").textContent=`${D.stageName} · ${D.ref.tierLabel}`;
+    const gEl=$("pw-grade");
+    gEl.textContent=D.grade;
+    gEl.className="pw-grade g"+D.grade;
+    $("pw-verdict").textContent=D.verdict;
+    const pctText=D.pctDiff>=0?`高于同档正常线约 ${D.pctDiff}%`:`相对同档正常线偏低约 ${Math.abs(D.pctDiff)}%`;
+    $("pw-summary").textContent=`${D.lv} 级（${D.ref.tierLabel}）正常线约 ${f(D.ref.normCp)} 万，你当前 ${f(D.cp)} 万（${pctText}），优先补「${D.sorted[0].label}」。经验线仅供参考，以游戏内为准。`;
+    $("pw-kpis").innerHTML=[
+      [`${f(D.ref.normCp)}万`,"同档正常线"],
+      [D.sorted[0].label,"优先补短板"],
+      [isPwr?"冲战力":"保高招","当前路线"]
+    ].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("");
+
+    // 三层参考线标尺（基础 / 正常 / 优秀）
+    const minScale=D.ref.baseCp*0.5, maxScale=D.ref.goodCp*1.25;
+    const pinPct=Math.max(4,Math.min(96,Math.round((D.cp-minScale)/(maxScale-minScale)*100)));
+    $("pw-tier-meter").innerHTML=`<div class="tier-row"><span>基础 <b>${f(D.ref.baseCp)}万</b></span><span>正常 <b>${f(D.ref.normCp)}万</b></span><span>优秀 <b>${f(D.ref.goodCp)}万</b></span></div><div class="tier-track"><i class="tier-pin" style="left:${pinPct}%" title="你的当前战力：${f(D.cp)}万"></i></div>`;
+
+    drawRadar(D.dims);
+
+    $("pw-rx").innerHTML=D.sorted.slice(0,3).map((d,idx)=>{
+      const gInfo=isPwr?d.goldPwr:d.goldNin;
+      return `<article class="rx-card ${idx===0?"top1":""}">
+      <span class="rx-rank">优先 #${idx+1} · ${d.score}分</span>
+      <h3>${d.label}</h3>
+      <p>当前：<b>${d.val}</b>（${d.refText}）</p>
+      <div class="rx-meta">
+        <div><b>🎯 短期目标：</b>${d.goal}</div>
+        <div><b>💰 金币建议：</b><span class="rx-pill ${gInfo.c}">${gInfo.t}</span></div>
+        <div><b>🥷 忍者党：</b><span class="rx-pill ${d.ninWorth.c}">${d.ninWorth.t}</span></div>
+      </div>
+      <div class="rx-do"><b>${isPwr?"战力党怎么做":"忍者党怎么做"}：</b>${isPwr?d.pwr:d.nin}</div>
+    </article>`;
+    }).join("");
+
+    const advEl=$("pw-adv-out");
+    if(D.advNotes.length){
+      advEl.hidden=false;
+      advEl.innerHTML=`<b>📌 你选填的进阶项补充提醒：</b><br>`+D.advNotes.map(x=>`• ${x}`).join("<br>");
+    }else{
+      advEl.hidden=true;
+    }
+
+    const stages=[
+      {t:"1. 萌新冲级期（1–89级）",list:["核心目标：快速升等级解锁全部系统，别卡级。","饰品有啥戴啥，千万别浪费保护符洗过渡件。","每天清丰饶、小队和免费体力，加一个活跃组织。"]},
+      {t:"2. 中期抗魔与究忍具期（90–129级）",list:["核心目标：拉抗魔跨档刷祈愿/祝福/破晓饰品。","每周团本佩恩入侵必打，早日凑齐痛楚或瞬身究套。","勾玉平均拉到 6–7 级，神器尽量解锁并洗出橙/红雕纹。"]},
+      {t:"3. 后期千万冲刺期（130级+）",list:["核心目标：赤魂/封印高阶饰品细洗，保护符冲高强化。","究级忍具持续精炼，雕纹全红后锁高攻/高战词条。","靠组织祈福、称号、忍者升星和秘卷补齐最后一块拼图。"]}
+    ];
+    $("pw-stages").innerHTML=stages.map((s,i)=>`<div class="stage-card ${i===D.stageIdx?"cur":""}">
+      ${STAGE_SVGS[i]}
+      <h3>${s.t}${i===D.stageIdx?' <span class="tag">你在这里</span>':""}</h3>
+      <ul>${s.list.map(x=>`<li>${x}</li>`).join("")}</ul>
+    </div>`).join("");
+  }
+
+  function renderGuides(){
+    const isPwr=pwState.route==="power";
+    document.querySelectorAll("#pw-gfilter button").forEach(b=>b.classList.toggle("on",b.dataset.gf===pwState.gf));
+    const showPit=pwState.gf==="all"||pwState.gf==="pit";
+    $("pw-pitbox").hidden=!showPit;
+    const list=pwState.gf==="pit"?[]:GUIDES.filter(g=>pwState.gf==="all"||g.tier===pwState.gf);
+    $("pw-guides").innerHTML=list.map(g=>`<article class="guide-card">
+      <div class="guide-head">
+        <h3>${g.name}</h3>
+        <div><span class="badge ${g.tier}">${g.tier==="t1"?"第一梯队":"第二梯队"}</span><span class="badge share">${g.share}</span></div>
+      </div>
+      <div class="guide-meta">性价比：${g.stars} · ${g.how}</div>
+      <div class="guide-route ${isPwr?"pwr":""}"><b>${isPwr?"⚔️ 战力党建议":"🥷 忍者党建议"}：</b>${isPwr?g.power:g.ninja}</div>
+      <div class="guide-pit">⚠️ ${g.pit}</div>
+    </article>`).join("");
+  }
+  $("pw-gfilter").onclick=e=>{const b=e.target.closest("button");if(!b)return;pwState.gf=b.dataset.gf;savePw();renderGuides()};
+
+  function renderAntiMagic(){
+    const am=num("pw-am");
+    let idx=0;
+    AM_TIERS.forEach((t,i)=>{if(am>=t.min)idx=i});
+    const cur=AM_TIERS[idx], nxt=AM_TIERS[idx+1];
+    $("pw-am-out").innerHTML=`你当前抗魔 <b>${f(am)}</b>，对应档位：<b>${cur.name}</b>（参考等级 ${cur.lv} 级+）。<br>`
+      +(nxt?`距离下一档 <b>${nxt.name}</b>（${f(nxt.min)} 抗魔）还差 <b>${f(nxt.min-am)}</b> 抗魔。`:"<span class='ok'>已达到表格最高抗魔档位！</span>")
+      +`<br><span class="note">建议：${cur.tip}</span>`;
+    $("pw-am-tbl").innerHTML="<tr><th>饰品档位</th><th>参考抗魔门槛</th><th>参考等级</th><th>该阶段建议</th></tr>"
+      +AM_TIERS.map((t,i)=>`<tr class="${i===idx?"best":""}"><td>${t.name}${i===idx?"（当前）":""}</td><td>${f(t.min)}</td><td>${t.lv}级+</td><td style="white-space:normal;text-align:left">${t.tip}</td></tr>`).join("");
+  }
+
+  function renderChecklist(){
+    const isPwr=pwState.route==="power";
+    const doneCount=CHECKLIST.filter(c=>pwState.chk[c.id]).length;
+    $("pw-chk-stat").textContent=`今日（${pwState.chkDate}）已完成 ${doneCount} / ${CHECKLIST.length} 项`;
+    $("pw-chk-bar").style.width=Math.round(doneCount/CHECKLIST.length*100)+"%";
+    $("pw-chk-list").innerHTML=CHECKLIST.map(c=>{
+      const done=!!pwState.chk[c.id];
+      return `<label class="chk-item ${done?"done":""}"><input type="checkbox" data-cid="${c.id}" ${done?"checked":""}><div><b>[${c.freq}] ${c.name}</b><span>${isPwr?c.power:c.ninja}</span></div></label>`;
+    }).join("");
+  }
+  $("pw-chk-list").addEventListener("change",e=>{
+    const id=e.target.dataset.cid; if(!id)return;
+    pwState.chk[id]=e.target.checked; savePw(); renderChecklist();
+  });
+  $("pw-chk-reset").onclick=()=>{pwState.chk={};savePw();renderChecklist();toast("已重置今日打卡")};
+
+  function renderSpend(){
+    const gold=num("pw-gold"), charm=num("pw-charm"), stone=num("pw-stone");
+    const isPwr=pwState.route==="power";
+    const sNeed=16800;
+    let html="";
+    if(!isPwr){
+      const gap=Math.max(0,sNeed-gold);
+      html+=gap>0
+        ?`<p style="margin:0 0 8px"><span class="bad">忍者党提醒：</span>距离高招 S 忍首付（100抽 = 16,800 金币）还差 <b>${f(gap)} 金币</b>，<b>建议现在一分金币都别花在战力材料上</b>，安心攒金保首付！</p>`
+        :`<p style="margin:0 0 8px"><span class="ok">忍者党提醒：</span>已攒够 S 忍首付 16,800 金币，盈余 <b>${f(gold-sNeed)} 金币</b>。可继续留给下个高招 A/S 忍，或少量投入小队 3 倍提速战力。</p>`;
+    }else{
+      const teamWeek=3*50*7;
+      const stamWeek=3*20*7;
+      const weeksCover=Math.floor(gold/(teamWeek+stamWeek));
+      html+=`<p style="margin:0 0 8px"><b>战力党金币分配建议（手头 ${f(gold)} 金币）：</b><br>① 优先保证每日 <b>小队突袭 3 倍</b> 与 <b>买 3 次体力</b>（按经验约合 ${f(teamWeek+stamWeek)} 金币/周，手头金币约够支撑 <b>${weeksCover} 周</b> 日常开销）。<br>② 还有富余金币时，优先等 <b>材料特惠 / 幸运夺宝 / 保护符与轮回石活动</b>，不要平时原价在商城直买勾玉或散件。</p>`;
+    }
+    html+=`<p style="margin:0"><b>材料使用建议：</b><br>• 保护符（现有 <b>${f(charm)}</b> 张）：${charm<100?"数量偏少，先囤着别乱点低强化，留给高阶橙饰品冲高强化。":"有一定存量，可在当前最高档橙饰品的高强化阶段集中使用，性价比最高。"}<br>• 轮回石（现有 <b>${f(stone)}</b> 个）：${stone<500?"先攒一波再洗，避免半途而废；优先把还没到紫/橙的雕纹补齐。":"足够集中洗炼一轮，优先把所有神器雕纹洗出橙/红，再考虑锁定单条精洗。"}</p>`;
+    $("pw-spend-out").innerHTML=html;
+  }
+
+  function renderAllPower(){
+    renderDiag();
+    renderGuides();
+    renderAntiMagic();
+    renderChecklist();
+    renderSpend();
+    renderTools();
+  }
+
+  // ---- 高招 & 返场倒计时卡片
+  function renderCountdown(){
+    const now=new Date(), dayMs=864e5;
+    const dLeft=iso=>Math.max(0,Math.ceil((new Date(iso+"T05:00:00+08:00").getTime()-now.getTime())/dayMs));
+    const sDays=dLeft("2027-01-08"), bpDays=dLeft("2027-01-18"), cnyDays=dLeft("2027-02-06");
+    $("cd-bar").innerHTML=`
+      <div class="cd-card hot"><span class="cd-tag">🔥 下个高招 S 忍</span><b>漩涡鸣人「阳之力」</b><span>预计 2027年1月上架（参考倒计时约 ${sDays} 天，具体日期以官方公告为准）</span></div>
+      <div class="cd-card"><span class="cd-tag">📜 本季忍法帖</span><b>大蛇丸「传说中的三忍」</b><span>预计 2027-01-18 结束（剩约 ${bpDays} 天 / ${Math.max(0,Math.round(bpDays/7))} 周）</span></div>
+      <div class="cd-card"><span class="cd-tag">🎁 返场窗口（猜测）</span><b>冬日 / 新春 / 侠隐系列</b><span>春节（2月6日，约 ${cnyDays} 天后）前后高概率返场，按往年规律猜测非官方消息</span></div>
+    `;
+  }
+
+  // ---- 连续攒金心愿单
+  function renderWishlist(){
+    const base=[...document.querySelectorAll(".in")].reduce((a,e)=>a+Math.max(0,+e.value||0),0);
+    const weekly=base+($("card").checked?1120:0);
+    const startGold=num("gold")+num("tickets")*168;
+    const items=[1,2,3].map(k=>({
+      name:($(`w${k}-name`).value||`目标 ${k}`).trim(),
+      cost:num(`w${k}-cost`),
+      wk:num(`w${k}-wk`)
+    })).filter(x=>x.cost>0).sort((a,b)=>a.wk-b.wk);
+    let curGold=startGold, prevWk=0;
+    $("wish-res").innerHTML=items.map((it,idx)=>{
+      const gain=Math.max(0,it.wk-prevWk)*weekly;
+      const before=curGold+gain;
+      const after=before-it.cost;
+      const ok=after>=0;
+      curGold=Math.max(0,after);
+      prevWk=it.wk;
+      return `<div class="wish-step ${ok?"":"short"}">
+        <div><b>#${idx+1} ${it.name}</b>（第 ${it.wk} 周，需 ${f(it.cost)} 金币）<br><small>届时可用约 ${f(before)} 金币（含期间攒的 ${f(gain)}）</small></div>
+        <div>${ok?`<span class="ok">✅ 够！抽完还剩 ${f(after)} 金币</span>`:`<span class="bad">⚠️ 还差 ${f(-after)} 金币（可能断档）</span>`}</div>
+      </div>`;
+    }).join("") || '<p class="note">在上面填至少一个目标的花费金币即可开始串算。</p>';
+  }
+  WISH_IDS.forEach(id=>{
+    const el=$(id); if(!el)return;
+    el.addEventListener("input",()=>{savePw();renderWishlist()});
+  });
+  document.addEventListener("input",renderWishlist);
+  document.addEventListener("change",renderWishlist);
+
+  // ---- 战力工具箱（勾玉合成 + 保护符估算 + 6部位究忍具追踪 + 全商店兑换）
+  const TOOL_SLOTS=[
+    {id:"weapon",name:"武具",ico:"🗡️"},
+    {id:"hat",name:"护额",ico:"🪖"},
+    {id:"coat",name:"上衣",ico:"🥋"},
+    {id:"pants",name:"下装",ico:"👖"},
+    {id:"acc",name:"佩饰",ico:"📿"},
+    {id:"scroll",name:"卷轴",ico:"📜"}
+  ];
+  const SHOPS=[
+    {name:"🏯 组织商店",
+     power:"优先换：<b>勾玉、轮回石、忍玉</b>；组织功勋留给纯战力材料，前期不急着换冷门忍者碎片。",
+     ninja:"优先换：<b>没集齐的免费忍者碎片</b> + <b>勾玉</b>；别乱买低性价比道具。"},
+    {name:"⚔️ 生存挑战商店",
+     power:"优先换：<b>轮回石 / 铜币 / 勾玉</b>（在主力免费忍者开出收集战力后，全换战力材料）。",
+     ninja:"优先换：<b>凯、鬼鲛等未拥有忍者碎片</b>，集齐后再转战力材料。"},
+    {name:"🏆 积分赛商店",
+     power:"优先换：<b>勾玉 / 忍玉 / 声望材料</b>，蝎集齐开图鉴即可停手。",
+     ninja:"优先换：<b>蝎等未集齐忍者碎片</b>补齐图鉴，集齐后换勾玉。"},
+    {name:"🎪 限时活动兑换商店",
+     power:"必换顺序：<b>保护符 > 轮回石 > 秘术之尘/绿瓶 > 究忍具材料 > 勾玉</b>。",
+     ninja:"必换顺序：<b>高招招募券 / 金币 > 免费活动忍者碎片 > 保护符/轮回石</b>。"}
+  ];
+
+  function renderTools(){
+    // 1. 勾玉合成
+    const jc=Math.max(1,Math.min(9,num("jd-cur")||1));
+    const jt=Math.max(jc+1,Math.min(10,num("jd-tgt")||jc+1));
+    const slots=Math.max(1,num("jd-slots")||1);
+    const jwk=Math.max(1,num("jd-wk")||1);
+    const perSlot=Math.pow(3,jt-1)-Math.pow(3,jc-1);
+    const total1=perSlot*slots;
+    const needWks=Math.ceil(total1/jwk);
+    $("jd-out").innerHTML=`每升 1 个孔（${jc}级 → ${jt}级）需 <b>${f(perSlot)}</b> 颗 1 级勾玉。<br>${slots} 个孔共需 <b>${f(total1)} 颗 1 级勾玉</b>，按每周白嫖 ${f(jwk)} 颗算约需 <b>${needWks} 周</b>。<br><span class="note">建议全套平均升 1 级再升下一级，切勿商城用金币直买。</span>`;
+
+    // 2. 饰品强化与保护符估算
+    const cc=Math.max(0,Math.min(39,num("ch-cur")));
+    const ct=Math.max(cc+1,Math.min(40,num("ch-tgt")||cc+1));
+    const haveC=num("ch-have");
+    let estLo=0, estHi=0;
+    for(let lv=cc;lv<ct;lv++){
+      if(lv<12){estLo+=0;estHi+=0}
+      else if(lv<20){estLo+=3;estHi+=7}
+      else if(lv<28){estLo+=8;estHi+=18}
+      else{estLo+=18;estHi+=38}
+    }
+    const okC=haveC>=estLo;
+    $("ch-out").innerHTML=`从 <b>+${cc} 冲到 +${ct}</b>，经验估算约需保护符 <b>${f(estLo)}–${f(estHi)} 张</b>（+12 以下一般不建议开符）。<br>`
+      +(estHi===0?`<span class="ok">低强化段成功率高，直接裸点即可，省下保护符留给高阶饰品！</span>`:okC?`<span class="ok">你现有 ${f(haveC)} 张，已达到估算下限，可挑好底子橙饰品稳步冲刺。</span>`:`<span class="bad">你现有 ${f(haveC)} 张，略偏紧（距下限差约 ${f(estLo-haveC)} 张），建议先囤一波再点。</span>`)
+      +`<br><span class="note">⚠️ 强化含随机概率，以上为玩家经验区间估算，非官方保底数字。</span>`;
+
+    // 3. 6部位究忍具套装追踪器
+    const setKey=$("tr-set")?$("tr-set").value:"tongchu";
+    const curSet=pwState.sets[setKey]||{};
+    $("tr-board").innerHTML=TOOL_SLOTS.map(s=>{
+      const on=!!curSet[s.id];
+      return `<button type="button" class="slot-btn" data-slot="${s.id}" aria-pressed="${on}"><div class="slot-ico">${s.ico}</div><b>${s.name}</b><span>${on?"✓ 已拥有":"未拥有"}</span></button>`;
+    }).join("");
+    const ownedSlots=TOOL_SLOTS.filter(s=>curSet[s.id]);
+    const missSlots=TOOL_SLOTS.filter(s=>!curSet[s.id]).map(s=>s.name);
+    const cnt=ownedSlots.length;
+    $("tr-out").innerHTML=`当前套装已齐 <b>${cnt} / 6 件</b>：`
+      +(cnt>=6?`<span class="ok">🎉 6 件套已毕业！接下来专注精炼与强化。</span>`:cnt>=4?`<span class="ok">✅ 已激活 4 件套！</span>还差 <b>${6-cnt} 件</b>齐 6 件套（缺：${missSlots.join("、")}）。`:`距离激活 4 件套还差 <b>${4-cnt} 件</b>（目前缺：${missSlots.join("、")}），每周免费团本佩恩入侵别漏！`);
+
+    // 4. 全商店兑换优先级
+    const isPwr=pwState.route==="power";
+    $("pw-shops").innerHTML=SHOPS.map(s=>`<div class="shop-card"><h4>${s.name}</h4><p>${isPwr?s.power:s.ninja}</p></div>`).join("");
+  }
+
+  $("tr-board").onclick=e=>{
+    const b=e.target.closest("[data-slot]"); if(!b)return;
+    const setKey=$("tr-set").value;
+    if(!pwState.sets[setKey])pwState.sets[setKey]={};
+    pwState.sets[setKey][b.dataset.slot]=!pwState.sets[setKey][b.dataset.slot];
+    savePw(); renderTools();
+  };
+
+  // ---- 每周金币 <-> 战力党日常开销联动（不改原填数字）
+  function renderP3Net(){
+    const base=[...document.querySelectorAll(".in")].reduce((a,e)=>a+Math.max(0,+e.value||0),0);
+    const gross=base+($("card").checked?1120:0);
+    const t3=$("p3-team3")&&$("p3-team3").checked?1050:0;
+    const s3=$("p3-stam3")&&$("p3-stam3").checked?420:0;
+    const spend=t3+s3, net=gross-spend;
+    const el=$("p3-net-out"); if(!el)return;
+    if(spend===0){
+      el.innerHTML=`当前未勾选战力开销：每周净攒 <b>${f(gross)} 金币</b>（攒够高招 S 忍首付 16,800 约需 <b>${gross>0?Math.ceil(16800/gross):"—"} 周</b>）。`;
+    }else if(net>0){
+      el.innerHTML=`每周进账 ${f(gross)} − 战力开销 <b>${f(spend)}</b> = 每周净剩 <b class="ok">${f(net)} 金币</b>（按净剩攒够高招 S 忍首付 16,800 约需 <b>${Math.ceil(16800/net)} 周</b>）。`;
+    }else{
+      el.innerHTML=`每周进账 ${f(gross)} − 战力开销 <b>${f(spend)}</b> = <b class="bad">净亏 ${f(-net)} 金币/周</b>，建议适当减少开 3 倍或买体力次数，避免高招断档。`;
+    }
+  }
+  if($("p3-team3"))$("p3-team3").addEventListener("change",()=>{savePw();renderP3Net()});
+  if($("p3-stam3"))$("p3-stam3").addEventListener("change",()=>{savePw();renderP3Net()});
+  document.addEventListener("input",renderP3Net);
+  document.addEventListener("change",renderP3Net);
+
+  renderCountdown();
+  renderWishlist();
+  renderP3Net();
+
+  $("pw-am").addEventListener("input",()=>{$("pw-am2").value=$("pw-am").value;savePw();renderAllPower()});
+  $("pw-am2").addEventListener("input",()=>{$("pw-am").value=$("pw-am2").value;savePw();renderAllPower()});
+  PW_IDS.filter(id=>id!=="pw-am").forEach(id=>{
+    const el=$(id); if(!el)return;
+    el.addEventListener("input",()=>{savePw();renderAllPower()});
+    el.addEventListener("change",()=>{savePw();renderAllPower()});
+  });
+
+  $("pw-copy").onclick=()=>{
+    if(!lastDiag)return;
+    const D=lastDiag, isPwr=pwState.route==="power";
+    const txt=[
+      `【火影手游战力体检报告】`,
+      `等级：${D.lv}级 | 总战力：${f(D.cp)}万（同级参考 ${f(D.ref.cp)}万）`,
+      `综合评级：${D.grade}级（${D.verdict}）| 路线：${isPwr?"战力党":"忍者党"}`,
+      `六维评分：`+D.dims.map(d=>`${d.label}${d.score}分`).join(" / "),
+      `优先提升 Top 3：`,
+      ...D.sorted.slice(0,3).map((d,i)=>`${i+1}. ${d.label}（${d.val}）：${isPwr?d.pwr:d.nin}`),
+      `—— 来自忍者攒金与战力规划器（ninja-planner.pages.dev）`
+    ].join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(()=>toast("已复制体检报告，可直接发群！")).catch(()=>toast("复制失败，请手动截图"));
+    }else{
+      const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");toast("已复制体检报告，可直接发群！")}catch(e){toast("复制失败，请手动截图")}
+      ta.remove();
+    }
+  };
+
+  $("pw-poster").onclick=()=>{
+    if(!lastDiag)return;
+    const D=lastDiag, isPwr=pwState.route==="power";
+    const nick=($("pw-nick")?$("pw-nick").value:"").trim();
+    const srv=($("pw-srv")?$("pw-srv").value:"").trim();
+    const tagTitle={S:"木叶卷王",A:"稳健上忍",B:"冲刺中忍",C:"潜力下忍"}[D.grade];
+    const cv=document.createElement("canvas");cv.width=750;cv.height=1040;
+    const ctx=cv.getContext("2d");
+    ctx.fillStyle="#2456c7";ctx.fillRect(0,0,750,1040);
+    ctx.fillStyle="rgba(255,255,255,0.12)";
+    for(let x=16;x<750;x+=28)for(let y=16;y<1040;y+=28){ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fill()}
+    const rrect=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+    ctx.fillStyle="#152248";rrect(34,40,682,962,26);ctx.fill();
+    ctx.fillStyle="#ffffff";rrect(30,32,682,962,26);ctx.fill();
+    ctx.strokeStyle="#152248";ctx.lineWidth=4;ctx.stroke();
+
+    // 标题 + 自定义区服/昵称
+    ctx.fillStyle="#152248";ctx.font="bold 34px 'Microsoft YaHei','PingFang SC',sans-serif";
+    ctx.fillText("火影手游 · 战力体检报告",62,92);
+    const idLine=[srv,nick].filter(Boolean).join(" · ");
+    ctx.fillStyle="#5b668a";ctx.font="20px 'Microsoft YaHei','PingFang SC',sans-serif";
+    ctx.fillText(`${idLine?idLine+"  |  ":""}${D.ref.tierLabel} · ${isPwr?"战力党":"忍者党"}`,62,126);
+
+    // 评级徽章 + 趣味称号
+    const gc={S:"#22b573",A:"#ffcb2e",B:"#ff8a14",C:"#e5484d"}[D.grade];
+    ctx.fillStyle=gc;rrect(62,150,104,104,22);ctx.fill();ctx.stroke();
+    ctx.fillStyle=D.grade==="A"?"#152248":"#fff";ctx.font="bold 62px sans-serif";ctx.textAlign="center";
+    ctx.fillText(D.grade,114,224);ctx.textAlign="left";
+
+    ctx.fillStyle="#152248";ctx.font="bold 28px 'Microsoft YaHei',sans-serif";
+    ctx.fillText(`${D.verdict}`,188,188);
+    ctx.fillStyle="#ff8a14";rrect(558,158,124,34,17);ctx.fill();ctx.strokeStyle="#152248";ctx.lineWidth=2.5;ctx.stroke();
+    ctx.fillStyle="#fff";ctx.font="bold 17px 'Microsoft YaHei',sans-serif";ctx.textAlign="center";
+    ctx.fillText(tagTitle,620,181);ctx.textAlign="left";
+
+    ctx.fillStyle="#5b668a";ctx.font="20px 'Microsoft YaHei',sans-serif";
+    ctx.fillText(`等级：${D.lv} 级   总战力：${f(D.cp)} 万`,188,224);
+    ctx.fillText(`同档正常线：${f(D.ref.normCp)} 万（优秀 ${f(D.ref.goodCp)} 万）`,188,252);
+
+    // 左：六维分数条 | 右：六维雷达图
+    ctx.fillStyle="#152248";ctx.font="bold 22px 'Microsoft YaHei',sans-serif";
+    ctx.fillText("六维战力扫描",62,304);
+    D.dims.forEach((d,i)=>{
+      const y=324+i*44;
+      ctx.fillStyle="#152248";ctx.font="bold 17px 'Microsoft YaHei',sans-serif";
+      ctx.fillText(d.label,62,y+20);
+      ctx.fillStyle="#eef3ff";rrect(144,y+5,186,18,9);ctx.fill();
+      ctx.fillStyle=d.score<60?"#e5484d":d.score>=80?"#22b573":"#2456c7";
+      rrect(144,y+5,Math.max(16,186*d.score/100),18,9);ctx.fill();
+      ctx.fillStyle="#152248";ctx.font="bold 16px sans-serif";
+      ctx.fillText(`${d.score}`,338,y+20);
+    });
+
+    // 右侧 Canvas 六维雷达图
+    const rx=536,ry=446,rr=98,n=D.dims.length;
+    const rpt=(i,ratio)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[rx+Math.cos(a)*rr*ratio,ry+Math.sin(a)*rr*ratio]};
+    ctx.fillStyle="#eef3ff";rrect(392,312,290,268,18);ctx.fill();
+    [0.25,0.5,0.75,1].forEach((lv,idx)=>{
+      ctx.beginPath();
+      for(let i=0;i<n;i++){const [x,y]=rpt(i,lv);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+      ctx.closePath();
+      if(idx===3){ctx.fillStyle="#fff";ctx.fill()}
+      ctx.setLineDash(idx===2?[5,4]:[]);
+      ctx.strokeStyle=idx===2?"#ff8a14":"#c3d0f2";ctx.lineWidth=idx===2?2:1.2;ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    for(let i=0;i<n;i++){const [x,y]=rpt(i,1);ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(x,y);ctx.strokeStyle="#c3d0f2";ctx.lineWidth=1;ctx.stroke()}
+    ctx.beginPath();
+    D.dims.forEach((d,i)=>{const [x,y]=rpt(i,d.score/100);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+    ctx.closePath();ctx.fillStyle="rgba(36,86,199,0.26)";ctx.fill();ctx.strokeStyle="#2456c7";ctx.lineWidth=3;ctx.stroke();
+    D.dims.forEach((d,i)=>{
+      const [x,y]=rpt(i,d.score/100);
+      ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fillStyle=d.score<60?"#e5484d":"#2456c7";ctx.fill();
+      ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke();
+      const [lx,ly]=rpt(i,1.22);
+      ctx.fillStyle="#152248";ctx.font="bold 13px 'Microsoft YaHei',sans-serif";ctx.textAlign="center";
+      ctx.fillText(d.label,lx,ly+5);
+    });
+    ctx.textAlign="left";
+
+    // Top 3 处方
+    ctx.fillStyle="#152248";ctx.font="bold 22px 'Microsoft YaHei',sans-serif";
+    ctx.fillText("Top 3 优先提升处方",62,626);
+    const wrapText=(text,x,y,maxW,lh)=>{
+      let line="",yy=y;
+      for(const ch of text){
+        if(ctx.measureText(line+ch).width>maxW){ctx.fillText(line,x,yy);line=ch;yy+=lh}else line+=ch;
+      }
+      if(line)ctx.fillText(line,x,yy);
+    };
+    D.sorted.slice(0,3).forEach((d,i)=>{
+      const y=644+i*94;
+      ctx.fillStyle=i===0?"#fff4cc":"#eef3ff";rrect(62,y,620,82,14);ctx.fill();
+      ctx.fillStyle="#152248";ctx.font="bold 18px 'Microsoft YaHei',sans-serif";
+      ctx.fillText(`#${i+1} ${d.label}（${d.val} · 目标：${d.goal.slice(0,22)}）`,78,y+26);
+      ctx.fillStyle="#3d4668";ctx.font="15px 'Microsoft YaHei',sans-serif";
+      wrapText(isPwr?d.pwr:d.nin,78,y+50,588,20);
+    });
+
+    // 底部水印
+    ctx.fillStyle="#5b668a";ctx.font="16px 'Microsoft YaHei',sans-serif";
+    ctx.fillText("忍者攒金与战力规划器 · ninja-planner.pages.dev（玩家自制，仅供参考）",62,964);
+
+    const a=document.createElement("a");
+    a.download=`火影战力体检_${nick||D.lv+"级"}_${D.grade}.png`;
+    a.href=cv.toDataURL("image/png");
+    a.click();
+    toast("已导出升级版战力体检海报（含六维雷达图）！");
+  };
+
+  setApp(pwState.app);
+  setRoute(pwState.route);
+  setPwTab(pwState.pt);
+})();
 </script>
 <script>
 // ---- 提建议入口：把下面的网址换成建议表单的链接
