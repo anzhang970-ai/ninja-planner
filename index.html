@@ -346,7 +346,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 </section>
 <section class="panel me"><h2>我的账号</h2><div class="fields">
 <label>想抽谁<select id="type"><optgroup label="即将上架"><option value="S|漩涡鸣人「阳之力」">S忍 漩涡鸣人「阳之力」</option></optgroup><optgroup label="当前招募（高招 / 限定）"><option value="S|宇智波鼬「晓·朱」">S忍 宇智波鼬「晓·朱」</option><option value="A|川木「楔二」">A忍 川木「楔二」</option><option value="S|旗木卡卡西·宇智波带土「神威连结」">S忍 旗木卡卡西·宇智波带土「神威连结」</option></optgroup><optgroup label="点券直购 / 198档"><option value="P|980|98系列">98系列 980点券</option><option value="P|1980|198系列">198系列 1980点券（含常规198档活动）</option><option value="P|2980|298系列">298系列 2980点券</option></optgroup><optgroup label="未公布的（按规则算）"><option value="S|下一个高招S忍">S忍 下一个高招S忍</option><option value="A|下一个高招A忍">A忍 下一个高招A忍</option></optgroup></select></label>
-<label id="l_vip">我的V档<select id="vip"><option value="auto">按已累计充值判断</option><option value="0">V0–V4</option><option value="1">V5–V9</option><option value="2">V10–V14</option><option value="3">V15</option></select></label>
+<label id="l_vip">我的V档<select id="vip"><option value="auto">按已累计充值判断</option><option value="v0">V0</option><option value="v1">V1–V4（特权商店2片/天）</option><option value="v5">V5（特权商店2片/天）</option><option value="v6">V6–V7（特权商店4片/天）</option><option value="v8">V8–V9（特权商店5片/天）</option><option value="v10">V10（特权商店6片/天）</option><option value="v11">V11（特权商店7片/天）</option><option value="v12">V12（特权商店8片/天）</option><option value="v13">V13（特权商店10片/天）</option><option value="v14">V14（特权商店12片/天）</option><option value="v15">V15（特权商店16片/天）</option></select></label>
 <label id="l_paid">累计充值（元）<input id="paid" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_gold">现有金币<input id="gold" type="number" inputmode="numeric" value="3000" min="0" step="500"></label><label id="l_tickets">现有高级招募券（1张=168金币）<input id="tickets" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_coupon" hidden>现有点券<input id="coupon" type="number" inputmode="numeric" value="0" min="0"></label><label id="l_cbonus" hidden>充值额外赠点（%）<input id="cbonus" type="number" inputmode="numeric" value="10" min="0" max="100"></label><label id="l_anni" hidden>周年庆限时点券<input id="anni" type="number" inputmode="numeric" value="3000" min="0"></label><label id="l_owned">已有碎片<input id="owned" type="number" inputmode="numeric" value="0" min="0" max="100"></label><label id="l_weeks">几周后上架<input id="weeks" type="number" inputmode="numeric" value="5" min="0" max="52"></label>
 <label id="l_luck">抽卡运气<select id="luck"><option value="avg">平均</option><option value="pity">黑脸，只吃大保底（S忍50抽5片 / A忍40抽4片）</option><option value="low">最坏，连大保底也不算</option></select></label>
 <div class="note" id="proj" style="grid-column:1/-1"></div>
@@ -397,8 +397,8 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <label>已有碎片<input id="hhave" type="number" value="0" min="0" max="100"></label>
 <label>每片金币<input id="hprice" type="hidden" value="680"><span class="fixed-value" id="hpriceTxt"></span></label>
 <label>现有金币（补往期用，留空=用上方现有金币）<input id="hcoupon" type="number" value="" placeholder="留空=共用上方现有金币" min="0"></label>
-<label>特权商店V等级<select id="hv"><option value="2">V1–V5（每天2片）</option><option value="4">V6–V7（每天4片）</option><option value="5">V8–V9（每天5片）</option><option value="6" selected>V10（每天6片）</option><option value="7">V11（每天7片）</option><option value="8">V12（每天8片）</option><option value="10">V13（每天10片）</option><option value="12">V14（每天12片）</option><option value="16">V15（每天16片）</option></select></label>
-<label>每个忍者每天最多买几片<input id="hday" type="hidden" value="0"><span class="fixed-value" id="hdayTxt"></span></label>
+<label>特权商店V等级（同步上方）<span class="fixed-value" id="hvSyncTxt"></span></label>
+<label>每个忍者每天最多买几片<input id="hday" type="hidden" value="6"><span class="fixed-value" id="hdayTxt"></span></label>
 <label class="chk"><input id="hsuper" type="checkbox"> 已开超影服务（特权商店 8.5 折）</label>
 <label class="chk"><input id="hdirect" type="checkbox">加上月直购（要花钱）</label>
 <label>月直购每月能买几次<input id="hdt" type="hidden" value="1"><span class="fixed-value" id="hdtTxt"></span></label>
@@ -793,8 +793,25 @@ function calc(){
   const luck=$("luck").value, rebOn=$("rebate").checked;
   const drop=n=>luck==="avg"?Math.floor(n*(type==="S"?24:20)/100):Math.floor(n/10)+(luck==="pity"?(type==="S"?5*Math.floor(n/50):4*Math.floor(n/40)):0);
   const n0=0+Math.floor(have/168), n16=0+Math.floor((have+16*weekly)/168);
-  let cur=0; TIERS.forEach((t,i)=>{if(paid>=t[1])cur=i});
-  if($("vip").value!=="auto")cur=Number($("vip").value);
+  const VIP_MAP={
+    v0:{tier:0,lim:0,lab:"V0（未开启）"},
+    v1:{tier:0,lim:2,lab:"V1–V4"},
+    v5:{tier:1,lim:2,lab:"V5"},
+    v6:{tier:1,lim:4,lab:"V6–V7"},
+    v8:{tier:1,lim:5,lab:"V8–V9"},
+    v10:{tier:2,lim:6,lab:"V10"},
+    v11:{tier:2,lim:7,lab:"V11"},
+    v12:{tier:2,lim:8,lab:"V12"},
+    v13:{tier:2,lim:10,lab:"V13"},
+    v14:{tier:2,lim:12,lab:"V14"},
+    v15:{tier:3,lim:16,lab:"V15"}
+  };
+  const vipVal=$("vip").value;
+  let vipInfo=VIP_MAP[vipVal];
+  if(!vipInfo){
+    vipInfo=paid>=20000?VIP_MAP.v15:paid>=1000?{tier:2,lim:6,lab:"V10–V14（按V10算）"}:paid>=100?{tier:1,lim:4,lab:"V5–V9（按V6算）"}:paid>=6?VIP_MAP.v1:VIP_MAP.v0;
+  }
+  const cur=vipInfo.tier;
   const rows=TIERS.map((t,i)=>{
     const reb=rebOn&&n0>=th?REB[type][i]:0, need=pulls(type,full-owned,reb,luck);
     const short=Math.max(0,(need-0)*168-have);
@@ -837,12 +854,13 @@ function calc(){
   $("oldout").innerHTML=pre?(lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>。按旧规则（前80片每片25币，后20片每片50币），共需 <b>${f(oldCost)}币</b>，`+(oldRest?`你的币还差 <b>${f(oldRest)}</b>。`:`<span class="ok">你现有的币够了。</span>`)+`<br><span class="bad">这是2020–2021年的资料，2025年6月改版后往期忍者的兑换价格可能变了，我没查到新的数字，花之前请在游戏里核对。</span>`):(lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>，每片${oc}传说币，共 <b>${f(cost2)}币</b>。`+(rest2?`现有币不够，还差 <b>${f(rest2)}币</b>，每季最多拿600，约要 <b>${seasons}季</b>传说版（约${f(fee2)}元）。`:`<span class="ok">现有传说币够了，直接换。</span>`));
   const hr=$("hrank").value, baseHp=hr==="A"?420:680, isSuper=$("hsuper")&&$("hsuper").checked, discHp=isSuper?Math.round(baseHp*0.85):baseHp;
   $("hprice").value=discHp; $("hpriceTxt").textContent=isSuper?`${discHp} 金币（原价${baseHp}，超影8.5折）`:`${baseHp} 金币`;
-  $("hday").value=$("hv").value||0; $("hdayTxt").textContent=$("hv").value?$("hv").value+" 片":"没查到"; $("hdt").value=1; $("hdtTxt").textContent="1 次（暂按页面记录）";
+  if($("hvSyncTxt"))$("hvSyncTxt").textContent=vipInfo.lab+"（在上方“我的账号”改）";
+  $("hday").value=vipInfo.lim; $("hdayTxt").textContent=vipInfo.lim?vipInfo.lim+" 片":"未开启（需V1）"; $("hdt").value=1; $("hdtTxt").textContent="1 次（暂按页面记录）";
   const hl=Math.max(0,(hr==="S"?100:40)-num("hhave")), hc=hl*discHp, savedSuper=isSuper?hl*(baseHp-discHp):0, hcoin=$("hcoupon").value===""?num("gold"):num("hcoupon"), hrest=Math.max(0,hc-hcoin);
-  const known=num("hday")>0, perDay=known?num("hday"):Infinity, hp=discHp;
+  const known=vipInfo.lim>0, perDay=known?vipInfo.lim:Infinity, hp=discHp;
   const shopDays=r=>{if(r<=0)return 0;const need=r*hp-hcoin,g=need<=0?0:weekly>0?Math.ceil(need/(weekly/7)):Infinity;return Math.max(Math.ceil(r/perDay),g)};
   const hdays=shopDays(hl), dayLim=known?Math.ceil(hl/perDay):0;
-  let html=hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(hp)}金币${isSuper?`（超影8.5折，共省 <span class="ok">${f(savedSuper)}</span> 金币）`:""}，共 <b>${f(hc)}金币</b>。<br>`+(known?`限购：每个忍者每天最多买${perDay}片，光限购就要 <b>${dayLim}天</b>。`:"请选上面的V等级。")+(hrest?`按可用 ${f(hcoin)} 金币算还差 ${f(hrest)}，${weekly>0?`每周攒 ${f(weekly)} 金币要 ${hdays}天`:"你现在没有金币收入"}。`:`现有金币（${f(hcoin)}）够了。`)+($("hcoupon").value==="0"&&num("gold")>0?`<br><small>💡 提示：你上方有 ${f(num("gold"))} 金币，把“现有金币（补往期用）”里的 0 删空即可自动共用。</small>`:"")+(hdays<Infinity?`<br>只用金币，大约要 <b>${hdays===1?"1天（今天就能拿齐）":`${hdays}天（约${Math.ceil(hdays/7)}周）`}</b>${hdays>1?"，谁慢听谁的":""}。`:"");
+  let html=!known?`当前为 <b>V0</b>，特权商店需要累计充值 6 元达到 <b>V1</b> 开启（可在上方「我的账号」切换你的V档）。`:hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(hp)}金币${isSuper?`（超影8.5折，共省 <span class="ok">${f(savedSuper)}</span> 金币）`:""}，共 <b>${f(hc)}金币</b>。<br>`+`限购（${vipInfo.lab}）：每个忍者每天最多买${perDay}片，光限购就要 <b>${dayLim}天</b>。`+(hrest?`按可用 ${f(hcoin)} 金币算还差 ${f(hrest)}，${weekly>0?`每周攒 ${f(weekly)} 金币要 ${hdays}天`:"你现在没有金币收入"}。`:`现有金币（${f(hcoin)}）够了。`)+($("hcoupon").value==="0"&&num("gold")>0?`<br><small>💡 提示：你上方有 ${f(num("gold"))} 金币，把“现有金币（补往期用）”里的 0 删空即可自动共用。</small>`:"")+(hdays<Infinity?`<br>只用金币，大约要 <b>${hdays===1?"1天（今天就能拿齐）":`${hdays}天（约${Math.ceil(hdays/7)}周）`}</b>${hdays>1?"，谁慢听谁的":""}。`:"");
   if(hl>0&&$("hdirect").checked){
     const dm=hr==="S"?25:10, yuan=hr==="S"?648:168, times=1;
     let best=null;
@@ -851,10 +869,10 @@ function calc(){
   }
   $("hout").innerHTML=html;
 }
-const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hcoupon","hday","hv","hdt","yneed","yprice","yrate","ypity","cbonus","anni"];
+const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hcoupon","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni"];
 const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>{if($(i))d.ids[i]=$(i).value});SAVE_CHK.forEach(i=>{if($(i))d.chk[i]=$(i).checked});localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
-function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});if($("hv")&&!$("hv").value)$("hv").value="2";SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
+function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;const leg={0:"v1",1:"v6",2:"v10",3:"v15"};if(d.ids&&leg[d.ids.vip])d.ids.vip=leg[d.ids.vip];SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
 restoreAll();
 
 
