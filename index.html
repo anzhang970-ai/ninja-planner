@@ -391,7 +391,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <label>忍者等级<select id="hrank"><option value="S">S忍</option><option value="A">A忍</option></select></label>
 <label>已有碎片<input id="hhave" type="number" value="0" min="0" max="100"></label>
 <label>每片金币<input id="hprice" type="hidden" value="680"><span class="fixed-value" id="hpriceTxt"></span></label>
-<label>现有金币（补往期用）<input id="hcoupon" type="number" value="0" min="0"></label>
+<label>现有金币（补往期用，留空=用上方现有金币）<input id="hcoupon" type="number" value="" placeholder="留空=共用上方现有金币" min="0"></label>
 <label>特权商店V等级<select id="hv"><option value="">V1–V6（限购数没查到）</option><option value="4">V7–V9</option><option value="6">V10–V12</option><option value="8">V13–V15</option></select></label>
 <label>每个忍者每天最多买几片<input id="hday" type="hidden" value="0"><span class="fixed-value" id="hdayTxt"></span></label>
 <label class="chk"><input id="hdirect" type="checkbox">加上月直购（要花钱）</label>
@@ -514,7 +514,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 </div>
 <div class="pw-radar-wrap">
 <svg id="pw-radar" viewBox="0 0 300 260" role="img" aria-label="六维战力体检雷达图"></svg>
-<span class="note">蓝线 = 你的当前进度 · 虚线 = 同级参考线</span>
+<span class="note">蓝线 = 你的当前进度 · 橙虚线 = 同档参考线</span>
 </div>
 </div>
 </div>
@@ -829,11 +829,11 @@ function calc(){
   $("oldout").innerHTML=pre?(lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>。按旧规则（前80片每片25币，后20片每片50币），共需 <b>${f(oldCost)}币</b>，`+(oldRest?`你的币还差 <b>${f(oldRest)}</b>。`:`<span class="ok">你现有的币够了。</span>`)+`<br><span class="bad">这是2020–2021年的资料，2025年6月改版后往期忍者的兑换价格可能变了，我没查到新的数字，花之前请在游戏里核对。</span>`):(lack2===0?`<span class="ok">${$("old").value}已经集齐。</span>`:`${$("old").value}还差 <b>${lack2}片</b>，每片${oc}传说币，共 <b>${f(cost2)}币</b>。`+(rest2?`现有币不够，还差 <b>${f(rest2)}币</b>，每季最多拿600，约要 <b>${seasons}季</b>传说版（约${f(fee2)}元）。`:`<span class="ok">现有传说币够了，直接换。</span>`));
   const hr=$("hrank").value; $("hprice").value=hr==="A"?420:680; $("hpriceTxt").textContent=$("hprice").value+" 金币";
   $("hday").value=$("hv").value||0; $("hdayTxt").textContent=$("hv").value?$("hv").value+" 片":"没查到"; $("hdt").value=1; $("hdtTxt").textContent="1 次（暂按页面记录）";
-  const hl=Math.max(0,(hr==="S"?100:40)-num("hhave")), hc=hl*num("hprice"), hrest=Math.max(0,hc-num("hcoupon"));
-  const known=num("hday")>0, perDay=known?num("hday"):Infinity, hp=num("hprice"), hcoin=num("hcoupon");
+  const hl=Math.max(0,(hr==="S"?100:40)-num("hhave")), hc=hl*num("hprice"), hcoin=$("hcoupon").value===""?num("gold"):num("hcoupon"), hrest=Math.max(0,hc-hcoin);
+  const known=num("hday")>0, perDay=known?num("hday"):Infinity, hp=num("hprice");
   const shopDays=r=>{if(r<=0)return 0;const need=r*hp-hcoin,g=need<=0?0:weekly>0?Math.ceil(need/(weekly/7)):Infinity;return Math.max(Math.ceil(r/perDay),g)};
   const hdays=shopDays(hl), dayLim=known?Math.ceil(hl/perDay):0;
-  let html=hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(hp)}金币，共 <b>${f(hc)}金币</b>。<br>`+(known?`限购：每个忍者每天最多买${perDay}片，光限购就要 <b>${dayLim}天</b>。`:"V1–V6 的每日限购我没查到，下面只按金币算。")+(hrest?`金币还差 ${f(hrest)}，${weekly>0?`按你每周攒 ${f(weekly)} 金币要 ${hdays}天`:"你现在没有金币收入"}。`:"现有金币够。")+(hdays<Infinity?`<br>只用金币，大约要 <b>${hdays}天（约${Math.ceil(hdays/7)}周）</b>，谁慢听谁的。`:"");
+  let html=hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(hp)}金币，共 <b>${f(hc)}金币</b>。<br>`+(known?`限购：每个忍者每天最多买${perDay}片，光限购就要 <b>${dayLim}天</b>。`:"V1–V6 的每日限购我没查到，下面只按金币算。")+(hrest?`按可用 ${f(hcoin)} 金币算还差 ${f(hrest)}，${weekly>0?`每周攒 ${f(weekly)} 金币要 ${hdays}天`:"你现在没有金币收入"}。`:`现有金币（${f(hcoin)}）够了。`)+(hdays<Infinity?`<br>只用金币，大约要 <b>${hdays===1?"1天（今天就能拿齐）":`${hdays}天（约${Math.ceil(hdays/7)}周）`}</b>${hdays>1?"，谁慢听谁的":""}。`:"");
   if(hl>0&&$("hdirect").checked){
     const dm=hr==="S"?25:10, yuan=hr==="S"?648:168, times=1;
     let best=null;
@@ -1536,8 +1536,9 @@ show(view);
     };
     const poly=ratios=>ratios.map((r,i)=>pt(i,r).map(v=>v.toFixed(1)).join(",")).join(" ");
     let svg="";
-    [0.25,0.5,0.75,1].forEach((lv,idx)=>{
-      svg+=`<polygon points="${poly(Array(n).fill(lv))}" fill="${idx===3?"#fff":"none"}" stroke="${idx===2?"#ff8a14":"#c3d0f2"}" stroke-width="${idx===2?1.8:1}" ${idx===2?'stroke-dasharray="4 3"':""}/>`;
+    [1,0.75,0.5,0.25].forEach((lv)=>{
+      const isOuter=lv===1, isRef=lv===0.75;
+      svg+=`<polygon points="${poly(Array(n).fill(lv))}" fill="${isOuter?"#fff":"none"}" stroke="${isRef?"#ff8a14":"#c3d0f2"}" stroke-width="${isRef?2.2:1}" ${isRef?'stroke-dasharray="5 3"':""}/>`;
     });
     dims.forEach((d,i)=>{
       const [x,y]=pt(i,1);
@@ -1925,17 +1926,18 @@ show(view);
       ctx.fillText(`${d.score}`,338,y+20);
     });
 
-    // 右侧 Canvas 六维雷达图
-    const rx=536,ry=446,rr=98,n=D.dims.length;
+    // 右侧 Canvas 六维雷达图（先画最外圈白底，再画橙色虚线参考线，防止被白底遮住）
+    const rx=536,ry=432,rr=86,n=D.dims.length;
     const rpt=(i,ratio)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[rx+Math.cos(a)*rr*ratio,ry+Math.sin(a)*rr*ratio]};
     ctx.fillStyle="#eef3ff";rrect(392,312,290,268,18);ctx.fill();
-    [0.25,0.5,0.75,1].forEach((lv,idx)=>{
+    [1,0.75,0.5,0.25].forEach((lv)=>{
+      const isOuter=lv===1, isRef=lv===0.75;
       ctx.beginPath();
       for(let i=0;i<n;i++){const [x,y]=rpt(i,lv);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
       ctx.closePath();
-      if(idx===3){ctx.fillStyle="#fff";ctx.fill()}
-      ctx.setLineDash(idx===2?[5,4]:[]);
-      ctx.strokeStyle=idx===2?"#ff8a14":"#c3d0f2";ctx.lineWidth=idx===2?2:1.2;ctx.stroke();
+      if(isOuter){ctx.fillStyle="#fff";ctx.fill()}
+      ctx.setLineDash(isRef?[5,4]:[]);
+      ctx.strokeStyle=isRef?"#ff8a14":"#c3d0f2";ctx.lineWidth=isRef?2.2:1.2;ctx.stroke();
     });
     ctx.setLineDash([]);
     for(let i=0;i<n;i++){const [x,y]=rpt(i,1);ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(x,y);ctx.strokeStyle="#c3d0f2";ctx.lineWidth=1;ctx.stroke()}
@@ -1950,25 +1952,39 @@ show(view);
       ctx.fillStyle="#152248";ctx.font="bold 13px 'Microsoft YaHei',sans-serif";ctx.textAlign="center";
       ctx.fillText(d.label,lx,ly+5);
     });
+    ctx.fillStyle="#5b668a";ctx.font="12px 'Microsoft YaHei',sans-serif";ctx.textAlign="center";
+    ctx.fillText("蓝线=当前 · 橙虚线=同档参考",537,572);
     ctx.textAlign="left";
 
-    // Top 3 处方
+    // Top 3 处方（严格限宽自动换行，绝不超出卡片右边界）
     ctx.fillStyle="#152248";ctx.font="bold 22px 'Microsoft YaHei',sans-serif";
-    ctx.fillText("Top 3 优先提升处方",62,626);
-    const wrapText=(text,x,y,maxW,lh)=>{
-      let line="",yy=y;
-      for(const ch of text){
-        if(ctx.measureText(line+ch).width>maxW){ctx.fillText(line,x,yy);line=ch;yy+=lh}else line+=ch;
+    ctx.fillText("Top 3 优先提升处方",62,620);
+    const wrapText=(text,x,y,maxW,lh,maxLines=2)=>{
+      let line="",yy=y,lines=0;
+      for(let i=0;i<text.length;i++){
+        const ch=text[i];
+        if(ctx.measureText(line+ch).width>maxW){
+          lines++;
+          if(lines>=maxLines){ctx.fillText(line.slice(0,-1)+"…",x,yy);return}
+          ctx.fillText(line,x,yy);line=ch;yy+=lh;
+        }else line+=ch;
       }
       if(line)ctx.fillText(line,x,yy);
     };
+    const fitLine=(text,maxW)=>{
+      if(ctx.measureText(text).width<=maxW)return text;
+      let s=text;while(s.length>1&&ctx.measureText(s+"…").width>maxW)s=s.slice(0,-1);
+      return s+"…";
+    };
     D.sorted.slice(0,3).forEach((d,i)=>{
-      const y=644+i*94;
-      ctx.fillStyle=i===0?"#fff4cc":"#eef3ff";rrect(62,y,620,82,14);ctx.fill();
-      ctx.fillStyle="#152248";ctx.font="bold 18px 'Microsoft YaHei',sans-serif";
-      ctx.fillText(`#${i+1} ${d.label}（${d.val} · 目标：${d.goal.slice(0,22)}）`,78,y+26);
-      ctx.fillStyle="#3d4668";ctx.font="15px 'Microsoft YaHei',sans-serif";
-      wrapText(isPwr?d.pwr:d.nin,78,y+50,588,20);
+      const y=636+i*102;
+      ctx.fillStyle=i===0?"#fff4cc":"#eef3ff";rrect(62,y,620,90,14);ctx.fill();
+      ctx.fillStyle="#152248";ctx.font="bold 17px 'Microsoft YaHei',sans-serif";
+      ctx.fillText(fitLine(`#${i+1} ${d.label}（${d.val}）`,586),78,y+25);
+      ctx.fillStyle="#c25900";ctx.font="bold 14.5px 'Microsoft YaHei',sans-serif";
+      ctx.fillText(fitLine(`目标：${d.goal}`,586),78,y+48);
+      ctx.fillStyle="#3d4668";ctx.font="14.5px 'Microsoft YaHei',sans-serif";
+      wrapText(isPwr?d.pwr:d.nin,78,y+71,586,18,1);
     });
 
     // 底部水印
