@@ -317,6 +317,10 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js" async onload="window.LA&&LA.init({id:'3S7bUfu0Egpq9gHq',ck:'3S7bUfu0Egpq9gHq'})"></script>
 </head>
 <body><div class="wrap">
+<div id="wx-tip" hidden style="background:#fff4cc;color:#152248;border:3px solid #152248;border-radius:16px;padding:10px 14px;margin-bottom:14px;font-size:13.5px;box-shadow:0 4px 0 #152248;line-height:1.5">
+<button type="button" onclick="this.parentNode.hidden=true" style="float:right;font-weight:700;padding:0 6px;font-size:16px" aria-label="关闭">×</button>
+<b>⚠️ 检测到你在微信内打开：</b>微信内置浏览器关闭/刷新时容易清空本地记录！建议点右上角 <b>「···」→「在默认浏览器中打开」</b>（Safari / Chrome），记录就不会丢了。
+</div>
 <header><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 1l7 16 16 7-16 7-7 16-7-16-16-7 16-7z" fill="#ffcb2e" stroke="#152248" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" fill="#152248"/></svg>
 <div><h1>忍者攒金与战力规划器</h1><p>火影忍者手游 · 忍者党攒金 & 战力党提升，今天 <span id="today"></span>，花钱前请进游戏核对</p></div></header>
 <div class="mode-bar" role="group" aria-label="玩法模式切换">
@@ -2006,6 +2010,40 @@ show(view);
   setApp(pwState.app);
   setRoute(pwState.route);
   setPwTab(pwState.pt);
+
+  // 微信内置浏览器提醒 + 切后台/刷新前强制保存 + IndexedDB 双写兜底
+  if(/MicroMessenger/i.test(navigator.userAgent||"")&&$("wx-tip")) $("wx-tip").hidden=false;
+  const flushAll=()=>{saveAll();savePw();keep()};
+  window.addEventListener("pagehide",flushAll);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushAll()});
+
+  if(window.indexedDB){
+    try{
+      const req=indexedDB.open("ninjaPlannerDB",1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("kv"))req.result.createObjectStore("kv")};
+      req.onsuccess=()=>{
+        const db=req.result, keys=["ninjaInputs","ninjaOwned","ninjaPower"];
+        const tx=db.transaction("kv","readonly"), st=tx.objectStore("kv");
+        let restored=false;
+        keys.forEach(k=>{
+          if(!localStorage.getItem(k)){
+            const g=st.get(k);
+            g.onsuccess=()=>{if(g.result){try{localStorage.setItem(k,g.result);restored=true}catch(e){}}};
+          }
+        });
+        tx.oncomplete=()=>{
+          if(restored) location.reload();
+          const wtx=db.transaction("kv","readwrite"), wst=wtx.objectStore("kv");
+          keys.forEach(k=>{const v=localStorage.getItem(k);if(v)wst.put(v,k)});
+        };
+        const origSet=localStorage.setItem.bind(localStorage);
+        localStorage.setItem=(k,v)=>{
+          origSet(k,v);
+          if(keys.includes(k)){try{db.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}}
+        };
+      };
+    }catch(e){}
+  }
 })();
 </script>
 <script>
