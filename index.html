@@ -463,6 +463,34 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 </nav>
 
 <section class="panel" id="pw1" role="tabpanel">
+<div class="box">
+<h2>📝 第一步：填写我的战力面板（自动保存，实时出结果）</h2>
+<div class="fields">
+<label>区服时间<select id="pw-age"><option value="new">新区（开服半年内）</option><option value="old" selected>老区（开服半年以上）</option></select></label>
+<label>氪度档位<select id="pw-spend"><option value="f2p">零氪（纯白嫖）</option><option value="card" selected>月卡党（50元月卡）</option><option value="low">微氪（月卡 + 忍法帖）</option><option value="mid">中重氪（高V / 活动礼包）</option></select></label>
+<label>当前等级<input id="pw-lv" type="number" inputmode="numeric" value="110" min="1" max="150"></label>
+<label>总战力（万）<input id="pw-cp" type="number" inputmode="decimal" value="380" min="0" step="10"></label>
+<label>饰品抗魔值<input id="pw-am" type="number" inputmode="numeric" value="24000" min="0" step="500"></label>
+<label>勾玉平均等级<input id="pw-jade" type="number" inputmode="numeric" value="6" min="1" max="10"></label>
+<label>忍具进度（看图标有没有“究”字）<select id="pw-tool"><option value="0">蓝/紫过渡（还没齐6件橙忍具）</option><option value="1" selected>全橙散件（图标没写“究”字，战力约50–150万）</option><option value="2">成套“究”忍具（图标带“究”字，痛楚/瞬身等）</option><option value="3">高精炼“究”套装（高强化精炼，战力300万+）</option></select></label>
+<label>通灵兽进度<select id="pw-summon"><option value="0">前期（蓝蛇–蛤蟆吉）</option><option value="1" selected>中期（猿魔–鲨鱼）</option><option value="2">中后期（螃蟹–熊猫–乌鸦）</option><option value="3">高阶 / 基本满级</option></select></label>
+<label>神器进度（看解锁到哪一把+雕纹颜色）<select id="pw-artifact"><option value="0">前中期（还没解锁到牙 / 平目鲽）</option><option value="1" selected>正在升牙 / 平目鲽（飞雷神苦无等未全开）</option><option value="2">神器已全解锁，雕纹洗炼紫/橙/红中</option><option value="3">神器全满级，雕纹基本全红高洗炼</option></select></label>
+<label>装备进阶<select id="pw-equip"><option value="0">滞后当前等级 2 阶以上</option><option value="1" selected>滞后 1 阶</option><option value="2">基本跟上当前等级</option></select></label>
+</div>
+<details class="pw-adv">
+<summary>➕ 进阶体检项（选填：忍者星级、称号、秘卷、组织祈福；不填不影响评分）</summary>
+<div class="fields">
+<label>主力/收集忍者星级<select id="pw-adv-star"><option value="">暂不填（不参与评分）</option><option value="low">偏低（很少升星/收集少）</option><option value="mid">正常（免费忍者基本收集）</option><option value="high">较高（高招/活动星级较满）</option></select></label>
+<label>战力称号收集<select id="pw-adv-title"><option value="">暂不填（不参与评分）</option><option value="low">较少（活动称号经常漏）</option><option value="mid">正常（常规免费称号基本拿齐）</option><option value="high">较全（决斗/活动称号丰富）</option></select></label>
+<label>常用秘卷平均等级<select id="pw-adv-scroll"><option value="">暂不填（不参与评分）</option><option value="low">1–4 级（偏低）</option><option value="mid">5–7 级（正常）</option><option value="high">8 级以上（较高）</option></select></label>
+<label>组织活跃与祈福<select id="pw-adv-org"><option value="">暂不填（不参与评分）</option><option value="low">佛系 / 低活跃小组织</option><option value="mid">正常活跃（每周打天地要塞）</option><option value="high">高排名大组织（祈福/要塞拉满）</option></select></label>
+</div>
+</details>
+<p class="note" style="margin-top:8px">小提示：忍具图标没写“究”字就是普通橙散件；神器只要后面还有带锁未开启的（如飞雷神苦无），就选“正在升牙 / 平目鲽”。所有经验参考线<b>仅供参考，请以游戏内为准</b>。</p>
+</div>
+
+<div class="box">
+<h2>🩺 第二步：战力体检结果</h2>
 <div class="pw-hero">
 <div>
 <span class="pw-stage-tag" id="pw-stage-badge">成长期（90–129级）</span>
@@ -489,37 +517,12 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <span class="note">蓝线 = 你的当前进度 · 虚线 = 同级参考线</span>
 </div>
 </div>
+</div>
 
 <div class="box">
 <h2>🎯 Top 3 优先提升处方（按短板排序）</h2>
 <div class="rx-grid" id="pw-rx"></div>
 <div class="out" id="pw-adv-out" hidden></div>
-</div>
-
-<div class="box">
-<h2>📝 填写我的战力面板（自动保存）</h2>
-<div class="fields">
-<label>区服时间<select id="pw-age"><option value="new">新区（开服半年内）</option><option value="old" selected>老区（开服半年以上）</option></select></label>
-<label>氪度档位<select id="pw-spend"><option value="f2p">零氪（纯白嫖）</option><option value="card" selected>月卡党（50元月卡）</option><option value="low">微氪（月卡 + 忍法帖）</option><option value="mid">中重氪（高V / 活动礼包）</option></select></label>
-<label>当前等级<input id="pw-lv" type="number" inputmode="numeric" value="110" min="1" max="150"></label>
-<label>总战力（万）<input id="pw-cp" type="number" inputmode="decimal" value="380" min="0" step="10"></label>
-<label>饰品抗魔值<input id="pw-am" type="number" inputmode="numeric" value="24000" min="0" step="500"></label>
-<label>勾玉平均等级<input id="pw-jade" type="number" inputmode="numeric" value="6" min="1" max="10"></label>
-<label>忍具进度（看图标有没有“究”字）<select id="pw-tool"><option value="0">蓝/紫过渡（还没齐6件橙忍具）</option><option value="1" selected>全橙散件（图标没写“究”字，战力约50–150万）</option><option value="2">成套“究”忍具（图标带“究”字，痛楚/瞬身等）</option><option value="3">高精炼“究”套装（高强化精炼，战力300万+）</option></select></label>
-<label>通灵兽进度<select id="pw-summon"><option value="0">前期（蓝蛇–蛤蟆吉）</option><option value="1" selected>中期（猿魔–鲨鱼）</option><option value="2">中后期（螃蟹–熊猫–乌鸦）</option><option value="3">高阶 / 基本满级</option></select></label>
-<label>神器进度（看解锁到哪一把+雕纹颜色）<select id="pw-artifact"><option value="0">前中期（还没解锁到牙 / 平目鲽）</option><option value="1" selected>正在升牙 / 平目鲽（飞雷神苦无等未全开）</option><option value="2">神器已全解锁，雕纹洗炼紫/橙/红中</option><option value="3">神器全满级，雕纹基本全红高洗炼</option></select></label>
-<label>装备进阶<select id="pw-equip"><option value="0">滞后当前等级 2 阶以上</option><option value="1" selected>滞后 1 阶</option><option value="2">基本跟上当前等级</option></select></label>
-</div>
-<details class="pw-adv">
-<summary>➕ 进阶体检项（选填：忍者星级、称号、秘卷、组织祈福；不填不影响评分）</summary>
-<div class="fields">
-<label>主力/收集忍者星级<select id="pw-adv-star"><option value="">暂不填（不参与评分）</option><option value="low">偏低（很少升星/收集少）</option><option value="mid">正常（免费忍者基本收集）</option><option value="high">较高（高招/活动星级较满）</option></select></label>
-<label>战力称号收集<select id="pw-adv-title"><option value="">暂不填（不参与评分）</option><option value="low">较少（活动称号经常漏）</option><option value="mid">正常（常规免费称号基本拿齐）</option><option value="high">较全（决斗/活动称号丰富）</option></select></label>
-<label>常用秘卷平均等级<select id="pw-adv-scroll"><option value="">暂不填（不参与评分）</option><option value="low">1–4 级（偏低）</option><option value="mid">5–7 级（正常）</option><option value="high">8 级以上（较高）</option></select></label>
-<label>组织活跃与祈福<select id="pw-adv-org"><option value="">暂不填（不参与评分）</option><option value="low">佛系 / 低活跃小组织</option><option value="mid">正常活跃（每周打天地要塞）</option><option value="high">高排名大组织（祈福/要塞拉满）</option></select></label>
-</div>
-</details>
-<p class="note" style="margin-top:8px">小提示：忍具图标没写“究”字就是普通橙散件；神器只要后面还有带锁未开启的（如飞雷神苦无），就选“正在升牙 / 平目鲽”。所有经验参考线<b>仅供参考，请以游戏内为准</b>。</p>
 </div>
 
 <div class="box">
