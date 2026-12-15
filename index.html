@@ -393,13 +393,13 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <label>已有碎片<input id="hhave" type="number" value="0" min="0" max="100"></label>
 <label>每片金币<input id="hprice" type="hidden" value="680"><span class="fixed-value" id="hpriceTxt"></span></label>
 <label>现有金币（补往期用，留空=用上方现有金币）<input id="hcoupon" type="number" value="" placeholder="留空=共用上方现有金币" min="0"></label>
-<label>特权商店V等级<select id="hv"><option value="">V1–V6（限购数没查到）</option><option value="4">V7–V9</option><option value="6">V10–V12</option><option value="8">V13–V15</option></select></label>
+<label>特权商店V等级<select id="hv"><option value="2">V1–V5（每天2片）</option><option value="4">V6–V7（每天4片）</option><option value="5">V8–V9（每天5片）</option><option value="6" selected>V10（每天6片）</option><option value="7">V11（每天7片）</option><option value="8">V12（每天8片）</option><option value="10">V13（每天10片）</option><option value="12">V14（每天12片）</option><option value="16">V15（每天16片）</option></select></label>
 <label>每个忍者每天最多买几片<input id="hday" type="hidden" value="0"><span class="fixed-value" id="hdayTxt"></span></label>
 <label class="chk"><input id="hsuper" type="checkbox"> 已开超影服务（特权商店 8.5 折）</label>
 <label class="chk"><input id="hdirect" type="checkbox">加上月直购（要花钱）</label>
 <label>月直购每月能买几次<input id="hdt" type="hidden" value="1"><span class="fixed-value" id="hdtTxt"></span></label>
 </div><div class="out" id="hout"></div>
-<details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">特权商店卖往期高招忍者碎片，V1（充值6元）开启，V7后可自选。玩家都用金币买。每片价格按当前页面记录：A忍约420金币，S忍约680金币（S忍的价格来自2021年攻略），换等级时会自动带出，你可以按游戏里看到的价格改。每天有限购，V等级越高越多：V7–V9 每个忍者每天4片，V10–V12 每天6片，V13–V15 每天8片（玩家实测）。V1–V6 的限购我没查到，请在游戏里看一下，填到“每个忍者每天最多买几片”。特权商店有4个栏位，2个S忍、2个A忍，不能重复，所以同时补两个S忍，每个忍者各自按这个速度买。月直购：每次648元买25片S忍，或168元买10片A忍，忍者自选；每月能买几次我没查到，默认1次，请按游戏里的改。另外，改版后的价格会随当月购买次数、V等级和是否开超影变化，花之前请进游戏核对。</div></details></div></section>
+<details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">特权商店卖往期高招忍者碎片，V1（充值6元）开启，V7后可自选。玩家都用金币买。每片价格按当前页面记录：A忍约420金币，S忍约680金币（开超影8.5折后约357/578金币），换等级时会自动带出，你可以按游戏里看到的价格改。每日限购按玩家实测：V1–V5 每个忍者每天2片，V6–V10 从4片逐级递增到6片（V6–V7 4片、V8–V9 5片、V10 6片），V11 7片、V12 8片、V13 10片、V14 12片、V15 16片。特权商店有4个栏位，2个S忍、2个A忍，不能重复，所以同时补两个S忍，每个忍者各自按这个速度买。月直购：每次648元买25片S忍，或168元买10片A忍，忍者自选；每月能买几次默认1次。另外，改版后的价格会随当月购买次数、V等级和是否开超影变化，花之前请进游戏核对。</div></details></div></section>
 <section class="panel" id="p2" role="tabpanel" hidden><div class="box"><h2>本季忍法帖：大蛇丸「传说中的三忍」</h2>
 <div class="grid">
 <label>我现在的等级<input id="lv" type="number" value="112" min="1" max="220"></label>
@@ -838,7 +838,7 @@ function calc(){
   const known=num("hday")>0, perDay=known?num("hday"):Infinity, hp=discHp;
   const shopDays=r=>{if(r<=0)return 0;const need=r*hp-hcoin,g=need<=0?0:weekly>0?Math.ceil(need/(weekly/7)):Infinity;return Math.max(Math.ceil(r/perDay),g)};
   const hdays=shopDays(hl), dayLim=known?Math.ceil(hl/perDay):0;
-  let html=hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(hp)}金币${isSuper?`（超影8.5折，共省 <span class="ok">${f(savedSuper)}</span> 金币）`:""}，共 <b>${f(hc)}金币</b>。<br>`+(known?`限购：每个忍者每天最多买${perDay}片，光限购就要 <b>${dayLim}天</b>。`:"V1–V6 的每日限购我没查到，下面只按金币算。")+(hrest?`按可用 ${f(hcoin)} 金币算还差 ${f(hrest)}，${weekly>0?`每周攒 ${f(weekly)} 金币要 ${hdays}天`:"你现在没有金币收入"}。`:`现有金币（${f(hcoin)}）够了。`)+(hdays<Infinity?`<br>只用金币，大约要 <b>${hdays===1?"1天（今天就能拿齐）":`${hdays}天（约${Math.ceil(hdays/7)}周）`}</b>${hdays>1?"，谁慢听谁的":""}。`:"");
+  let html=hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(hp)}金币${isSuper?`（超影8.5折，共省 <span class="ok">${f(savedSuper)}</span> 金币）`:""}，共 <b>${f(hc)}金币</b>。<br>`+(known?`限购：每个忍者每天最多买${perDay}片，光限购就要 <b>${dayLim}天</b>。`:"请选上面的V等级。")+(hrest?`按可用 ${f(hcoin)} 金币算还差 ${f(hrest)}，${weekly>0?`每周攒 ${f(weekly)} 金币要 ${hdays}天`:"你现在没有金币收入"}。`:`现有金币（${f(hcoin)}）够了。`)+($("hcoupon").value==="0"&&num("gold")>0?`<br><small>💡 提示：你上方有 ${f(num("gold"))} 金币，把“现有金币（补往期用）”里的 0 删空即可自动共用。</small>`:"")+(hdays<Infinity?`<br>只用金币，大约要 <b>${hdays===1?"1天（今天就能拿齐）":`${hdays}天（约${Math.ceil(hdays/7)}周）`}</b>${hdays>1?"，谁慢听谁的":""}。`:"");
   if(hl>0&&$("hdirect").checked){
     const dm=hr==="S"?25:10, yuan=hr==="S"?648:168, times=1;
     let best=null;
@@ -850,7 +850,7 @@ function calc(){
 const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hcoupon","hday","hv","hdt","yneed","yprice","yrate","ypity","cbonus","anni"];
 const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>{if($(i))d.ids[i]=$(i).value});SAVE_CHK.forEach(i=>{if($(i))d.chk[i]=$(i).checked});localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
-function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
+function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});if($("hv")&&!$("hv").value)$("hv").value="2";SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
 restoreAll();
 
 
