@@ -302,6 +302,17 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 .part-banner h3{margin:0 0 5px;font:400 22px/1.2 var(--fun);color:#fff;text-shadow:0 2px 0 var(--ink)}
 .part-banner p{margin:0;font-size:13px;color:rgba(255,255,255,.9)}
 .part-arts{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.duel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.duel-card{background:var(--soft);border:2px solid var(--ink);border-radius:14px;padding:11px 13px;text-align:left;display:flex;flex-direction:column;gap:4px;transition:transform .12s}
+.duel-card:hover{transform:translateY(-2px);background:#fff4cc}
+.duel-card b{font:400 17px/1.25 var(--fun);color:var(--ink)}
+.duel-card small{font-size:12px;color:var(--mute);line-height:1.45}
+.duel-tag{display:inline-block;align-self:flex-start;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:700;background:var(--ink);color:#fff}
+.duel-tag.ban{background:#c22b2b}
+.duel-tag.hot{background:var(--orange)}
+.duel-tag.val{background:#0c7a49}
+.duel-bar{height:14px;border-radius:20px;border:2px solid var(--ink);background:#dce6ff;overflow:hidden;margin:8px 0}
+.duel-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--gold));transition:width .2s}
 .cd-card{background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px 14px;min-width:0}
 .cd-card.hot{background:#fff4cc}
 .cd-tag{display:inline-block;background:var(--ink);color:#fff;border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:700;margin-bottom:5px}
@@ -411,7 +422,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <div class="out" style="margin-top:12px;padding:10px 14px;font-size:13.5px">💡 <b>氪金性价比推荐：</b>长期玩建议优先开 <b>月卡</b>（50元/30天=500点券+4800金币，攒点券还能买忍法帖/点券忍者）；V7以上想补往期高招或快速清日常冲战力，推荐蹲大促半价（25元）开 <b>超影服务</b>（特权商店8.5折+拉面体力翻倍+丰饶+30%+一键扫荡）。</div></section>
 <div id="summary"></div>
 <p class="note" id="firstpay" style="margin:6px 4px"></p>
-<nav role="tablist"><button role="tab" data-t="p1" aria-selected="true">高招</button><button role="tab" data-t="p2" aria-selected="false">忍法帖</button><button role="tab" data-t="p3" aria-selected="false">每周金币</button><button role="tab" data-t="p4" aria-selected="false">钱花哪里</button></nav>
+<nav role="tablist"><button role="tab" data-t="p1" aria-selected="true">高招</button><button role="tab" data-t="p2" aria-selected="false">忍法帖</button><button role="tab" data-t="p3" aria-selected="false">每周金币</button><button role="tab" data-t="p4" aria-selected="false">钱花哪里</button><button role="tab" data-t="p5" aria-selected="false">决斗场</button></nav>
 <section class="panel" id="p1" role="tabpanel">
 <div class="part-banner gaozhao" aria-label="当期高招忍者海报">
   <div class="anni-info">
@@ -500,6 +511,23 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <tr><td>超影服务（V7+可开）</td><td>原价50元/30天（大促常半价25元）：特权商店8.5折 + 拉面体力翻倍 + 丰饶奖励+30% + 6项日常一键减负</td></tr></table></div>
 <ol><li>先充值点券，再用点券激活月卡或购买忍法帖；同一笔充值不用重复算。</li><li>长期玩优先月卡，点券攒着买忍法帖或点券忍者。</li><li>高招不充金币，只用攒的金币和招募券。</li><li>直购通灵通常98元，属于单独直购，不能用点券购买。</li><li><b>超影服务值不值？</b>它<b>不直接送金币</b>，但有三大隐藏价值：① <b>特权商店 8.5 折</b>（补满1个S忍直接省约10,200金币）；② <b>战力加速</b>（一乐拉面体力翻倍 + 丰饶之间铜币/声望/经验+30%）；③ <b>极速清日常</b>（装备材料一键补齐、秘境扫荡+1、小队突袭扫荡、叛忍自动攻打、集会所同时接9个任务、生存直传13关）。V7以上、想冲战力/补往期高招或没时间手动肝日常的玩家非常香，蹲周年庆/大促 <b>25元半价</b>开最划算（具体权益以游戏内为准）。</li><li><b>博闻录 / 周年特惠录值得买吗？</b>属于限时氪金手册，主要给忍界召集券、装扮（表情/头像框/替身）或战力材料，不送高招 S 忍；攒金玩家优先级低于月卡和忍法帖，按自己对装扮与材料的需求再决定。</li></ol>
 <div class="out"><strong>忍者党 vs 战力党区别：</strong>忍者党把攒来的金币全部留给高招首付（S忍100抽=16,800金币）；战力党则会把部分金币投入小队突袭3倍、买体力和材料活动。点顶部 <b>「⚔️ 战力党 · 体检与提升」</b> 可查看两种路线的详细对照与战力体检。</div></div></section>
+<section class="panel" id="p5" role="tabpanel" hidden>
+  <div class="box">
+    <h2>⚔️ 决斗场周胜打卡（本周 20 胜 = 600 金币）</h2>
+    <div class="grid" style="align-items:end">
+      <label>本周已赢场数（0–20）<input id="duelWins" type="number" inputmode="numeric" value="0" min="0" max="20"></label>
+      <label>当前段位（仅记录）<select id="duelRank"><option value="超影">超影</option><option value="影级" selected>影级</option><option value="暗部">暗部</option><option value="上忍及以下">上忍及以下</option></select></label>
+    </div>
+    <div class="duel-bar"><i id="duelBarFill" style="width:0%"></i></div>
+    <div class="out" id="duelWinOut" style="margin-top:8px"></div>
+  </div>
+  <div class="box">
+    <h2>🏆 近期高段位决斗场参考榜（2026年11–12月环境）</h2>
+    <p class="note" style="margin:0 0 8px">点任意忍者卡片可直接跳转到上方图鉴查看技能与获取方式；所有数据均已自动同步到图鉴详情。</p>
+    <div class="duel-grid" id="duelGrid"></div>
+    <details class="rules" style="margin-top:12px"><summary>查看数据来源与个人战绩查询方法</summary><div class="note">1. 腾讯未向外部网页开放决斗场实时 API，本页榜单基于 2026年11–12月高段位（暗部/影级/超影）公开数据整理，非实时全服统计；精确胜率/Ban率请以官方每月初《李姓分析》公告及游戏内为准。<br>2. <b>查个人真实战绩：</b>可前往微信「火影忍者手游」官方公众号/小程序的绑定角色战绩服务，查看自己近 30 天各忍者的真实胜率与对局记录。</div></details>
+  </div>
+</section>
 </div>
 <div id="app-power" hidden>
 <section class="panel pbar">
@@ -739,6 +767,18 @@ const SEASON_CFG={
   curS:"鼬「晓·朱」", nextS:"鸣人「阳之力」", sRotateDate:"2027-01-08",
   bpNinja:"大蛇丸「传说中的三忍」", bpEndDate:"2027-01-18", bpStartYm:"2026-09", bpWeeks:16
 };
+// 决斗场近期高段位参考数据（每月随《李姓分析》更新一次）
+const DUEL_META=[
+  {full:"宇智波带土「十尾人柱力」",tag:"ban",badge:"Ban位/T0 焦点",jump:"十尾带土",desc:"超影/影级首抢与常驻Ban位；求道玉+虚化+大范围Y轴压制，容错率极高。"},
+  {full:"宇智波斑「神驹佑将」",tag:"ban",badge:"Ban位/高上限",jump:"宇智波斑「神驹佑将」",desc:"忍法帖S忍，普攻派生+4豆无双霸体状态，超影局压制力极强。"},
+  {full:"神秘面具男",tag:"hot",badge:"常青热门/高胜率",jump:"虎皮",desc:"常年活跃在高端局，胜率与出场率稳定在前列；常用秘卷：解术·散。"},
+  {full:"宇智波佐助「须佐能乎」",tag:"hot",badge:"全段位高出场",jump:"宇智波佐助「须佐能乎」",desc:"近期超影出场率回暖，黑炎远程消耗+须佐霸体下限稳、上限高。"},
+  {full:"波风水门「九喇嘛连结」",tag:"hot",badge:"高机动T0梯队",jump:"金水门",desc:"起手与反手拉扯能力顶尖，高端局胜率与登场率表现亮眼。"},
+  {full:"宇智波斑「秽土转生」",tag:"hot",badge:"高端局常客",jump:"死斑",desc:"须佐斩击与大范围起手稳定，影级/超影局出场率常年稳居前列。"},
+  {full:"佩恩「天道」",tag:"val",badge:"稳健高胜率",jump:"天道佩恩",desc:"超影分段胜率表现稳定，霸体+高爆发容错不错，老牌玩家上分利器。"},
+  {full:"宇智波鼬「晓·朱」",tag:"val",badge:"当期高招S",jump:"晓·朱",desc:"2026年9月上架当期高招S忍，目前仍可通过高级招募稳定攒取。"}
+];
+const DUEL_MAP=Object.fromEntries(DUEL_META.map(d=>[d.full,d]));
 const TIERS=[["V0–V4",0],["V5–V9",100],["V10–V14",1000],["V15",20000]];
 const REB={S:[25,28,33,38],A:[10,11,13,15]};
 const INCOME=[["每日活跃宝箱",420,"60×7",true],["决斗场每日首胜",210,"30×7",true],["每日分享",70,"10×7",true],["决斗场周胜20场",600,"",true],["每周签到",180,"",true],["组织：天地+要塞",400,"保底200+200",true],["忍法帖里的金币",0,"自己填"]];
@@ -924,7 +964,7 @@ function calc(){
   }
   $("hout").innerHTML=html;
 }
-const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni"];
+const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni","duelWins","duelRank"];
 const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>{if($(i))d.ids[i]=$(i).value});SAVE_CHK.forEach(i=>{if($(i))d.chk[i]=$(i).checked});localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
 function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;const leg={0:"v1",1:"v6",2:"v10",3:"v15"};if(d.ids&&leg[d.ids.vip])d.ids.vip=leg[d.ids.vip];SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
@@ -1272,7 +1312,7 @@ ${x.alias?`<dt>外号</dt><dd>${x.alias.split(" ").join("、")}</dd>
 `:""}${x.type==="b"?"":`<dt>上架时间</dt><dd>${upDate(x)}</dd>
 <dt>下架时间</dt><dd>${endDate(x)}</dd>
 `}<dt>获得方式</dt><dd>${TYPE[x.type]}${x.price?`（${x.price}点券）`:""}</dd>
-<dt>怎么拿</dt><dd>${own?'<span class="ok">你已经拥有，不用再花资源。</span>':howTo(x,have)+(x.note?"<br>"+x.note:"")}</dd>${back(x)?`<dt>返场记录</dt><dd>${back(x).rec}</dd><dt>返场预测</dt><dd>${back(x).guess}<br>（按以往时间猜的，不是官方消息）</dd>`:""}</dl>
+<dt>怎么拿</dt><dd>${own?'<span class="ok">你已经拥有，不用再花资源。</span>':howTo(x,have)+(x.note?"<br>"+x.note:"")}</dd>${DUEL_MAP[x.full]?`<dt>决斗场参考</dt><dd><b>${DUEL_MAP[x.full].badge}</b>：${DUEL_MAP[x.full].desc}</dd>`:""}${back(x)?`<dt>返场记录</dt><dd>${back(x).rec}</dd><dt>返场预测</dt><dd>${back(x).guess}<br>（按以往时间猜的，不是官方消息）</dd>`:""}</dl>
 ${skSlot(x)}${own||x.type==="b"?"":`<p><button type="button" data-calc="${i}" style="border:2px solid var(--ink);border-radius:20px;padding:6px 14px">带到下面的计算器 ↓</button></p>`}<div class="own2"><button data-i="${i}" data-o="1" aria-pressed="${own}">已拥有</button><button data-i="${i}" data-o="0" aria-pressed="${!own}">还没有</button>${own||!fullOf(x)?"":`<label>已有碎片 <input type="number" min="0" data-h="${i}" value="${have}"></label><input type="range" min="0" max="${fullOf(x)}" value="${have}" data-r="${i}" aria-label="拖动设置碎片数"><span class="of">共${fullOf(x)}片</span>`}</div></article>`;loadSkills(x)
 }
 let SK=null,_skS=null,_skReq=null,_skLoading=null;
@@ -1351,6 +1391,16 @@ $("hits").addEventListener("change",e=>{const i=e.target.dataset.h??e.target.dat
 function syncP(){const on=$("card").checked;$("presets").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.p==="1")===on)))}
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("card").checked=b.dataset.p==="1";syncP();document.dispatchEvent(new Event("input"))});
 syncP();
+// ---- 决斗场周胜打卡 & 榜单渲染
+function renderDuel(){
+  const w=Math.min(20,Math.max(0,Math.round(num("duelWins")))), rank=$("duelRank")?$("duelRank").value:"影级";
+  if($("duelBarFill"))$("duelBarFill").style.width=(w/20*100)+"%";
+  if($("duelWinOut"))$("duelWinOut").innerHTML=w>=20?`<span class="ok">✅ 本周 20 胜已拿满（600 金币到手），当前段位：${rank}。</span>`:`本周已赢 <b>${w} / 20</b> 场，还差 <b>${20-w}</b> 场拿满每周 <b>600 金币</b>（当前段位：${rank}）。`;
+}
+if($("duelGrid"))$("duelGrid").innerHTML=DUEL_META.map(d=>`<button type="button" class="duel-card" data-jump="${d.jump}"><span class="duel-tag ${d.tag}">${d.badge}</span><b>${d.full}</b><small>${d.desc}</small></button>`).join("");
+$("duelWins").addEventListener("input",()=>{saveAll();renderDuel()});
+$("duelRank").addEventListener("change",()=>{saveAll();renderDuel()});
+renderDuel();
 // ---- 图鉴 -> 计算器
 function toCalc(i){
   const x=DB[i], have=prog(x).have, tab=t=>document.querySelector('[data-t="'+t+'"]').click(), setv=(id,v)=>{$(id).value=v}, go=id=>{document.dispatchEvent(new Event("input"));$(id).scrollIntoView({behavior:"smooth",block:"center"})};
