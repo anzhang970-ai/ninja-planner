@@ -733,6 +733,12 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <p class="note" style="margin:10px 0 0;text-align:center">表单在新页面打开，填完回来继续用就行</p></dialog>
 <script>
 const $=id=>document.getElementById(id), num=id=>Math.max(0,+$(id).value||0);
+const fmtDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+// ==================== 版本日程统一配置（每次版本更新只改这里） ====================
+const SEASON_CFG={
+  curS:"鼬「晓·朱」", nextS:"鸣人「阳之力」", sRotateDate:"2027-01-08",
+  bpNinja:"大蛇丸「传说中的三忍」", bpEndDate:"2027-01-18", bpStartYm:"2026-09", bpWeeks:16
+};
 const TIERS=[["V0–V4",0],["V5–V9",100],["V10–V14",1000],["V15",20000]];
 const REB={S:[25,28,33,38],A:[10,11,13,15]};
 const INCOME=[["每日活跃宝箱",420,"60×7",true],["决斗场每日首胜",210,"30×7",true],["每日分享",70,"10×7",true],["决斗场周胜20场",600,"",true],["每周签到",180,"",true],["组织：天地+要塞",400,"保底200+200",true],["忍法帖里的金币",0,"自己填"]];
@@ -925,8 +931,9 @@ function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")
 restoreAll();
 
 
-document.addEventListener("input",()=>{saveAll();calc()});
-document.addEventListener("change",()=>{saveAll();calc()});
+const onInputChange=()=>{saveAll();calc();if(typeof syncP==="function")syncP()};
+document.addEventListener("input",onInputChange);
+document.addEventListener("change",onInputChange);
 calc();
 
 
@@ -1330,20 +1337,20 @@ $("list").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const x=
 $("hits").addEventListener("click",e=>{const sk=e.target.closest("[data-st],[data-sf],[data-skv]");if(sk){if(sk.dataset.st!==undefined){_skS.f=0;_skS.t=+sk.dataset.st;skRender(_skS.id)}else if(sk.dataset.sf!==undefined){_skS.f=+sk.dataset.sf;skRender(_skS.id)}else{const n=sk.nextElementSibling;if(n&&n.className==="skvnote")n.remove();sk.outerHTML=`<div class="skvidbox"><iframe src="https://v.qq.com/txp/iframe/player.html?vid=${sk.dataset.skv}&autoplay=true" allowfullscreen scrolling="no" frameborder="0"></iframe></div>`}return}const cb=e.target.closest("[data-calc]");if(cb){toCalc(+cb.dataset.calc);return}if(e.target.closest("[data-close]")){picked=null;card(null);return}const b=e.target.closest("[data-o]");if(!b)return;const k=DB[b.dataset.i].full;save[k]={...save[k],own:b.dataset.o==="1"};keep();grid();card(+b.dataset.i)});
 $("hits").addEventListener("input",e=>{const i=e.target.dataset.r;if(i===undefined)return;const x=DB[i];save[x.full]={...save[x.full],have:+e.target.value};keep();e.target.parentNode.querySelector("[data-h]").value=e.target.value;const t=$("list").querySelector(`[data-n="${i}"]`);if(t)paint(t,x)});
 $("hits").addEventListener("change",e=>{const i=e.target.dataset.h??e.target.dataset.r;if(i===undefined)return;const k=DB[i].full;save[k]={...save[k],have:Math.max(0,Math.min(fullOf(DB[i]),Math.round(+e.target.value)||0))};keep();grid();card(+i)});
-(function(){const o=$("old");DB.filter(x=>x.type==="r"&&x.rank==="S"&&x.date.slice(0,7)<"2026-09").sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>{const e=document.createElement("option");e.value=x.full;e.textContent=x.date.slice(0,7).replace("-","年")+"月 "+x.full;e.dataset.d=x.date.slice(0,7);o.appendChild(e)});try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(d&&d.ids&&d.ids.old)o.value=d.ids.old}catch(e){}if(o.selectedIndex<0)o.selectedIndex=0;calc()})();
+(function(){const o=$("old");DB.filter(x=>x.type==="r"&&x.rank==="S"&&x.date.slice(0,7)<SEASON_CFG.bpStartYm).sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>{const e=document.createElement("option");e.value=x.full;e.textContent=x.date.slice(0,7).replace("-","年")+"月 "+x.full;e.dataset.d=x.date.slice(0,7);o.appendChild(e)});try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(d&&d.ids&&d.ids.old)o.value=d.ids.old}catch(e){}if(o.selectedIndex<0)o.selectedIndex=0;calc()})();
 // ---- 动态日期、本季剩余周数
 (function(){
-  const now=new Date(), z=n=>String(n).padStart(2,"0");
-  $("today").textContent=`${now.getFullYear()}-${z(now.getMonth()+1)}-${z(now.getDate())}`;
-  const W=7*864e5; let end=new Date("2027-01-18T05:00:00+08:00").getTime(); while(now.getTime()>=end)end+=16*W;
+  const now=new Date();
+  $("today").textContent=fmtDate(now);
+  const W=7*864e5; let end=new Date(SEASON_CFG.bpEndDate+"T05:00:00+08:00").getTime(); while(now.getTime()>=end)end+=SEASON_CFG.bpWeeks*W;
   const days=Math.max(0,Math.ceil((end-now.getTime())/864e5));
   const left=Math.max(0,Math.round((end-now.getTime())/W)); $("left").value=left;
-  $("leftTxt").textContent=days>0?`还有 ${days} 天结束（约 ${left} 周，预计 2027-01-18 05:00）`:"本季已结束";
+  $("leftTxt").textContent=days>0?`还有 ${days} 天结束（约 ${left} 周，预计 ${SEASON_CFG.bpEndDate} 05:00）`:"本季已结束";
 })();
 // ---- 每周金币一键预设：只用页面里已有的数字
 function syncP(){const on=$("card").checked;$("presets").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.p==="1")===on)))}
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("card").checked=b.dataset.p==="1";syncP();document.dispatchEvent(new Event("input"))});
-document.addEventListener("input",syncP);document.addEventListener("change",syncP);syncP();
+syncP();
 // ---- 图鉴 -> 计算器
 function toCalc(i){
   const x=DB[i], have=prog(x).have, tab=t=>document.querySelector('[data-t="'+t+'"]').click(), setv=(id,v)=>{$(id).value=v}, go=id=>{document.dispatchEvent(new Event("input"));$(id).scrollIntoView({behavior:"smooth",block:"center"})};
@@ -1363,9 +1370,9 @@ show(view);
 
 // ==================== 战力党 / 战力体检与提升系统 ====================
 (function(){
-  const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+  const todayStr=()=>fmtDate(new Date());
   const PW_IDS=["pw-age","pw-spend","pw-lv","pw-cp","pw-am","pw-jade","pw-tool","pw-summon","pw-artifact","pw-equip","pw-adv-star","pw-adv-title","pw-adv-scroll","pw-adv-org","pw-gold","pw-charm","pw-stone","jd-cur","jd-tgt","jd-slots","jd-wk","ch-cur","ch-tgt","ch-have","tr-set","pw-nick","pw-srv"];
-  let pwState={app:"ninja",route:"power",pt:"pw1",gf:"all",chkDate:todayStr(),chk:{},vals:{},wish:{},sets:{},p3:{team3:false,stam3:false}};
+  let pwState={app:"ninja",route:"power",pt:"pw1",gf:"all",chkDate:todayStr(),chk:{},vals:{},sets:{},p3:{team3:false,stam3:false}};
   try{
     const saved=JSON.parse(localStorage.getItem("ninjaPower")||"null");
     if(saved) pwState=Object.assign(pwState,saved);
@@ -1777,11 +1784,11 @@ show(view);
 
   // ---- 高招下架 / 忍法帖 / 决斗场赛季 实时倒计时卡片
   function renderCountdown(){
-    const now=new Date(), dayMs=864e5, z=n=>String(n).padStart(2,"0");
-    if($("today"))$("today").textContent=`${now.getFullYear()}-${z(now.getMonth()+1)}-${z(now.getDate())}`;
+    const now=new Date(), dayMs=864e5;
+    if($("today"))$("today").textContent=fmtDate(now);
     const diffDays=ts=>Math.max(0,Math.ceil((ts-now.getTime())/dayMs));
-    const sTarget=new Date("2027-01-08T05:00:00+08:00").getTime();
-    const bpTarget=new Date("2027-01-18T05:00:00+08:00").getTime();
+    const sTarget=new Date(SEASON_CFG.sRotateDate+"T05:00:00+08:00").getTime();
+    const bpTarget=new Date(SEASON_CFG.bpEndDate+"T05:00:00+08:00").getTime();
     let seasonEnd=new Date(now.getFullYear(),now.getMonth()+1,1,5,0,0).getTime();
     let sYear=now.getFullYear(), sMonth=now.getMonth()+1;
     if(now.getDate()===1&&now.getHours()<5){
@@ -1791,8 +1798,8 @@ show(view);
     }
     const sDays=diffDays(sTarget), bpDays=diffDays(bpTarget), seasonDays=diffDays(seasonEnd);
     $("cd-bar").innerHTML=`
-      <div class="cd-card hot"><span class="cd-tag">🔥 高招下架 / 新S上架</span><b>鼬「晓·朱」→ 鸣人「阳之力」</b><span>${sDays>0?`还有 ${sDays} 天下架轮换（预计 2027-01-08，以官方公告为准）`:"已到预计轮换时间，请以游戏内公告为准"}</span></div>
-      <div class="cd-card"><span class="cd-tag">📜 本季忍法帖结束</span><b>大蛇丸「传说中的三忍」</b><span>${bpDays>0?`还有 ${bpDays} 天结束（2027-01-18 05:00，约 ${Math.max(1,Math.round(bpDays/7))} 周）`:"本季忍法帖已结束"}</span></div>
+      <div class="cd-card hot"><span class="cd-tag">🔥 高招下架 / 新S上架</span><b>${SEASON_CFG.curS} → ${SEASON_CFG.nextS}</b><span>${sDays>0?`还有 ${sDays} 天下架轮换（预计 ${SEASON_CFG.sRotateDate}，以官方公告为准）`:"已到预计轮换时间，请以游戏内公告为准"}</span></div>
+      <div class="cd-card"><span class="cd-tag">📜 本季忍法帖结束</span><b>${SEASON_CFG.bpNinja}</b><span>${bpDays>0?`还有 ${bpDays} 天结束（${SEASON_CFG.bpEndDate} 05:00，约 ${Math.max(1,Math.round(bpDays/7))} 周）`:"本季忍法帖已结束"}</span></div>
       <div class="cd-card"><span class="cd-tag">⚔️ 决斗场赛季结束</span><b>${sYear}年${sMonth}月赛季</b><span>${seasonDays>0?`还有 ${seasonDays} 天结束（月末结算，次月1日 05:00 重置）`:"今日 05:00 已重置新赛季"}</span></div>
     `;
   }
