@@ -9,6 +9,7 @@
 <style>
 :root{--sky:#2456c7;--ink:#152248;--paper:#fff;--soft:#eef3ff;--mute:#5b668a;--orange:#ff8a14;--gold:#ffcb2e;--leaf:#22b573;--fun:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;color:var(--ink);font:15px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:var(--sky) radial-gradient(rgba(255,255,255,.13) 2px,transparent 2.5px) 0 0/22px 22px}
 .wrap{max-width:1040px;margin:0 auto;padding:20px 16px 40px}
 header{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:16px}
@@ -56,6 +57,8 @@ table{width:100%;border-collapse:separate;border-spacing:0 5px;font-variant-nume
 th{white-space:nowrap;font-weight:400;font-size:13px;color:var(--mute);text-align:right;padding:0 10px}
 td{background:var(--soft);padding:8px 10px;text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left;border-radius:10px 0 0 10px}td:last-child{border-radius:0 10px 10px 0}
+#p4 td{white-space:normal;text-align:left;line-height:1.55}
+#p4 td:first-child{white-space:nowrap;font-weight:700;width:1%}
 tr.best td{background:#ffe38a;font-weight:700}
 td input{width:90px;margin:0 0 0 auto;background:#fff;text-align:right}
 .note,small{font-size:13px;color:var(--mute)}
@@ -283,13 +286,6 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 .cd-card.hot .cd-tag{background:var(--orange)}
 .cd-card b{display:block;font:400 19px/1.2 var(--fun);color:var(--ink)}
 .cd-card span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
-.wish-box{margin-top:20px;padding:18px 22px}
-.wish-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
-.wish-item{background:var(--soft);border:2px solid var(--ink);border-radius:16px;padding:12px}
-.wish-item h3{margin:0 0 8px;font:400 18px var(--fun);display:flex;justify-content:space-between;align-items:center}
-.wish-res{margin-top:12px;display:grid;gap:8px}
-.wish-step{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:2px solid var(--ink);background:#eefbf3}
-.wish-step.short{background:#fff2f2;border-color:#e5484d}
 .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tool-card{border:2.5px solid var(--ink);border-radius:18px;padding:16px;background:#fff}
 .tool-card h3{margin:0 0 10px;font:400 21px var(--fun)}
@@ -306,7 +302,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 .shop-card h4{margin:0 0 6px;font:400 19px var(--fun)}
 .shop-card p{margin:0;font-size:13px;line-height:1.55}
 @media(max-width:760px){
-  .mode-bar,.cd-bar,.wish-grid,.tool-grid,.shop-grid{grid-template-columns:1fr}
+  .mode-bar,.cd-bar,.tool-grid,.shop-grid{grid-template-columns:1fr}
   .pw-hero,.rx-grid,.stage-grid,.guide-grid,.pit-grid{grid-template-columns:1fr}
   .pw-kpis{grid-template-columns:1fr 1fr 1fr}
   .pbar .switch{min-width:0;width:100%}
@@ -364,28 +360,6 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <label class="chk" id="t_anni" hidden><input id="useAnni" type="checkbox">计入今年周年庆送3000限时点券（限特定忍者）</label>
 </div>
 <div class="out" style="margin-top:12px;padding:10px 14px;font-size:13.5px">💡 <b>氪金性价比推荐：</b>长期玩建议优先开 <b>月卡</b>（50元/30天=500点券+4800金币，攒点券还能买忍法帖/点券忍者）；V7以上想补往期高招或快速清日常冲战力，推荐蹲大促半价（25元）开 <b>超影服务</b>（特权商店8.5折+拉面体力翻倍+丰饶+30%+一键扫荡）。</div></section>
-<section class="panel wish-box">
-<h2>🎯 连续攒金心愿单（串算 2–3 个目标）</h2>
-<p class="note" style="margin:0 0 8px">自动读取你上面的“现有金币”和“每周进账”，按时间顺序逐个扣除，帮你看抽完第一个后下一个会不会断首付。</p>
-<div class="wish-grid" id="wish-inputs">
-<div class="wish-item"><h3>目标 1 <span class="tag">近期</span></h3>
-<label>目标名称<input id="w1-name" type="text" value="1月高招S 阳之力鸣人"></label>
-<label>预计花费金币<input id="w1-cost" type="number" value="16800" min="0" step="500"></label>
-<label>距今几周后<input id="w1-wk" type="number" value="4" min="0" max="52"></label>
-</div>
-<div class="wish-item"><h3>目标 2 <span class="tag">中期</span></h3>
-<label>目标名称<input id="w2-name" type="text" value="3月高招A（首付50抽）"></label>
-<label>预计花费金币<input id="w2-cost" type="number" value="8400" min="0" step="500"></label>
-<label>距今几周后<input id="w2-wk" type="number" value="12" min="0" max="52"></label>
-</div>
-<div class="wish-item"><h3>目标 3 <span class="tag">远期</span></h3>
-<label>目标名称<input id="w3-name" type="text" value="5月高招S（首付100抽）"></label>
-<label>预计花费金币<input id="w3-cost" type="number" value="16800" min="0" step="500"></label>
-<label>距今几周后<input id="w3-wk" type="number" value="20" min="0" max="52"></label>
-</div>
-</div>
-<div class="wish-res" id="wish-res"></div>
-</section>
 <div id="summary"></div>
 <p class="note" id="firstpay" style="margin:6px 4px"></p>
 <nav role="tablist"><button role="tab" data-t="p1" aria-selected="true">高招</button><button role="tab" data-t="p2" aria-selected="false">忍法帖</button><button role="tab" data-t="p3" aria-selected="false">每周金币</button><button role="tab" data-t="p4" aria-selected="false">钱花哪里</button></nav>
@@ -396,7 +370,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <label>忍者等级<select id="hrank"><option value="S">S忍</option><option value="A">A忍</option></select></label>
 <label>已有碎片<input id="hhave" type="number" value="0" min="0" max="100"></label>
 <label>每片金币<input id="hprice" type="hidden" value="680"><span class="fixed-value" id="hpriceTxt"></span></label>
-<label>现有金币（补往期用，留空=用上方现有金币）<input id="hcoupon" type="number" value="" placeholder="留空=共用上方现有金币" min="0"></label>
+<label>现有金币（同步上方）<span class="fixed-value" id="hgoldSyncTxt"></span></label>
 <label>特权商店V等级（同步上方）<span class="fixed-value" id="hvSyncTxt"></span></label>
 <label>每个忍者每天最多买几片<input id="hday" type="hidden" value="6"><span class="fixed-value" id="hdayTxt"></span></label>
 <label class="chk"><input id="hsuper" type="checkbox"> 已开超影服务（特权商店 8.5 折）</label>
@@ -856,11 +830,12 @@ function calc(){
   $("hprice").value=discHp; $("hpriceTxt").textContent=isSuper?`${discHp} 金币（原价${baseHp}，超影8.5折）`:`${baseHp} 金币`;
   if($("hvSyncTxt"))$("hvSyncTxt").textContent=vipInfo.lab+"（在上方“我的账号”改）";
   $("hday").value=vipInfo.lim; $("hdayTxt").textContent=vipInfo.lim?vipInfo.lim+" 片":"未开启（需V1）"; $("hdt").value=1; $("hdtTxt").textContent="1 次（暂按页面记录）";
-  const hl=Math.max(0,(hr==="S"?100:40)-num("hhave")), hc=hl*discHp, savedSuper=isSuper?hl*(baseHp-discHp):0, hcoin=$("hcoupon").value===""?num("gold"):num("hcoupon"), hrest=Math.max(0,hc-hcoin);
+  const hl=Math.max(0,(hr==="S"?100:40)-num("hhave")), hc=hl*discHp, savedSuper=isSuper?hl*(baseHp-discHp):0, hcoin=num("gold"), hrest=Math.max(0,hc-hcoin);
+  if($("hgoldSyncTxt"))$("hgoldSyncTxt").textContent=f(hcoin)+" 金币（在上方“我的账号”改）";
   const known=vipInfo.lim>0, perDay=known?vipInfo.lim:Infinity, hp=discHp;
   const shopDays=r=>{if(r<=0)return 0;const need=r*hp-hcoin,g=need<=0?0:weekly>0?Math.ceil(need/(weekly/7)):Infinity;return Math.max(Math.ceil(r/perDay),g)};
   const hdays=shopDays(hl), dayLim=known?Math.ceil(hl/perDay):0;
-  let html=!known?`当前为 <b>V0</b>，特权商店需要累计充值 6 元达到 <b>V1</b> 开启（可在上方「我的账号」切换你的V档）。`:hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(hp)}金币${isSuper?`（超影8.5折，共省 <span class="ok">${f(savedSuper)}</span> 金币）`:""}，共 <b>${f(hc)}金币</b>。<br>`+`限购（${vipInfo.lab}）：每个忍者每天最多买${perDay}片，光限购就要 <b>${dayLim}天</b>。`+(hrest?`按可用 ${f(hcoin)} 金币算还差 ${f(hrest)}，${weekly>0?`每周攒 ${f(weekly)} 金币要 ${hdays}天`:"你现在没有金币收入"}。`:`现有金币（${f(hcoin)}）够了。`)+($("hcoupon").value==="0"&&num("gold")>0?`<br><small>💡 提示：你上方有 ${f(num("gold"))} 金币，把“现有金币（补往期用）”里的 0 删空即可自动共用。</small>`:"")+(hdays<Infinity?`<br>只用金币，大约要 <b>${hdays===1?"1天（今天就能拿齐）":`${hdays}天（约${Math.ceil(hdays/7)}周）`}</b>${hdays>1?"，谁慢听谁的":""}。`:"");
+  let html=!known?`当前为 <b>V0</b>，特权商店需要累计充值 6 元达到 <b>V1</b> 开启（可在上方「我的账号」切换你的V档）。`:hl===0?'<span class="ok">已经集齐。</span>':`还差 <b>${hl}片</b>，按每片${f(hp)}金币${isSuper?`（超影8.5折，共省 <span class="ok">${f(savedSuper)}</span> 金币）`:""}，共 <b>${f(hc)}金币</b>。<br>`+`限购（${vipInfo.lab}）：每个忍者每天最多买${perDay}片，光限购就要 <b>${dayLim}天</b>。`+(hrest?`按可用 ${f(hcoin)} 金币算还差 ${f(hrest)}，${weekly>0?`每周攒 ${f(weekly)} 金币要 ${hdays}天`:"你现在没有金币收入"}。`:`现有金币（${f(hcoin)}）够了。`)+(hdays<Infinity?`<br>只用金币，大约要 <b>${hdays===1?"1天（今天就能拿齐）":`${hdays}天（约${Math.ceil(hdays/7)}周）`}</b>${hdays>1?"，谁慢听谁的":""}。`:"");
   if(hl>0&&$("hdirect").checked){
     const dm=hr==="S"?25:10, yuan=hr==="S"?648:168, times=1;
     let best=null;
@@ -869,7 +844,7 @@ function calc(){
   }
   $("hout").innerHTML=html;
 }
-const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hcoupon","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni"];
+const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni"];
 const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>{if($(i))d.ids[i]=$(i).value});SAVE_CHK.forEach(i=>{if($(i))d.chk[i]=$(i).checked});localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
 function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;const leg={0:"v1",1:"v6",2:"v10",3:"v15"};if(d.ids&&leg[d.ids.vip])d.ids.vip=leg[d.ids.vip];SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
@@ -1284,9 +1259,10 @@ $("hits").addEventListener("change",e=>{const i=e.target.dataset.h??e.target.dat
 (function(){
   const now=new Date(), z=n=>String(n).padStart(2,"0");
   $("today").textContent=`${now.getFullYear()}-${z(now.getMonth()+1)}-${z(now.getDate())}`;
-  const W=7*864e5; let st=new Date("2026-09-28T05:00:00+08:00").getTime(); while(now.getTime()>=st+16*W)st+=16*W;
-  const left=Math.max(0,Math.round((st+16*W-now.getTime())/W)); $("left").value=left;
-  $("leftTxt").textContent=`约${left}周（按本季从 2026-09-28 起共16周推算）`;
+  const W=7*864e5; let end=new Date("2027-01-18T05:00:00+08:00").getTime(); while(now.getTime()>=end)end+=16*W;
+  const days=Math.max(0,Math.ceil((end-now.getTime())/864e5));
+  const left=Math.max(0,Math.round((end-now.getTime())/W)); $("left").value=left;
+  $("leftTxt").textContent=days>0?`还有 ${days} 天结束（约 ${left} 周，预计 2027-01-18 05:00）`:"本季已结束";
 })();
 // ---- 每周金币一键预设：只用页面里已有的数字
 function syncP(){const on=$("card").checked;$("presets").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.p==="1")===on)))}
@@ -1313,7 +1289,6 @@ show(view);
 (function(){
   const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
   const PW_IDS=["pw-age","pw-spend","pw-lv","pw-cp","pw-am","pw-jade","pw-tool","pw-summon","pw-artifact","pw-equip","pw-adv-star","pw-adv-title","pw-adv-scroll","pw-adv-org","pw-gold","pw-charm","pw-stone","jd-cur","jd-tgt","jd-slots","jd-wk","ch-cur","ch-tgt","ch-have","tr-set","pw-nick","pw-srv"];
-  const WISH_IDS=["w1-name","w1-cost","w1-wk","w2-name","w2-cost","w2-wk","w3-name","w3-cost","w3-wk"];
   let pwState={app:"ninja",route:"power",pt:"pw1",gf:"all",chkDate:todayStr(),chk:{},vals:{},wish:{},sets:{},p3:{team3:false,stam3:false}};
   try{
     const saved=JSON.parse(localStorage.getItem("ninjaPower")||"null");
@@ -1323,12 +1298,10 @@ show(view);
 
   const savePw=()=>{
     PW_IDS.forEach(id=>{const el=$(id);if(el)pwState.vals[id]=el.value});
-    WISH_IDS.forEach(id=>{const el=$(id);if(el)pwState.wish[id]=el.value});
     if($("p3-team3")&&$("p3-stam3")) pwState.p3={team3:$("p3-team3").checked,stam3:$("p3-stam3").checked};
     try{localStorage.setItem("ninjaPower",JSON.stringify(pwState))}catch(e){}
   };
   PW_IDS.forEach(id=>{if(pwState.vals&&pwState.vals[id]!==undefined&&$(id))$(id).value=pwState.vals[id]});
-  WISH_IDS.forEach(id=>{if(pwState.wish&&pwState.wish[id]!==undefined&&$(id))$(id).value=pwState.wish[id]});
   if(!pwState.sets)pwState.sets={};
   if(!pwState.p3)pwState.p3={team3:false,stam3:false};
   if($("p3-team3"))$("p3-team3").checked=!!pwState.p3.team3;
@@ -1726,48 +1699,27 @@ show(view);
     renderTools();
   }
 
-  // ---- 高招 & 返场倒计时卡片
+  // ---- 高招下架 / 忍法帖 / 决斗场赛季 实时倒计时卡片
   function renderCountdown(){
-    const now=new Date(), dayMs=864e5;
-    const dLeft=iso=>Math.max(0,Math.ceil((new Date(iso+"T05:00:00+08:00").getTime()-now.getTime())/dayMs));
-    const sDays=dLeft("2027-01-08"), bpDays=dLeft("2027-01-18"), cnyDays=dLeft("2027-02-06");
+    const now=new Date(), dayMs=864e5, z=n=>String(n).padStart(2,"0");
+    if($("today"))$("today").textContent=`${now.getFullYear()}-${z(now.getMonth()+1)}-${z(now.getDate())}`;
+    const diffDays=ts=>Math.max(0,Math.ceil((ts-now.getTime())/dayMs));
+    const sTarget=new Date("2027-01-08T05:00:00+08:00").getTime();
+    const bpTarget=new Date("2027-01-18T05:00:00+08:00").getTime();
+    let seasonEnd=new Date(now.getFullYear(),now.getMonth()+1,1,5,0,0).getTime();
+    let sYear=now.getFullYear(), sMonth=now.getMonth()+1;
+    if(now.getDate()===1&&now.getHours()<5){
+      seasonEnd=new Date(now.getFullYear(),now.getMonth(),1,5,0,0).getTime();
+      const prev=new Date(now.getFullYear(),now.getMonth(),0);
+      sYear=prev.getFullYear(); sMonth=prev.getMonth()+1;
+    }
+    const sDays=diffDays(sTarget), bpDays=diffDays(bpTarget), seasonDays=diffDays(seasonEnd);
     $("cd-bar").innerHTML=`
-      <div class="cd-card hot"><span class="cd-tag">🔥 下个高招 S 忍</span><b>漩涡鸣人「阳之力」</b><span>预计 2027年1月上架（参考倒计时约 ${sDays} 天，具体日期以官方公告为准）</span></div>
-      <div class="cd-card"><span class="cd-tag">📜 本季忍法帖</span><b>大蛇丸「传说中的三忍」</b><span>预计 2027-01-18 结束（剩约 ${bpDays} 天 / ${Math.max(0,Math.round(bpDays/7))} 周）</span></div>
-      <div class="cd-card"><span class="cd-tag">🎁 返场窗口（猜测）</span><b>冬日 / 新春 / 侠隐系列</b><span>春节（2月6日，约 ${cnyDays} 天后）前后高概率返场，按往年规律猜测非官方消息</span></div>
+      <div class="cd-card hot"><span class="cd-tag">🔥 高招下架 / 新S上架</span><b>鼬「晓·朱」→ 鸣人「阳之力」</b><span>${sDays>0?`还有 ${sDays} 天下架轮换（预计 2027-01-08，以官方公告为准）`:"已到预计轮换时间，请以游戏内公告为准"}</span></div>
+      <div class="cd-card"><span class="cd-tag">📜 本季忍法帖结束</span><b>大蛇丸「传说中的三忍」</b><span>${bpDays>0?`还有 ${bpDays} 天结束（2027-01-18 05:00，约 ${Math.max(1,Math.round(bpDays/7))} 周）`:"本季忍法帖已结束"}</span></div>
+      <div class="cd-card"><span class="cd-tag">⚔️ 决斗场赛季结束</span><b>${sYear}年${sMonth}月赛季</b><span>${seasonDays>0?`还有 ${seasonDays} 天结束（月末结算，次月1日 05:00 重置）`:"今日 05:00 已重置新赛季"}</span></div>
     `;
   }
-
-  // ---- 连续攒金心愿单
-  function renderWishlist(){
-    const base=[...document.querySelectorAll(".in")].reduce((a,e)=>a+Math.max(0,+e.value||0),0);
-    const weekly=base+($("card").checked?1120:0);
-    const startGold=num("gold")+num("tickets")*168;
-    const items=[1,2,3].map(k=>({
-      name:($(`w${k}-name`).value||`目标 ${k}`).trim(),
-      cost:num(`w${k}-cost`),
-      wk:num(`w${k}-wk`)
-    })).filter(x=>x.cost>0).sort((a,b)=>a.wk-b.wk);
-    let curGold=startGold, prevWk=0;
-    $("wish-res").innerHTML=items.map((it,idx)=>{
-      const gain=Math.max(0,it.wk-prevWk)*weekly;
-      const before=curGold+gain;
-      const after=before-it.cost;
-      const ok=after>=0;
-      curGold=Math.max(0,after);
-      prevWk=it.wk;
-      return `<div class="wish-step ${ok?"":"short"}">
-        <div><b>#${idx+1} ${it.name}</b>（第 ${it.wk} 周，需 ${f(it.cost)} 金币）<br><small>届时可用约 ${f(before)} 金币（含期间攒的 ${f(gain)}）</small></div>
-        <div>${ok?`<span class="ok">✅ 够！抽完还剩 ${f(after)} 金币</span>`:`<span class="bad">⚠️ 还差 ${f(-after)} 金币（可能断档）</span>`}</div>
-      </div>`;
-    }).join("") || '<p class="note">在上面填至少一个目标的花费金币即可开始串算。</p>';
-  }
-  WISH_IDS.forEach(id=>{
-    const el=$(id); if(!el)return;
-    el.addEventListener("input",()=>{savePw();renderWishlist()});
-  });
-  document.addEventListener("input",renderWishlist);
-  document.addEventListener("change",renderWishlist);
 
   // ---- 战力工具箱（勾玉合成 + 保护符估算 + 6部位究忍具追踪 + 全商店兑换）
   const TOOL_SLOTS=[
@@ -1868,7 +1820,8 @@ show(view);
   document.addEventListener("change",renderP3Net);
 
   renderCountdown();
-  renderWishlist();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderCountdown()});
+  setInterval(renderCountdown,60000);
   renderP3Net();
 
   $("pw-am").addEventListener("input",()=>{$("pw-am2").value=$("pw-am").value;savePw();renderAllPower()});
