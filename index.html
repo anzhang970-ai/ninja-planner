@@ -1018,7 +1018,7 @@ const DB=`自来也||初代自来也|2016-01-08|g|S||
 迪达拉|||2016-07-15|g|A||
 小南|||2016-11-11|g|A||
 宇智波止水||止水|2017-03-24|g|A||
-旗木卡卡西|万花筒写轮眼|神威卡卡西 万花筒卡卡西|2017-07-21|g|A||
+旗木卡卡西|万花筒写轮眼|神威卡卡西 万花筒卡卡西 神卡|2017-07-21|g|A||
 漩涡鸣人|仙人模式|仙鸣|2017-11-10|g|A||
 奇拉比||比大叔|2018-03-16|g|A||
 宇智波佐助|万花筒写轮眼|万花筒佐助|2018-07-20|g|A||
@@ -1195,7 +1195,7 @@ DB.filter(x=>x.n==="我爱罗").forEach(x=>x.alias=(x.alias+" 葫芦娃").trim()
     "不立土":["p","守护忍/御土复魂系列，点券购买或忍者之印活动招募。"],
     "飞段「晓·三」":["p","点券直购/主题活动获取（具体以游戏内为准）。"],
     "干柿鬼鲛「青年」":["y","限时主题招募/特惠宝匣活动获取。"],
-    "旗木卡卡西「神威对决」":["y","限时主题活动/特惠获取（具体以游戏内为准）。"],
+    "旗木卡卡西「神威对决」":["r","2026-01-30上架忍法帖A忍（25元豪华版可拿整卡）。"],
     "迈特凯「青春爆炸」":["f","庆典期间累计登录/活跃任务免费获取，错过等返场。"],
     "巳月「仙人模式」":["g","2025-11-07上架高招A忍，下架后可在特权商店或返场获取。"],
     "圈圈脸「大和」":["f","特殊整活/限时体验活动登场，常规上架较少，以游戏内为准。"],
@@ -1262,7 +1262,7 @@ DB.filter(x=>x.n==="我爱罗").forEach(x=>x.alias=(x.alias+" 葫芦娃").trim()
   const CLASSIC_N=new Set(["君麻吕","白","药师兜","御手洗红豆","夕日红","大和","佐井","重吾","香燐","鬼灯水月","千代","野原琳","惠比寿","卯月夕颜"]);
   DB.filter(x=>x.type==="u").forEach(x=>{
     const k=x.n+"|"+x.form;
-    if(SA_FIX[x.full]){set(x,SA_FIX[x.full][0],SA_FIX[x.full][1]);if(x.full==="巳月「仙人模式」"&&!x.date)x.date="2025-11-07";}
+    if(SA_FIX[x.full]){set(x,SA_FIX[x.full][0],SA_FIX[x.full][1]);if(x.full==="巳月「仙人模式」"&&!x.date)x.date="2025-11-07";if(x.full==="旗木卡卡西「神威对决」"&&!x.date)x.date="2026-01-30";}
     else if(BC_FIX[x.full]) set(x,BC_FIX[x.full][0],BC_FIX[x.full][1]);
     else if(CLASSIC_N.has(x.full)) set(x,"n","精英副本扫荡、普通招募或特权商店常驻获取碎片。");
     else if(/奇拉比落风传/.test(x.form)) set(x,"f","长赛季免费B忍或版本主题活动免费获取。");
@@ -1311,6 +1311,7 @@ const keep=()=>{try{localStorage.setItem("ninjaOwned",JSON.stringify(save))}catc
 {if(save["黑土"]&&!save["黑土「四代目土影」"]){save["黑土「四代目土影」"]=save["黑土"];delete save["黑土"];keep()}}
 const clean=t=>t.replace(/[「」【】\[\]\s·・]/g,"");
 const sub=(q,t)=>{let i=0;for(const c of t)if(c===q[i])i++;return i===q.length};
+const hasChars=(q,t)=>{const m={};for(const c of t)m[c]=(m[c]||0)+1;for(const c of q){if(!m[c])return false;m[c]--}return true};
 let onlyMine=false;
 const day=d=>{const [y,m,dd]=d.split("-");return `${y}年${+m}月`+(dd?`${+dd}日`:"")};
 const months=d=>{const [y,m]=d.split("-");return +y*12+ +m};
@@ -1376,9 +1377,20 @@ function rows(){
   if(view.k==="series") return DB.filter(x=>inSeries(x,view.t)).sort(newest);
   if(view.k==="mine") return DB.filter(x=>prog(x).own).sort(newest);
   if(view.k==="part") return DB.filter(x=>!prog(x).own&&prog(x).have>0).sort(newest);
-  const q=view.q, hit=x=>{const t=key(x.n+x.form);return t.includes(q)||x.alias.split(" ").some(v=>v.includes(q))};
-  let r=DB.filter(hit); if(!r.length) r=DB.filter(x=>sub(q,key(x.n+x.form)));
-  return r.sort((a,b)=>(key(b.full)===q)-(key(a.full)===q)||newest(a,b));
+  const raw=($("q").value||"").trim(), toks=raw?raw.split(/\s+/).map(key).filter(Boolean):[view.q];
+  const score=x=>{
+    const fn=key(x.full), al=x.alias.split(" ").filter(Boolean).map(key), hay=fn+" "+al.join(" ");
+    let s=0;
+    for(const q of toks){
+      if(fn===q||al.includes(q)) s+=4;
+      else if(fn.includes(q)||al.some(v=>v.includes(q))) s+=3;
+      else if(sub(q,hay)) s+=2;
+      else if(hasChars(q,hay)) s+=1;
+      else return 0;
+    }
+    return s;
+  };
+  return DB.map(x=>[score(x),x]).filter(v=>v[0]>0).sort((a,b)=>b[0]-a[0]||newest(a[1],b[1])).map(v=>v[1]);
 }
 const EXTRA_198=new Set(["千手扉间「永夜逐光」","宇智波鼬「新春限定」","小南「新春限定」","迪达拉「新春限定」","我爱罗「新春限定」","大蛇丸「新春限定」","千手柱间「侠隐江湖」","波风水门「侠隐江湖」","宇智波佐助「侠隐江湖」","桃地再不斩「漂泊武士」","佩恩·六道「漂泊浪客」","小南「漂泊浪客」","宇智波带土「漂泊浪客」","志村团藏「漂泊寻者」","小南「夏日泳装」","照美冥「夏日泳装」","黑土「夏日限定」","春野樱「沙滩排球」","小南「神驹佑将」","猿飞阿斯玛「神驹佑将」","飞段「恶灵之影」","自来也「妖怪奇谭」","神秘面具男「忍者之路」","旗木卡卡西「幻之真容」","日向雏田「最终章」"]);
 DB.forEach(x=>{if(EXTRA_198.has(x.full)){x.type="p";x.price=1980;}});
