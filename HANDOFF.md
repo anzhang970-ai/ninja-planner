@@ -84,3 +84,4 @@ Python Playwright（用 `python -I`，本机可用 `channel="chrome"` 或 `chann
 - 保持单文件 `index.html` + 静态资源（`skills.js`、`assets/img/`）零构建部署到 Cloudflare Pages（`ninja-planner.pages.dev`），**不要引入需要 npm build 的重框架**。
 - 提交代码时只 `git add index.html HANDOFF.md assets/img/...`，切勿 `git add .` 把根目录临时 `_*.py` 推上去。
 - 严禁破坏原版 `ninjaInputs` / `ninjaOwned` / `ninjaPower` 键名与数据结构；所有非官方经验数值必须保留“仅供参考，以游戏内为准”的免责提示。
+- **改前先出效果图（用户硬性规则）**：凡是界面、布局或功能改动，**必须先本地截图出效果图（桌面端 + 手机端）给用户看，用户确认满意后才能 `git push` 上线**。
