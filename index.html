@@ -516,10 +516,29 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
     <h2>⚔️ 决斗场周胜打卡（本周 20 胜 = 600 金币）</h2>
     <div class="grid" style="align-items:end">
       <label>本周已赢场数（0–20）<input id="duelWins" type="number" inputmode="numeric" value="0" min="0" max="20"></label>
-      <label>当前段位（仅记录）<select id="duelRank"><option value="超影">超影</option><option value="影级" selected>影级</option><option value="暗部">暗部</option><option value="上忍及以下">上忍及以下</option></select></label>
+      <label>当前段位（结算送高招券）<select id="duelRank">
+        <option value="超影">超影（2400+ · 18张/季）</option>
+        <option value="影级3阶">影级3阶（2300–2399 · 17张/季）</option>
+        <option value="影级2阶">影级2阶（2200–2299 · 16张/季）</option>
+        <option value="影级1阶" selected>影级1阶（2100–2199 · 15张/季）</option>
+        <option value="暗部3阶">暗部3阶（2000–2099 · 14张/季）</option>
+        <option value="暗部2阶">暗部2阶（1900–1999 · 13张/季）</option>
+        <option value="暗部1阶">暗部1阶（1800–1899 · 12张/季）</option>
+        <option value="上忍3阶">上忍3阶（1700–1799 · 11张/季）</option>
+        <option value="上忍2阶">上忍2阶（1600–1699 · 10张/季）</option>
+        <option value="上忍1阶">上忍1阶（1500–1599 · 9张/季）</option>
+        <option value="中忍3阶">中忍3阶（1400–1499 · 8张/季）</option>
+        <option value="中忍2阶">中忍2阶（1300–1399 · 7张/季）</option>
+        <option value="中忍1阶">中忍1阶（1200–1299 · 6张/季）</option>
+        <option value="下忍3阶">下忍3阶（1100–1199 · 5张/季）</option>
+        <option value="下忍2阶">下忍2阶（1000–1099 · 4张/季）</option>
+        <option value="下忍1阶">下忍1阶（900–999 · 3张/季）</option>
+      </select></label>
     </div>
+    <label class="chk" style="margin-top:8px;background:#fff"><input id="duelBonusOn" type="checkbox" checked> 计入高招计算（按上架前经历几个月底 21:00 结算，自动加上对应高招券）</label>
     <div class="duel-bar"><i id="duelBarFill" style="width:0%"></i></div>
     <div class="out" id="duelWinOut" style="margin-top:8px"></div>
+    <details class="rules" style="margin-top:8px"><summary>查看各段位结算高招券参考表</summary><div style="overflow-x:auto"><table class="vt"><thead><tr><th>大段位</th><th>分数段（1/2/3阶）</th><th>结算高招券</th></tr></thead><tbody><tr><td>下忍</td><td>900–999 / 1000–1099 / 1100–1199</td><td>3 / 4 / 5 张</td></tr><tr><td>中忍</td><td>1200–1299 / 1300–1399 / 1400–1499</td><td>6 / 7 / 8 张</td></tr><tr><td>上忍</td><td>1500–1599 / 1600–1699 / 1700–1799</td><td>9 / 10 / 11 张</td></tr><tr><td>暗部</td><td>1800–1899 / 1900–1999 / 2000–2099</td><td>12 / 13 / 14 张</td></tr><tr><td>影级</td><td>2100–2199 / 2200–2299 / 2300–2399</td><td>15 / 16 / 17 张</td></tr><tr><td>超影</td><td>2400+</td><td><b>18 张</b></td></tr></tbody></table></div><div class="note">每月最后一天 21:00 结算（具体以游戏内当季公告为准）；段位保护线在暗部 3 阶，高于保护线按结算时与暗部 3 阶中较高者发放。</div></details>
   </div>
   <div class="box">
     <h2>🏆 近期高段位决斗场参考榜（2026年11–12月环境）</h2>
@@ -543,6 +562,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <button type="button" role="tab" data-pt="pw3" aria-selected="false">🛡️ 抗魔速查</button>
 <button type="button" role="tab" data-pt="pw4" aria-selected="false">✅ 打卡与花法</button>
 <button type="button" role="tab" data-pt="pw5" aria-selected="false">🧮 工具与商店</button>
+<button type="button" role="tab" data-pt="pw6" aria-selected="false">🏯 组织与副本</button>
 </nav>
 
 <section class="panel" id="pw1" role="tabpanel">
@@ -737,6 +757,42 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <div class="shop-grid" id="pw-shops"></div>
 </div>
 </section>
+<section class="panel" id="pw6" role="tabpanel" hidden>
+<div class="box">
+<h2>🏯 组织系统（每周活动与战力收益）</h2>
+<p class="note">把天地、要塞、叛忍、祈福、祈愿这些组织核心玩法汇总在一张表里，方便对照战力与金币产出（具体时间与奖励以游戏内为准）。</p>
+<div style="overflow-x:auto"><table class="vt">
+<thead><tr><th>玩法</th><th>常见时间</th><th>主要产出</th><th>建议</th></tr></thead>
+<tbody>
+<tr><td><b>天地战场</b></td><td>每周三晚</td><td>个人保底 150 + 积分≥400 再得 50 = <b>200 金币</b>、功勋、铜币</td><td>必打！尽量凑满个人积分拿满 200 金币</td></tr>
+<tr><td><b>要塞争夺战</b></td><td>每周六晚</td><td>个人积分≥40 保底 <b>200 金币</b>、要塞徽章、秘卷/铜币</td><td>必打！组织排名高还有额外奖励与宝箱</td></tr>
+<tr><td><b>叛忍来袭</b></td><td>每周 2 次（组织开启）</td><td>声望、铜币、功勋、组织经验</td><td>超影可自动攻打；省心拿声望和功勋</td></tr>
+<tr><td><b>组织祈福</b></td><td>每日</td><td>铜币、声望、功勋、组织红包</td><td>每天顺手点免费/低消耗档，高活跃大组织红包更肥</td></tr>
+<tr><td><b>组织祈愿</b></td><td>每日/持续</td><td>往期/当期高招 S、A 忍碎片互捐</td><td>凑高招碎片最稳渠道，有高招余片记得互换</td></tr>
+<tr><td><b>组织争霸赛</b></td><td>赛季制（跨服）</td><td>称号、功勋、荣誉与赛季奖励</td><td>跟紧大组织报名参与，白嫖称号和战力加成</td></tr>
+<tr><td><b>组织商店</b></td><td>常驻</td><td>忍者碎片、忍玉/轮回石/保护符等材料</td><td>缺忍者优先换碎片；战力党缺什么材料补什么</td></tr>
+</tbody>
+</table></div>
+<div class="out" style="margin-top:10px"><strong>小建议：</strong>想冲战力尽量进<strong>活跃、每周能打满天地/要塞和叛忍</strong>的大组织，祈福红包和要塞排名奖励差距很明显；「每周金币」页里的固定项 <b>400 金币/周</b> 已经把天地+要塞保底算进去了。</div>
+</div>
+
+<div class="box">
+<h2>⚔️ 常驻副本类（战力产出与扫荡建议）</h2>
+<p class="note">汇总主要日常/周常副本的核心产出，方便决定每天体力和金币怎么分配（以游戏内实际开放与产出为准）。</p>
+<div style="overflow-x:auto"><table class="vt">
+<thead><tr><th>副本</th><th>频率</th><th>核心产出</th><th>扫荡/投入建议</th></tr></thead>
+<tbody>
+<tr><td><b>秘境探险</b></td><td>每日/每周券</td><td>饰品（抗魔）、秘术之尘、保护符</td><td>战力党每周秘境券刷满，先冲抗魔跨档再洗炼；详见「抗魔速查」</td></tr>
+<tr><td><b>团队副本</b></td><td>每周（如佩恩/忍战）</td><td>忍具、究忍具碎片、强化石、忍具材料</td><td>必打！尽量跟高等级队伍拿更高档次忍具奖励</td></tr>
+<tr><td><b>小队突袭</b></td><td>每日 3 次</td><td>声望、秘卷碎片、忍玉</td><td>战力党建议开 3 倍（约 −1,050 金币/周）；忍者党免费打</td></tr>
+<tr><td><b>生存挑战</b></td><td>每日</td><td>生存币、铜币、卷轴</td><td>超影可直传 13 关；生存币优先换未满星忍者碎片或材料</td></tr>
+<tr><td><b>丰饶之间</b></td><td>每日</td><td>铜币、声望、经验</td><td>每日必清；开超影服务额外 +30% 收益</td></tr>
+<tr><td><b>修行之路</b></td><td>常驻爬塔</td><td>铜币、声望、一次性通关奖励</td><td>战力每提升一截就顺手往后推几关，白嫖一次性材料</td></tr>
+<tr><td><b>精英副本</b></td><td>每日（耗体力）</td><td>经典忍者碎片、装备进阶材料</td><td>体力优先刷装备材料冲战力，富余再扫荡缺的忍者碎片</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
 </div>
 </main>
 <section class="panel" id="bk" style="margin:12px"><details><summary><b>存档备份（换手机、换浏览器、怕丢记录时用）</b></summary>
@@ -797,6 +853,24 @@ function pulls(type,need,reb,luck){
 }
 const f=n=>Math.round(n).toLocaleString("en-US");
 
+const RANK_TIX={"超影":18,"影级3阶":17,"影级2阶":16,"影级1阶":15,"影级":15,"暗部3阶":14,"暗部2阶":13,"暗部1阶":12,"暗部":12,"上忍3阶":11,"上忍2阶":10,"上忍1阶":9,"上忍及以下":9,"中忍3阶":8,"中忍2阶":7,"中忍1阶":6,"下忍3阶":5,"下忍2阶":4,"下忍1阶":3};
+function countSeasonEnds(w){
+  if(w<=0)return 0;
+  const now=new Date(), end=new Date(now.getTime()+w*7*864e5);
+  let cnt=0, y=now.getFullYear(), m=now.getMonth();
+  for(let i=0;i<24;i++){
+    const last=new Date(y,m+1,0,21,0,0);
+    if(last>end)break;
+    if(last>now)cnt++;
+    m++; if(m>11){m=0;y++}
+  }
+  return cnt;
+}
+function duelSeasonTix(w){
+  if(!$("duelBonusOn")||!$("duelBonusOn").checked)return{cnt:0,per:0,total:0,rank:""};
+  const rank=$("duelRank")?$("duelRank").value:"影级1阶", per=RANK_TIX[rank]||0, cnt=countSeasonEnds(w);
+  return{cnt,per,total:per*cnt,rank};
+}
 let plan="slow";
 function calc(){
   const raw=$("type").value, isY=raw.startsWith("Y|"), type=raw.split("|")[0]==="Y"?"A":raw.split("|")[0], paid=num("paid"), weeks=num("weeks"), card=$("card").checked;
@@ -882,7 +956,7 @@ function calc(){
   }
   $("plab").textContent="首周能拿"; $("ptail").innerHTML='/ <span id="full"></span> 片';
   const months=card&&weeks>0?Math.ceil(weeks*7/30):0, fee=months*50;
-  const goldAtLaunch=num("gold")+weekly*weeks, tix=num("tickets");
+  const goldAtLaunch=num("gold")+weekly*weeks, ownTix=num("tickets"), dst=duelSeasonTix(weeks), tix=ownTix+dst.total;
   const th=type==="S"?100:50, full=type==="S"?100:40, owned=Math.min(num("owned"),full);
   const luck=$("luck").value, rebOn=$("rebate").checked;
   const drop=n=>luck==="avg"?Math.floor(n*(type==="S"?24:20)/100):Math.floor(n/10)+(luck==="pity"?(type==="S"?5*Math.floor(n/50):4*Math.floor(n/40)):0);
@@ -921,7 +995,7 @@ function calc(){
   const first=owned+gReb+gNow;
   const parts=[["own",owned,"已经有的"],["reb",gReb,"首周返利"],["wk",gNow,"首周抽到"],["later",gLater,"之后攒金币抽"],["miss",gMiss,"这期拿不到"]];
   {const lack=Math.max(0,R.need-n0);
-   $("proj").innerHTML=`按当前每周金币产出（${f(weekly)}），上架当天预计有 <b>${f(goldAtLaunch)}</b> 金币${tix?`（另加 ${f(tix)} 张高招券）`:""}，共可抽 <b>${f(n0)}</b> 抽，`+(lack>0?`拿齐${full}片要 ${f(R.need)} 抽，<b>还差 ${f(lack)} 抽</b>。`:`拿齐${full}片要 ${f(R.need)} 抽，<b>已经够出</b>。`);
+   $("proj").innerHTML=`按当前每周金币产出（${f(weekly)}），上架当天预计有 <b>${f(goldAtLaunch)}</b> 金币`+(tix?`（另加${ownTix?`现有 ${f(ownTix)} 张`:""}${ownTix&&dst.total?" + ":""}${dst.total?`<b>${dst.cnt}次段位结算 ${f(dst.total)} 张</b>`:""}高招券）`:"")+`，共可抽 <b>${f(n0)}</b> 抽，`+(lack>0?`拿齐${full}片要 ${f(R.need)} 抽，<b>还差 ${f(lack)} 抽</b>。`:`拿齐${full}片要 ${f(R.need)} 抽，<b>已经够出</b>。`);
    const fp=drop(th), fr=rebOn&&n0>=th?R.reb:0, ft=Math.min(full-owned,fp+fr), left2=Math.max(0,full-owned-ft);
    $("firstpay").innerHTML=`<b>只抽首付参考：</b>只抽 ${th} 抽（${f(th*168)}金币），按“${$("luck").selectedOptions[0].textContent.split("（")[0]}”约抽到 ${fp} 片`+(rebOn?`，加首周返利 ${n0>=th?R.reb:0} 片（${n0>=th?"够首付才有":"你现在的金币不够首付，拿不到"}）`:"")+`，合计约 ${ft} 片，还差 ${left2} 片，留给后续的许愿宝库。`}
   $("grid").innerHTML=parts.filter(p=>p[1]>0).map(p=>`<i class="${p[0]}" style="flex:${p[1]} 0 0">${p[1]/full>.07?p[1]:""}</i>`).join("");
@@ -966,7 +1040,7 @@ function calc(){
   $("hout").innerHTML=html;
 }
 const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni","duelWins","duelRank"];
-const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni"];
+const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni","duelBonusOn"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>{if($(i))d.ids[i]=$(i).value});SAVE_CHK.forEach(i=>{if($(i))d.chk[i]=$(i).checked});localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
 function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;const leg={0:"v1",1:"v6",2:"v10",3:"v15"};if(d.ids&&leg[d.ids.vip])d.ids.vip=leg[d.ids.vip];SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
 function syncWeeksByType(){
@@ -1512,13 +1586,14 @@ $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(
 syncP();
 // ---- 决斗场周胜打卡 & 榜单渲染
 function renderDuel(){
-  const w=Math.min(20,Math.max(0,Math.round(num("duelWins")))), rank=$("duelRank")?$("duelRank").value:"影级";
+  const w=Math.min(20,Math.max(0,Math.round(num("duelWins")))), rank=$("duelRank")?$("duelRank").value:"影级1阶", pt=RANK_TIX[rank]||0;
   if($("duelBarFill"))$("duelBarFill").style.width=(w/20*100)+"%";
-  if($("duelWinOut"))$("duelWinOut").innerHTML=w>=20?`<span class="ok">✅ 本周 20 胜已拿满（600 金币到手），当前段位：${rank}。</span>`:`本周已赢 <b>${w} / 20</b> 场，还差 <b>${20-w}</b> 场拿满每周 <b>600 金币</b>（当前段位：${rank}）。`;
+  if($("duelWinOut"))$("duelWinOut").innerHTML=(w>=20?`<span class="ok">✅ 本周 20 胜已拿满（600 金币到手）。</span>`:`本周已赢 <b>${w} / 20</b> 场，还差 <b>${20-w}</b> 场拿满每周 <b>600 金币</b>。`)+` 当前段位：<b>${rank}</b>，月底结算预计得 <b>${pt} 张高招券</b>。`;
 }
 if($("duelGrid"))$("duelGrid").innerHTML=DUEL_META.map(d=>`<button type="button" class="duel-card" data-jump="${d.jump}"><span class="duel-tag ${d.tag}">${d.badge}</span><b>${d.full}</b><small>${d.desc}</small></button>`).join("");
 $("duelWins").addEventListener("input",()=>{saveAll();renderDuel()});
-$("duelRank").addEventListener("change",()=>{saveAll();renderDuel()});
+$("duelRank").addEventListener("change",()=>{saveAll();renderDuel();calc()});
+if($("duelBonusOn"))$("duelBonusOn").addEventListener("change",()=>{saveAll();renderDuel();calc()});
 renderDuel();
 // ---- 图鉴 -> 计算器
 function toCalc(i){
