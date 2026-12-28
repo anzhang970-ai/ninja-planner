@@ -524,7 +524,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
   <div class="box">
     <h2>⚔️ 决斗场周胜打卡（本周 20 胜 = 600 金币）</h2>
     <div class="grid" style="align-items:end">
-      <label>本周已赢场数（0–20）<input id="duelWins" type="number" inputmode="numeric" value="0" min="0" max="20"></label>
+      <label>本周已赢场数（0–20）<select id="duelWins"></select></label>
       <label>当前段位（结算送高招券）<select id="duelRank">
         <option value="超影">超影（2400+ · 18张/季）</option>
         <option value="影级3阶">影级3阶（2300–2399 · 17张/季）</option>
@@ -1068,6 +1068,7 @@ function syncWeeksByType(){
     if(h) h.textContent="未公布日期，可手动填周数";
   }
 }
+if($("duelWins"))$("duelWins").innerHTML=Array.from({length:21},(_,i)=>`<option value="${i}">${i} 场${i===20?"（已满）":""}</option>`).join("");
 restoreAll();
 syncWeeksByType();
 
@@ -1602,7 +1603,7 @@ function renderDuel(){
   if($("duelWinOut"))$("duelWinOut").innerHTML=(w>=20?`<span class="ok">✅ 本周 20 胜已拿满（600 金币到手）。</span>`:`本周已赢 <b>${w} / 20</b> 场，还差 <b>${20-w}</b> 场拿满每周 <b>600 金币</b>。`)+` 当前段位：<b>${rank}</b>，月底结算预计得 <b>${pt} 张高招券</b>。`;
 }
 if($("duelGrid"))$("duelGrid").innerHTML=DUEL_META.map(d=>`<button type="button" class="duel-card" data-jump="${d.jump}"><span class="duel-tag ${d.tag}">${d.badge}</span><b>${d.full}</b><small>${d.desc}</small></button>`).join("");
-$("duelWins").addEventListener("input",()=>{saveAll();renderDuel()});
+$("duelWins").addEventListener("change",()=>{saveAll();renderDuel()});
 $("duelRank").addEventListener("change",()=>{saveAll();renderDuel();calc()});
 if($("duelBonusOn"))$("duelBonusOn").addEventListener("change",()=>{saveAll();renderDuel();calc()});
 renderDuel();
