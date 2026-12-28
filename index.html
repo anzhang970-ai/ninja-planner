@@ -815,6 +815,28 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <h2>🗡️ 装备升级与精英副本全攻略（授权整理）</h2>
 <div class="out" style="margin:0 0 10px;background:var(--soft)"><b>内容授权来源：</b>抖音 <a href="https://www.douyin.com/note/7723667006516822451" target="_blank" rel="noopener"><b>@火影宵宫（战力导师）</b></a>（2026-12-27 第28集《全网最详细的装备玩法攻略》，已获作者授权整理收录）。</div>
 
+<div class="out" style="margin:0 0 12px;background:#fff8e6">
+<b>⚡ 30 秒新手白话导读（先看这 3 句再翻下面）</b>
+<ul style="margin:6px 0 0;padding-left:18px;line-height:1.7">
+<li><b>为什么只先升「刀 + 戒指」？</b> 刀加攻击最多、戒指加生命最多，且刀（AAB）+ 戒指（BCC）正好把精英副本 ABC 三类材料全吃掉，不浪费。</li>
+<li><b>体力怎么省？</b> 紫+8 之前一律用<b>纲手活动</b>补材料，别拿体力硬扫；70–104 级精英全扫，104–139 级只扫 A、B，140+ 级按 3A 补装备。</li>
+<li><b>后期别点错顺序！</b> 刀戒到 <b>橙 55</b> 后，必须先拉<b>衣服到 55</b>（<code>163254</code>），不然大后期只有衣服能吃的 C 类土木符文会严重溢出；书和项链谁先都一样。</li>
+</ul>
+</div>
+
+<div class="out" style="margin:0 0 14px;background:#f4f8ff">
+<b>🎯 装备一键诊断（点选你当前状态，直接出今天怎么做）</b>
+<div class="fields" style="margin-top:8px">
+<label>当前等级<select id="eq-lv"><option value="lt70">70 级以下（开荒）</option><option value="70_104">70–104 级（双倍精英）</option><option value="104_139" selected>104–139 级</option><option value="140_154">140–154 级</option><option value="155p">155 级以上</option></select></label>
+<label>1 刀（主攻）<select id="eq-kn"><option value="0">未蓝+0</option><option value="1">蓝+0</option><option value="2">紫+8</option><option value="3" selected>橙 16</option><option value="4">橙 32</option><option value="5">橙 55+</option></select></label>
+<label>6 戒指（主血）<select id="eq-rg"><option value="0">未蓝+0</option><option value="1">蓝+0</option><option value="2">紫+8</option><option value="3" selected>橙 16</option><option value="4">橙 32</option><option value="5">橙 55+</option></select></label>
+<label>2 帽子<select id="eq-hat"><option value="0">未蓝+0</option><option value="1" selected>蓝+0</option><option value="2">紫+8</option><option value="3">橙 16</option><option value="4">橙 32</option><option value="5">橙 55+</option></select></label>
+<label>3 衣服<select id="eq-clo"><option value="0">未蓝+0</option><option value="1" selected>蓝+0</option><option value="2">紫+8</option><option value="3">橙 16</option><option value="4">橙 32</option><option value="5">橙 55+</option></select></label>
+<label>4 书 &amp; 5 项链<select id="eq-rest"><option value="0" selected>未到橙 16</option><option value="1">已橙 16</option><option value="2">已橙 32+</option></select></label>
+</div>
+<div id="eq-diag-out" style="margin-top:8px;font-size:13.5px;line-height:1.65"></div>
+</div>
+
 <ol style="margin:0 0 12px;padding-left:20px;line-height:1.75">
 <li><b>精英副本收益 &gt; 普通 / 修罗副本：</b>普通副本扫装备拿经验、材料、铜币；精英副本在此基础上<b>额外掉忍者碎片</b>。</li>
 <li><b>核心路线：走「刀 + 戒」，不走衣服！</b> 刀加攻击最多（帽子接近），戒指加生命最多，衣服加成不如刀戒；且 <b>刀（AAB）+ 戒指（BCC）</b> 刚好覆盖精英副本全部 ABC 三类材料。</li>
@@ -1114,7 +1136,7 @@ function calc(){
   }
   $("hout").innerHTML=html;
 }
-const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni","duelWins","duelRank"];
+const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni","duelWins","duelRank","eq-lv","eq-kn","eq-rg","eq-hat","eq-clo","eq-rest"];
 const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni","duelBonusOn","anniG1","anniG2","anniG3"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>{if($(i))d.ids[i]=$(i).value});SAVE_CHK.forEach(i=>{if($(i))d.chk[i]=$(i).checked});localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
 function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;const leg={0:"v1",1:"v6",2:"v10",3:"v15"};if(d.ids&&leg[d.ids.vip])d.ids.vip=leg[d.ids.vip];SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
@@ -1673,6 +1695,53 @@ if($("duelGrid"))$("duelGrid").innerHTML=DUEL_META.map(d=>`<button type="button"
   g.innerHTML=caps.map((c,i)=>{const s=`assets/img/equip/${String(i+1).padStart(2,"0")}.webp`;return `<button type="button" data-z="${s}" data-c="${c}"><img src="${s}" alt="${c}" loading="lazy" decoding="async"><span>${c}</span></button>`}).join("");
   g.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(!b)return;$("imgZoomPic").src=b.dataset.z;$("imgZoomTxt").textContent=b.dataset.c;$("imgZoom").showModal()});
   $("imgZoom").addEventListener("click",e=>{if(e.target===$("imgZoom"))$("imgZoom").close()});
+})();
+(function(){
+  const ids=["eq-lv","eq-kn","eq-rg","eq-hat","eq-clo","eq-rest"];
+  function runEqDiag(){
+    const out=$("eq-diag-out");if(!out||!$("eq-lv"))return;
+    const lv=$("eq-lv").value, kn=+$("eq-kn").value, rg=+$("eq-rg").value, hat=+$("eq-hat").value, clo=+$("eq-clo").value, rest=+$("eq-rest").value;
+    let stage="", next="";
+    if(kn<1||rg<1||hat<1||clo<1){
+      stage="阶段 1 起步期（目标：全员蓝+0）";
+      next="把 6 件装备全做到<b>蓝+0</b>：加满 80 好友、修行之路推到 50 关拿体力，<b>羁绊之卷</b>尽早用掉！";
+    }else if(kn<2){
+      stage="阶段 2 冲刀期（目标：刀紫+8）";
+      next="优先把<b>1 刀</b>升到<b>紫+8</b>（紫+8 前材料尽量用纲手活动补）。";
+    }else if(kn<3||rg<3){
+      stage="阶段 3 刀戒双 16 期（目标：刀橙 16 + 戒橙 16）";
+      next=kn<3?"先冲<b>1 刀</b>到<b>橙 16</b>（紫 8→橙 16 材料固定双倍）。":"刀已 16，接着把<b>6 戒指</b>做到<b>橙 16</b>（紫+8 前材料用纲手补）。";
+    }else if(kn<4||rg<4){
+      stage="阶段 4 刀戒双 32 期（目标：刀 32 + 戒 32）";
+      next=hat>=2?"你帽子已到紫+8，可顺手做一下<b>2 帽子</b>；否则继续冲<b>刀 32、戒指 32</b>。":"继续把<b>1 刀 + 6 戒指</b>升到<b>橙 32</b>。";
+    }else if(hat<3||clo<3||rest<1){
+      stage="阶段 5 补全橙 16 期（顺序：162354）";
+      next="其余四件补到<b>橙 16</b>（按 <b>帽 → 衣 → 项链 → 书</b>，期间刀戒会顺带吃到精英材料往 32 后走）。";
+    }else if(hat<4||clo<4||rest<2){
+      stage="阶段 6 全员橙 32 期";
+      next="把其余四件从 16 补到<b>橙 32</b>（顺序：<b>帽 → 衣 → 项链 → 书</b>，可纲手活动 + 体力同补）。";
+    }else if(kn<5||rg<5){
+      stage="阶段 7 刀戒冲 55 期";
+      next="先把<b>1 刀 + 6 戒指</b>升到<b>橙 55</b>（不要先乱点帽子）。";
+    }else if(clo<5){
+      stage="阶段 8 毕业关键转折（防 C 类符文溢出！）";
+      next="⚠️ 刀戒已到 55，ABC 道具基本耗尽！下一步<b>立刻优先把 3 衣服升到 55</b>（走 <b>163254</b>），消耗 C 类土、木符文；千万别按纯 162543 点帽子，否则大后期材料严重溢出！";
+    }else{
+      stage="阶段 8 已毕业（刀 55 / 衣 55 / 戒 55，其余 32+）";
+      next="核心毕业线已达成！后续按材料余量补帽子、书、项链即可（<b>书和项链顺序无影响</b>，属性提升相同）。";
+    }
+    const sweep={
+      lt70:"70 级前先攒体力与推修行之路 50 关；70 级一到立刻开启精英副本。",
+      "70_104":"<b>精英 ABC 全扫</b>（70–100 级双倍材料，扫到 104 缩小 C 缺口），多余体力做刀到橙 16。",
+      "104_139":"<b>精英只扫 A、B 类</b>，多余体力做装备；橙 36–54 缺口大，可等 140 级后再大补。",
+      "140_154":(hat>=4&&clo>=4&&rest>=2)?"已全 32，可按 <b>3A</b> 推进或全扫补刀戒/衣服材料。":"<b>3A + 补装备</b>，140 级后产出 32 以后的材料优先给未到 32 的部位。",
+      "155p":clo<5?"<b>3A 补衣服 55 / 精英全扫</b>（优先把衣服拉上 55 吃掉 C 类土木符文）。":"<b>精英按需扫荡</b>（可 3A 或全扫），其余部位按材料余量稳步提升。"
+    }[lv];
+    const tip=(kn<2||rg<2||hat<2||clo<2)?"<br>💡 <b>避坑：</b>紫+8 之前的材料一律用<b>纲手活动</b>补，用体力硬扫会亏战力。":"";
+    out.innerHTML=`<div>📌 <b>当前定位：</b>${stage}</div><div>⚔️ <b>今天精英怎么扫：</b>${sweep}</div><div>🛠️ <b>下一步怎么升：</b>${next}${tip}</div>`;
+  }
+  ids.forEach(id=>{if($(id))$(id).addEventListener("change",()=>{saveAll();runEqDiag()})});
+  runEqDiag();
 })();
 $("duelWins").addEventListener("change",()=>{saveAll();renderDuel()});
 $("duelRank").addEventListener("change",()=>{saveAll();renderDuel();calc()});
