@@ -492,6 +492,15 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">传说币只用于忍法帖相关兑换：传说版160级后能拿，每季最多600，赛季结束清零；前100片每片15币。2025年6月改版前的忍法帖S忍在“秘藏忍法帖商店”换，价格比这个高，请看游戏内商店。</div></details></div></section>
 <section class="panel" id="p3" role="tabpanel" hidden><div class="box"><h2>每周能拿多少金币</h2>
 <div class="switch" id="presets" role="group" aria-label="选一档" style="margin-bottom:6px"><button type="button" data-p="0" aria-pressed="false">零氪（不开月卡）</button><button type="button" data-p="1" aria-pressed="false">开月卡</button></div><p class="note" style="margin:0 0 6px">点一下切换，和“我的账号”里的“开月卡”是同一个开关。</p><div class="scroll"><table id="inc"></table></div>
+<div class="out" id="p3-anni-box" style="margin-top:10px;background:#fff8e6">
+<b>🎉 11周年庆活动金币（共 6,088，分阶段勾选以免重复计算）</b>
+<div class="toggles" style="margin-top:8px">
+<label class="chk" style="background:#fff"><input id="anniG1" type="checkbox"> 12月初第一阶段（+1,300）</label>
+<label class="chk" style="background:#fff"><input id="anniG2" type="checkbox"> 12月中旬第二阶段（+3,420）</label>
+<label class="chk" style="background:#fff"><input id="anniG3" type="checkbox" checked> 1月初第三阶段（+1,368）</label>
+</div>
+<p id="anniGoldOut" style="margin:8px 0 0;font-size:14px"></p>
+</div>
 <div class="out" id="p3-pwr-box" style="background:var(--soft)">
 <b>⚔️ 战力党日常金币开销联动（可选，不改上方原填数字）</b>
 <div class="toggles" style="margin-top:8px">
@@ -956,7 +965,9 @@ function calc(){
   }
   $("plab").textContent="首周能拿"; $("ptail").innerHTML='/ <span id="full"></span> 片';
   const months=card&&weeks>0?Math.ceil(weeks*7/30):0, fee=months*50;
-  const goldAtLaunch=num("gold")+weekly*weeks, ownTix=num("tickets"), dst=duelSeasonTix(weeks), tix=ownTix+dst.total;
+  const anniGold=(($("anniG1")&&$("anniG1").checked)?1300:0)+(($("anniG2")&&$("anniG2").checked)?3420:0)+(($("anniG3")&&$("anniG3").checked)?1368:0);
+  if($("anniGoldOut"))$("anniGoldOut").innerHTML=anniGold>0?`已计入高招“上架时的金币”：<b>+${f(anniGold)} 金币</b>（三阶段全领共 6,088，已经领进“现有金币”的别重复勾）。`:`当前未计入周年庆活动金币（三阶段全领共 6,088）。`;
+  const goldAtLaunch=num("gold")+weekly*weeks+anniGold, ownTix=num("tickets"), dst=duelSeasonTix(weeks), tix=ownTix+dst.total;
   const th=type==="S"?100:50, full=type==="S"?100:40, owned=Math.min(num("owned"),full);
   const luck=$("luck").value, rebOn=$("rebate").checked;
   const drop=n=>luck==="avg"?Math.floor(n*(type==="S"?24:20)/100):Math.floor(n/10)+(luck==="pity"?(type==="S"?5*Math.floor(n/50):4*Math.floor(n/40)):0);
@@ -995,7 +1006,7 @@ function calc(){
   const first=owned+gReb+gNow;
   const parts=[["own",owned,"已经有的"],["reb",gReb,"首周返利"],["wk",gNow,"首周抽到"],["later",gLater,"之后攒金币抽"],["miss",gMiss,"这期拿不到"]];
   {const lack=Math.max(0,R.need-n0);
-   $("proj").innerHTML=`按当前每周金币产出（${f(weekly)}），上架当天预计有 <b>${f(goldAtLaunch)}</b> 金币`+(tix?`（另加${ownTix?`现有 ${f(ownTix)} 张`:""}${ownTix&&dst.total?" + ":""}${dst.total?`<b>${dst.cnt}次段位结算 ${f(dst.total)} 张</b>`:""}高招券）`:"")+`，共可抽 <b>${f(n0)}</b> 抽，`+(lack>0?`拿齐${full}片要 ${f(R.need)} 抽，<b>还差 ${f(lack)} 抽</b>。`:`拿齐${full}片要 ${f(R.need)} 抽，<b>已经够出</b>。`);
+   $("proj").innerHTML=`按当前每周金币产出（${f(weekly)}），上架当天预计有 <b>${f(goldAtLaunch)}</b> 金币`+(anniGold?`（含周年庆 <b>${f(anniGold)}</b> 金币）`:"")+(tix?`（另加${ownTix?`现有 ${f(ownTix)} 张`:""}${ownTix&&dst.total?" + ":""}${dst.total?`<b>${dst.cnt}次段位结算 ${f(dst.total)} 张</b>`:""}高招券）`:"")+`，共可抽 <b>${f(n0)}</b> 抽，`+(lack>0?`拿齐${full}片要 ${f(R.need)} 抽，<b>还差 ${f(lack)} 抽</b>。`:`拿齐${full}片要 ${f(R.need)} 抽，<b>已经够出</b>。`);
    const fp=drop(th), fr=rebOn&&n0>=th?R.reb:0, ft=Math.min(full-owned,fp+fr), left2=Math.max(0,full-owned-ft);
    $("firstpay").innerHTML=`<b>只抽首付参考：</b>只抽 ${th} 抽（${f(th*168)}金币），按“${$("luck").selectedOptions[0].textContent.split("（")[0]}”约抽到 ${fp} 片`+(rebOn?`，加首周返利 ${n0>=th?R.reb:0} 片（${n0>=th?"够首付才有":"你现在的金币不够首付，拿不到"}）`:"")+`，合计约 ${ft} 片，还差 ${left2} 片，留给后续的许愿宝库。`}
   $("grid").innerHTML=parts.filter(p=>p[1]>0).map(p=>`<i class="${p[0]}" style="flex:${p[1]} 0 0">${p[1]/full>.07?p[1]:""}</i>`).join("");
@@ -1040,7 +1051,7 @@ function calc(){
   $("hout").innerHTML=html;
 }
 const SAVE_IDS=["vip","type","paid","gold","coupon","bpcoupon","tickets","owned","weeks","luck","lv","tier","have","coin","ocoin","price","old","hrank","hhave","hprice","hday","hdt","yneed","yprice","yrate","ypity","cbonus","anni","duelWins","duelRank"];
-const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni","duelBonusOn"];
+const SAVE_CHK=["rebate","card","hsuper","hdirect","useBonus","useAnni","duelBonusOn","anniG1","anniG2","anniG3"];
 function saveAll(){try{const d={ids:{},chk:{},inc:[...document.querySelectorAll(".in")].map(e=>e.value)};SAVE_IDS.forEach(i=>{if($(i))d.ids[i]=$(i).value});SAVE_CHK.forEach(i=>{if($(i))d.chk[i]=$(i).checked});localStorage.setItem("ninjaInputs",JSON.stringify(d))}catch(e){}}
 function restoreAll(){try{const d=JSON.parse(localStorage.getItem("ninjaInputs")||"null");if(!d)return;const leg={0:"v1",1:"v6",2:"v10",3:"v15"};if(d.ids&&leg[d.ids.vip])d.ids.vip=leg[d.ids.vip];SAVE_IDS.forEach(i=>{if(d.ids[i]!==undefined&&$(i))$(i).value=d.ids[i]});SAVE_CHK.forEach(i=>{if(d.chk[i]!==undefined&&$(i))$(i).checked=d.chk[i]});document.querySelectorAll(".in").forEach((e,k)=>{if(e.type!=="hidden"&&d.inc&&d.inc[k]!==undefined)e.value=d.inc[k]})}catch(e){}}
 function syncWeeksByType(){
