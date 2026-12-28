@@ -474,7 +474,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 </div>
 <div class="box"><h2>本季忍法帖：大蛇丸「传说中的三忍」</h2>
 <div class="grid">
-<label>我现在的等级<input id="lv" type="number" value="112" min="1" max="220"></label>
+<label>我现在的等级：<b id="lvVal">112</b> 级<input id="lv" type="range" value="112" min="1" max="220" style="width:100%;accent-color:var(--orange)"></label>
 <label>现有点券（补级用）<input id="bpcoupon" type="number" inputmode="numeric" value="0" min="0"></label>
 <label>已买档位<select id="tier"><option value="0">没买</option><option value="25">25元豪华版</option><option value="198">198元传说版</option></select></label>
 <label>本季剩余时间<input id="left" type="hidden" value="5"><span class="fixed-value" id="leftTxt">约5周</span></label>
@@ -493,8 +493,8 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 <details class="rules"><summary>查看计算规则与数据来源</summary><div class="note">1000经验=1级，一季16周，每周一5:00重置。点赞的300经验来自较早的攻略，请在游戏里确认。</div></details></div><div class="box"><h2>往期忍法帖忍者补碎片</h2>
 <div class="grid">
 <label>想补谁<select id="old"></select></label>
-<label>已有碎片<input id="have" type="number" value="0" min="0" max="100"></label>
-<label>已有传说币<input id="coin" type="number" value="0" min="0"></label>
+<label>已有碎片：<b id="haveVal">0</b> / 100 片<input id="have" type="range" value="0" min="0" max="100" style="width:100%;accent-color:var(--orange)"></label>
+<label>已有传说币：<b id="coinVal">0</b> 币<input id="coin" type="range" value="0" min="0" max="3000" step="5" style="width:100%;accent-color:var(--orange)"></label>
 <label>每片传说币<input id="ocoin" type="hidden" value="15"><span class="fixed-value" id="ocoinTxt"></span></label>
 <label>每季花费<select id="price"><option value="198">198元</option><option value="173" selected>173元（续杯券）</option><option value="146">146元（预售+续杯券）</option></select></label>
 </div><div class="out" id="oldout"></div>
@@ -813,7 +813,7 @@ footer{color:#fff;font-size:13px;margin-top:22px}footer a{color:var(--gold)}
 
 <div class="box" id="pw-equip-guide">
 <h2>🗡️ 装备升级与精英副本全攻略（授权整理）</h2>
-<div class="out" style="margin:0 0 10px;background:var(--soft)"><b>内容授权来源：</b>抖音 <a href="https://www.douyin.com/note/7723667006516822451" target="_blank" rel="noopener"><b>@火影宵宫（战力导师）</b></a>（2026-12-27 第28集《全网最详细的装备玩法攻略》，已获作者授权整理收录）。</div>
+<div class="out" style="margin:0 0 10px;background:var(--soft)"><b>内容授权来源：</b>抖音 <a href="https://www.douyin.com/note/7723667006516822451" target="_blank" rel="noopener"><b>@火影宵宫</b></a>（2026-12-27 第28集《全网最详细的装备玩法攻略》，已获作者授权整理收录）。</div>
 
 <div class="out" style="margin:0 0 12px;background:#fff8e6">
 <b>⚡ 30 秒新手白话导读（先看这 3 句再翻下面）</b>
@@ -1108,6 +1108,9 @@ function calc(){
   $("stats").innerHTML=[[f(goldAtLaunch),"上架时的金币"],[f(weekly),"每周进账"],[f(use),"首周抽数"]].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join("");
   // 本季忍法帖
   const lv=num("lv"), tier=$("tier").value, left=num("left");
+  if($("lvVal"))$("lvVal").textContent=lv;
+  if($("haveVal"))$("haveVal").textContent=num("have");
+  if($("coinVal"))$("coinVal").textContent=num("coin");
   const boost=tier==="198"?0:60, end=Math.floor(lv+left*10.1+boost), gap=Math.max(0,160-end);
   let lvCost=Infinity,k0=0; for(let k=0;k<=3;k++){const c=1980*k+100*Math.max(0,gap-50*k); if(c<lvCost){lvCost=c;k0=k}}
   const open=tier==="198"?"":tier==="25"?"先花1980点券升级传说版（+60级）。":"先买传说版198元（有续杯券173元，+60级）。";
